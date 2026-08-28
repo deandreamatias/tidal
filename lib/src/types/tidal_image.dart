@@ -26,9 +26,9 @@ class TidalImage extends Equatable {
   /// Parameters:
   /// - [json]: The JSON map containing image data.
   TidalImage.fromJson(Map<String, dynamic> json)
-      : url = json["url"],
-        width = json["width"],
-        height = json["width"];
+    : url = json["url"],
+      width = json["width"],
+      height = json["width"];
 
   @override
   List<Object?> get props => [url, width, height];

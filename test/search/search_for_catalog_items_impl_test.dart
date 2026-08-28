@@ -45,9 +45,7 @@ void main() {
         main: true,
         id: "7804",
         name: "JAY Z",
-        picture: [
-          expectedImage,
-        ],
+        picture: [expectedImage],
       );
       final expectedAlbum = TidalAlbum(
         id: "75413011",
@@ -61,9 +59,7 @@ void main() {
         type: "ALBUM",
         copyright:
             "(p)(c) 2017 S. CARTER ENTERPRISES, LLC. MARKETED BY ROC NATION & DISTRIBUTED BY ROC NATION/UMG RECORDINGS INC.",
-        artists: [
-          expectedArtist,
-        ],
+        artists: [expectedArtist],
         imageCover: [expectedImage],
         videoCover: [expectedImage],
         mediaMetadata: {"tags": "HIRES_LOSSLESS"},
@@ -85,9 +81,7 @@ void main() {
         providerId: "string",
         albumId: "string",
         artifactType: "string",
-        properties: {
-          "content": "explicit",
-        },
+        properties: {"content": "explicit"},
         mediaMetadata: {"tags": "HIRES_LOSSLESS"},
       );
 

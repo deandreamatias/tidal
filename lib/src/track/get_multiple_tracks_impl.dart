@@ -40,9 +40,7 @@ Future<MultipleResponse<TidalMedia>> getMultipleTracksImpl(
 
   return handleHttpResponse(
     response: response,
-    onSuccessfulResponse: (json) => MultipleResponse.fromJson(
-      json: json,
-      itemFactory: TidalMedia.fromJson,
-    ),
+    onSuccessfulResponse: (json) =>
+        MultipleResponse.fromJson(json: json, itemFactory: TidalMedia.fromJson),
   );
 }

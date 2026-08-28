@@ -32,39 +32,18 @@ void main() {
           'https://openapi.tidal.com/videos/75623239?countryCode=US';
 
       final expectedResult = TidalMedia(
-          id: '75623239',
-          version: 'Kill Jay Z',
-          duration: 30,
-          title: 'Kill Jay Z',
-          copyright:
-              "(p)(c) 2017 S. CARTER ENTERPRISES, LLC. MARKETED BY ROC NATION & DISTRIBUTED BY ROC NATION/UMG RECORDINGS INC.",
-          artists: [
-            TidalMediaArtist(
-              main: true,
-              id: "7804",
-              name: "JAY Z",
-              picture: [
-                TidalImage(
-                  url:
-                      "https://resources.tidal.com/images/717dfdae/beb0/4aea/a553/a70064c30386/80x80.jpg",
-                  width: 80,
-                  height: 80,
-                ),
-              ],
-            ),
-          ],
-          album: TidalBaseAlbum(
-            id: "75413011",
-            title: "4:44",
-            imageCover: [
-              TidalImage(
-                url:
-                    "https://resources.tidal.com/images/717dfdae/beb0/4aea/a553/a70064c30386/80x80.jpg",
-                width: 80,
-                height: 80,
-              ),
-            ],
-            videoCover: [
+        id: '75623239',
+        version: 'Kill Jay Z',
+        duration: 30,
+        title: 'Kill Jay Z',
+        copyright:
+            "(p)(c) 2017 S. CARTER ENTERPRISES, LLC. MARKETED BY ROC NATION & DISTRIBUTED BY ROC NATION/UMG RECORDINGS INC.",
+        artists: [
+          TidalMediaArtist(
+            main: true,
+            id: "7804",
+            name: "JAY Z",
+            picture: [
               TidalImage(
                 url:
                     "https://resources.tidal.com/images/717dfdae/beb0/4aea/a553/a70064c30386/80x80.jpg",
@@ -73,27 +52,49 @@ void main() {
               ),
             ],
           ),
-          trackNumber: 30,
-          volumeNumber: 30,
-          isrc: "TIDAL2274",
-          providerId: "string",
-          albumId: "string",
-          artifactType: "string",
-          properties: {
-            "video-type": "live-stream",
-            "content": "explicit",
-            "additionalProp1": ["string"],
-            "additionalProp2": ["string"],
-            "additionalProp3": ["string"]
-          },
-          image: [
+        ],
+        album: TidalBaseAlbum(
+          id: "75413011",
+          title: "4:44",
+          imageCover: [
             TidalImage(
               url:
                   "https://resources.tidal.com/images/717dfdae/beb0/4aea/a553/a70064c30386/80x80.jpg",
               width: 80,
               height: 80,
             ),
-          ]);
+          ],
+          videoCover: [
+            TidalImage(
+              url:
+                  "https://resources.tidal.com/images/717dfdae/beb0/4aea/a553/a70064c30386/80x80.jpg",
+              width: 80,
+              height: 80,
+            ),
+          ],
+        ),
+        trackNumber: 30,
+        volumeNumber: 30,
+        isrc: "TIDAL2274",
+        providerId: "string",
+        albumId: "string",
+        artifactType: "string",
+        properties: {
+          "video-type": "live-stream",
+          "content": "explicit",
+          "additionalProp1": ["string"],
+          "additionalProp2": ["string"],
+          "additionalProp3": ["string"],
+        },
+        image: [
+          TidalImage(
+            url:
+                "https://resources.tidal.com/images/717dfdae/beb0/4aea/a553/a70064c30386/80x80.jpg",
+            width: 80,
+            height: 80,
+          ),
+        ],
+      );
 
       // Act
       final result = await getSingleVideoImpl(

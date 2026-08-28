@@ -85,34 +85,29 @@ class ArtistAPIImpl implements ArtistAPI {
   final http.Client client;
   final TidalAuthToken tidalAuthToken;
 
-  const ArtistAPIImpl({
-    required this.client,
-    required this.tidalAuthToken,
-  });
+  const ArtistAPIImpl({required this.client, required this.tidalAuthToken});
 
   @override
   Future<MultipleResponse<TidalArtist>> getMultipleArtists({
     required List<String> ids,
     required String countryCode,
-  }) =>
-      getMultipleArtistsImpl(
-        client,
-        tidalAuthToken: tidalAuthToken,
-        ids: ids,
-        countryCode: countryCode,
-      );
+  }) => getMultipleArtistsImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    ids: ids,
+    countryCode: countryCode,
+  );
 
   @override
   Future<TidalArtist> getSingleArtist({
     required String id,
     required String countryCode,
-  }) =>
-      getSingleArtistImpl(
-        client,
-        tidalAuthToken: tidalAuthToken,
-        id: id,
-        countryCode: countryCode,
-      );
+  }) => getSingleArtistImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    id: id,
+    countryCode: countryCode,
+  );
 
   @override
   Future<MultipleResponse<TidalArtist>> search({
@@ -121,17 +116,16 @@ class ArtistAPIImpl implements ArtistAPI {
     int offset = 0,
     int limit = 10,
     TidalSearchPopularity popularity = TidalSearchPopularity.UNDEFINED,
-  }) =>
-      searchForCatalogItemsImpl(
-        client,
-        tidalAuthToken: tidalAuthToken,
-        query: query,
-        countryCode: countryCode,
-        offset: offset,
-        limit: limit,
-        popularity: popularity,
-        type: TidalSearchType.ARTISTS,
-      ).then((result) => result.artists);
+  }) => searchForCatalogItemsImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    query: query,
+    countryCode: countryCode,
+    offset: offset,
+    limit: limit,
+    popularity: popularity,
+    type: TidalSearchType.ARTISTS,
+  ).then((result) => result.artists);
 
   @override
   Future<List<String>> getSimilarArtistsForGivenArtist({
@@ -139,11 +133,10 @@ class ArtistAPIImpl implements ArtistAPI {
     required String countryCode,
     int offset = 0,
     int limit = 10,
-  }) =>
-      getSimilarArtistsForGivenArtistImpl(
-        client,
-        tidalAuthToken: tidalAuthToken,
-        id: id,
-        countryCode: countryCode,
-      );
+  }) => getSimilarArtistsForGivenArtistImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    id: id,
+    countryCode: countryCode,
+  );
 }

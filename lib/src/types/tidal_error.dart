@@ -26,9 +26,9 @@ class TidalErrorItem extends Equatable {
   /// Parameters:
   /// - [json]: The JSON map containing error data.
   TidalErrorItem.fromJson(Map<String, dynamic> json)
-      : category = json['category'],
-        code = json['code'],
-        detail = json['detail'];
+    : category = json['category'],
+      code = json['code'],
+      detail = json['detail'];
 
   @override
   List<Object?> get props => [category, code, detail];
@@ -57,8 +57,8 @@ class BadRequestTidalErrorItem extends TidalErrorItem {
   /// Parameters:
   /// - [json]: The JSON map containing error data.
   BadRequestTidalErrorItem.fromJson(Map<String, dynamic> json)
-      : field = json['field'],
-        super.fromJson(json);
+    : field = json['field'],
+      super.fromJson(json);
 
   @override
   List<Object?> get props => [...super.props, field];

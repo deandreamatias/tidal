@@ -34,10 +34,10 @@ class MultipleResponseItem<T> extends Equatable {
   MultipleResponseItem.fromJson({
     required Map<String, dynamic> json,
     required T Function(Map<String, dynamic> json) itemFactory,
-  })  : id = json["id"],
-        status = json["status"],
-        message = json["message"],
-        data = json["resource"] != null ? itemFactory(json["resource"]) : null;
+  }) : id = json["id"],
+       status = json["status"],
+       message = json["message"],
+       data = json["resource"] != null ? itemFactory(json["resource"]) : null;
 
   @override
   List<Object?> get props => [id, status, message, data];

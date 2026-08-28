@@ -28,11 +28,11 @@ class TidalArtist extends Equatable {
   /// Parameters:
   /// - [json]: The JSON map containing artist data.
   TidalArtist.fromJson(Map<String, dynamic> json)
-      : id = json['id'],
-        name = json['name'],
-        picture = (json['picture'] as List)
-            .map((pictureJson) => TidalImage.fromJson(pictureJson))
-            .toList();
+    : id = json['id'],
+      name = json['name'],
+      picture = (json['picture'] as List)
+          .map((pictureJson) => TidalImage.fromJson(pictureJson))
+          .toList();
 
   @override
   List<Object?> get props => [id, name, picture];
@@ -73,8 +73,8 @@ class TidalMediaArtist extends TidalArtist {
   /// Parameters:
   /// - [json]: The JSON map containing artist data.
   TidalMediaArtist.fromJson(Map<String, dynamic> json)
-      : main = json["main"],
-        super.fromJson(json);
+    : main = json["main"],
+      super.fromJson(json);
 
   @override
   List<Object?> get props => [...super.props, main];

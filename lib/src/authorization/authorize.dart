@@ -7,7 +7,7 @@ import 'tidal_auth_token.dart';
 
 const _authorizeEndpointUrl = 'https://auth.tidal.com/v1/oauth2/token';
 const _contentTypeHeader = {
-  'Content-Type': 'application/x-www-form-urlencoded'
+  'Content-Type': 'application/x-www-form-urlencoded',
 };
 const _authorizationRequestBody = 'grant_type=client_credentials';
 
@@ -53,8 +53,5 @@ Future<TidalAuthToken> authorize(
   }
 
   final json = jsonDecode(response.body);
-  return TidalAuthToken.fromJson(
-    json: json,
-    createdAt: currentDateTime,
-  );
+  return TidalAuthToken.fromJson(json: json, createdAt: currentDateTime);
 }

@@ -120,10 +120,7 @@ class AlbumAPIImpl implements AlbumAPI {
   final http.Client client;
   final TidalAuthToken tidalAuthToken;
 
-  const AlbumAPIImpl({
-    required this.client,
-    required this.tidalAuthToken,
-  });
+  const AlbumAPIImpl({required this.client, required this.tidalAuthToken});
 
   @override
   Future<MultipleResponse<TidalAlbum>> getAlbumsByArtist({
@@ -131,49 +128,45 @@ class AlbumAPIImpl implements AlbumAPI {
     required String countryCode,
     int? offset,
     int? limit,
-  }) =>
-      getAlbumsByArtistImpl(
-        client,
-        tidalAuthToken: tidalAuthToken,
-        artistId: artistId,
-        countryCode: countryCode,
-      );
+  }) => getAlbumsByArtistImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    artistId: artistId,
+    countryCode: countryCode,
+  );
 
   @override
   Future<MultipleResponse<TidalAlbum>> getAlbumsByBarcodeId({
     required String barcodeId,
     required String countryCode,
-  }) =>
-      getAlbumsByBarcodeIdImpl(
-        client,
-        tidalAuthToken: tidalAuthToken,
-        barcodeId: barcodeId,
-        countryCode: countryCode,
-      );
+  }) => getAlbumsByBarcodeIdImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    barcodeId: barcodeId,
+    countryCode: countryCode,
+  );
 
   @override
   Future<MultipleResponse<TidalAlbum>> getMultipleAlbums({
     required List<String> ids,
     required String countryCode,
-  }) =>
-      getMultipleAlbumsImpl(
-        client,
-        tidalAuthToken: tidalAuthToken,
-        ids: ids,
-        countryCode: countryCode,
-      );
+  }) => getMultipleAlbumsImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    ids: ids,
+    countryCode: countryCode,
+  );
 
   @override
   Future<TidalAlbum> getSingleAlbum({
     required String albumId,
     required String countryCode,
-  }) =>
-      getSingleAlbumImpl(
-        client,
-        tidalAuthToken: tidalAuthToken,
-        id: albumId,
-        countryCode: countryCode,
-      );
+  }) => getSingleAlbumImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    id: albumId,
+    countryCode: countryCode,
+  );
 
   @override
   Future<MultipleResponse<TidalAlbum>> search({
@@ -182,17 +175,16 @@ class AlbumAPIImpl implements AlbumAPI {
     int offset = 0,
     int limit = 10,
     TidalSearchPopularity popularity = TidalSearchPopularity.UNDEFINED,
-  }) =>
-      searchForCatalogItemsImpl(
-        client,
-        tidalAuthToken: tidalAuthToken,
-        query: query,
-        countryCode: countryCode,
-        offset: offset,
-        limit: limit,
-        popularity: popularity,
-        type: TidalSearchType.ALBUMS,
-      ).then((result) => result.albums);
+  }) => searchForCatalogItemsImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    query: query,
+    countryCode: countryCode,
+    offset: offset,
+    limit: limit,
+    popularity: popularity,
+    type: TidalSearchType.ALBUMS,
+  ).then((result) => result.albums);
 
   @override
   Future<List<String>> getSimilarAlbumsForGivenAlbum({
@@ -200,11 +192,10 @@ class AlbumAPIImpl implements AlbumAPI {
     required String countryCode,
     int offset = 0,
     int limit = 10,
-  }) =>
-      getSimilarAlbumsForGivenAlbumImpl(
-        client,
-        tidalAuthToken: tidalAuthToken,
-        id: id,
-        countryCode: countryCode,
-      );
+  }) => getSimilarAlbumsForGivenAlbumImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    id: id,
+    countryCode: countryCode,
+  );
 }

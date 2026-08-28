@@ -30,26 +30,26 @@ class TidalSearchResponse extends Equatable {
   /// Parameters:
   /// - [json]: The JSON map containing search data.
   TidalSearchResponse.fromJson(Map<String, dynamic> json)
-      : albums = MultipleResponse.fromJson(
-          json: json,
-          itemFactory: TidalAlbum.fromJson,
-          itemsFieldName: "albums",
-        ),
-        artists = MultipleResponse.fromJson(
-          json: json,
-          itemFactory: TidalArtist.fromJson,
-          itemsFieldName: "artists",
-        ),
-        tracks = MultipleResponse.fromJson(
-          json: json,
-          itemFactory: TidalMedia.fromJson,
-          itemsFieldName: "tracks",
-        ),
-        videos = MultipleResponse.fromJson(
-          json: json,
-          itemFactory: TidalMedia.fromJson,
-          itemsFieldName: "videos",
-        );
+    : albums = MultipleResponse.fromJson(
+        json: json,
+        itemFactory: TidalAlbum.fromJson,
+        itemsFieldName: "albums",
+      ),
+      artists = MultipleResponse.fromJson(
+        json: json,
+        itemFactory: TidalArtist.fromJson,
+        itemsFieldName: "artists",
+      ),
+      tracks = MultipleResponse.fromJson(
+        json: json,
+        itemFactory: TidalMedia.fromJson,
+        itemsFieldName: "tracks",
+      ),
+      videos = MultipleResponse.fromJson(
+        json: json,
+        itemFactory: TidalMedia.fromJson,
+        itemsFieldName: "videos",
+      );
 
   @override
   List<Object?> get props => [albums, artists, tracks, videos];

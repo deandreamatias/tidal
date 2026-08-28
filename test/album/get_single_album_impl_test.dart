@@ -72,10 +72,10 @@ void main() {
         ],
         videoCover: [],
         mediaMetadata: {
-          'tags': ["HIRES_LOSSLESS", "LOSSLESS"]
+          'tags': ["HIRES_LOSSLESS", "LOSSLESS"],
         },
         properties: {
-          'content': ['explicit']
+          'content': ['explicit'],
         },
       );
       // Act

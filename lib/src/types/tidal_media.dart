@@ -71,50 +71,48 @@ class TidalMedia extends Equatable {
   /// Parameters:
   /// - [json]: The JSON map containing media data.
   TidalMedia.fromJson(Map<String, dynamic> json)
-      : id = json["id"],
-        version = json["version"],
-        duration = json["duration"],
-        title = json["title"],
-        copyright = json["copyright"],
-        artists = (json["artists"] as List)
-            .map((e) => TidalMediaArtist.fromJson(e))
-            .toList(),
-        album = json["album"] != null
-            ? TidalBaseAlbum.fromJson(json["album"])
-            : null,
-        trackNumber = json["trackNumber"],
-        volumeNumber = json["volumeNumber"],
-        isrc = json["isrc"],
-        providerId = json["providerId"],
-        albumId = json["albumId"],
-        artifactType = json["artifactType"],
-        properties = json["properties"],
-        mediaMetadata = json["mediaMetadata"],
-        image = json["image"] != null
-            ? (json["image"] as List)
-                .map((e) => TidalImage.fromJson(e))
-                .toList()
-            : null;
+    : id = json["id"],
+      version = json["version"],
+      duration = json["duration"],
+      title = json["title"],
+      copyright = json["copyright"],
+      artists = (json["artists"] as List)
+          .map((e) => TidalMediaArtist.fromJson(e))
+          .toList(),
+      album = json["album"] != null
+          ? TidalBaseAlbum.fromJson(json["album"])
+          : null,
+      trackNumber = json["trackNumber"],
+      volumeNumber = json["volumeNumber"],
+      isrc = json["isrc"],
+      providerId = json["providerId"],
+      albumId = json["albumId"],
+      artifactType = json["artifactType"],
+      properties = json["properties"],
+      mediaMetadata = json["mediaMetadata"],
+      image = json["image"] != null
+          ? (json["image"] as List).map((e) => TidalImage.fromJson(e)).toList()
+          : null;
 
   @override
   List<Object?> get props => [
-        id,
-        version,
-        duration,
-        title,
-        copyright,
-        artists,
-        album,
-        trackNumber,
-        volumeNumber,
-        isrc,
-        providerId,
-        albumId,
-        artifactType,
-        properties,
-        mediaMetadata,
-        image,
-      ];
+    id,
+    version,
+    duration,
+    title,
+    copyright,
+    artists,
+    album,
+    trackNumber,
+    volumeNumber,
+    isrc,
+    providerId,
+    albumId,
+    artifactType,
+    properties,
+    mediaMetadata,
+    image,
+  ];
 
   @override
   String toString() {

@@ -39,7 +39,8 @@ Future<MultipleResponse<TidalMedia>> getAlbumItemsImpl(
   if (limit != null) queryString += "?limit=$limit";
   final response = await client.get(
     Uri.parse(
-        '$_getMultipleAlbumsEndpointUrl/$albumId/items?countryCode=$countryCode$queryString'),
+      '$_getMultipleAlbumsEndpointUrl/$albumId/items?countryCode=$countryCode$queryString',
+    ),
     headers: {
       ..._acceptHeader,
       ..._contentTypeHeader,
@@ -49,9 +50,7 @@ Future<MultipleResponse<TidalMedia>> getAlbumItemsImpl(
 
   return handleHttpResponse(
     response: response,
-    onSuccessfulResponse: (json) => MultipleResponse.fromJson(
-      json: json,
-      itemFactory: TidalMedia.fromJson,
-    ),
+    onSuccessfulResponse: (json) =>
+        MultipleResponse.fromJson(json: json, itemFactory: TidalMedia.fromJson),
   );
 }

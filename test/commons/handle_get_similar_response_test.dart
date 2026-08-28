@@ -8,7 +8,8 @@ void main() {
     test('Should return an list of similar entity ids', () {
       // Arrange
       final json = jsonDecode(
-          '''{  "data": [    {      "resource": {        "id": "251380836"      }    }  ],  "metadata": {    "total": 10  }}''');
+        '''{  "data": [    {      "resource": {        "id": "251380836"      }    }  ],  "metadata": {    "total": 10  }}''',
+      );
       final expectedResult = ['251380836'];
 
       // Act

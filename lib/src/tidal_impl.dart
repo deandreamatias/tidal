@@ -73,20 +73,11 @@ Future<Tidal> initializeImpl({
     tidalAuthToken: tidalAuthToken,
   );
 
-  final albumAPI = AlbumAPIImpl(
-    client: client,
-    tidalAuthToken: tidalAuthToken,
-  );
+  final albumAPI = AlbumAPIImpl(client: client, tidalAuthToken: tidalAuthToken);
 
-  final trackAPI = TrackAPIImpl(
-    client: client,
-    tidalAuthToken: tidalAuthToken,
-  );
+  final trackAPI = TrackAPIImpl(client: client, tidalAuthToken: tidalAuthToken);
 
-  final videoAPI = VideoAPIImpl(
-    client: client,
-    tidalAuthToken: tidalAuthToken,
-  );
+  final videoAPI = VideoAPIImpl(client: client, tidalAuthToken: tidalAuthToken);
 
   final searchAPI = SearchAPIImpl(
     client: client,

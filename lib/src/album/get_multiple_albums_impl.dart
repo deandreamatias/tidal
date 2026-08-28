@@ -44,9 +44,7 @@ Future<MultipleResponse<TidalAlbum>> getMultipleAlbumsImpl(
 
   return handleHttpResponse(
     response: response,
-    onSuccessfulResponse: (json) => MultipleResponse.fromJson(
-      json: json,
-      itemFactory: TidalAlbum.fromJson,
-    ),
+    onSuccessfulResponse: (json) =>
+        MultipleResponse.fromJson(json: json, itemFactory: TidalAlbum.fromJson),
   );
 }

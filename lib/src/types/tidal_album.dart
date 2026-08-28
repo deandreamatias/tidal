@@ -28,14 +28,14 @@ class TidalBaseAlbum extends Equatable {
   /// Parameters:
   /// - [json]: The JSON map containing album data.
   TidalBaseAlbum.fromJson(Map<String, dynamic> json)
-      : id = json["id"],
-        title = json["title"],
-        imageCover = (json["imageCover"] as List)
-            .map((e) => TidalImage.fromJson(e))
-            .toList(),
-        videoCover = (json["videoCover"] as List)
-            .map((e) => TidalImage.fromJson(e))
-            .toList();
+    : id = json["id"],
+      title = json["title"],
+      imageCover = (json["imageCover"] as List)
+          .map((e) => TidalImage.fromJson(e))
+          .toList(),
+      videoCover = (json["videoCover"] as List)
+          .map((e) => TidalImage.fromJson(e))
+          .toList();
 
   @override
   List<Object?> get props => [id, title, imageCover, videoCover];
@@ -112,34 +112,34 @@ class TidalAlbum extends TidalBaseAlbum {
   /// Parameters:
   /// - [json]: The JSON map containing album data.
   TidalAlbum.fromJson(Map<String, dynamic> json)
-      : barcodeId = json["barcodeId"],
-        duration = json["duration"],
-        releaseDate = DateTime.parse(json["releaseDate"]),
-        numberOfVolumes = json["numberOfVolumes"],
-        numberOfTracks = json["numberOfTracks"],
-        numberOfVideos = json["numberOfVideos"],
-        type = json["type"],
-        copyright = json["copyright"],
-        mediaMetadata = json["mediaMetadata"],
-        properties = json["properties"],
-        artists = (json["artists"] as List)
-            .map((e) => TidalMediaArtist.fromJson(e))
-            .toList(),
-        super.fromJson(json);
+    : barcodeId = json["barcodeId"],
+      duration = json["duration"],
+      releaseDate = DateTime.parse(json["releaseDate"]),
+      numberOfVolumes = json["numberOfVolumes"],
+      numberOfTracks = json["numberOfTracks"],
+      numberOfVideos = json["numberOfVideos"],
+      type = json["type"],
+      copyright = json["copyright"],
+      mediaMetadata = json["mediaMetadata"],
+      properties = json["properties"],
+      artists = (json["artists"] as List)
+          .map((e) => TidalMediaArtist.fromJson(e))
+          .toList(),
+      super.fromJson(json);
 
   @override
   List<Object?> get props => [
-        ...super.props,
-        barcodeId,
-        duration,
-        releaseDate,
-        numberOfVolumes,
-        numberOfTracks,
-        numberOfVideos,
-        type,
-        copyright,
-        artists,
-        mediaMetadata,
-        properties,
-      ];
+    ...super.props,
+    barcodeId,
+    duration,
+    releaseDate,
+    numberOfVolumes,
+    numberOfTracks,
+    numberOfVideos,
+    type,
+    copyright,
+    artists,
+    mediaMetadata,
+    properties,
+  ];
 }

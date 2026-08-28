@@ -33,7 +33,8 @@ Future<MultipleResponse<TidalAlbum>> getAlbumsByBarcodeIdImpl(
 }) async {
   final response = await client.get(
     Uri.parse(
-        '$_getAlbumsByBarcodeIdEndpointUrl?barcodeId=$barcodeId&countryCode=$countryCode'),
+      '$_getAlbumsByBarcodeIdEndpointUrl?barcodeId=$barcodeId&countryCode=$countryCode',
+    ),
     headers: {
       ..._acceptHeader,
       ..._contentTypeHeader,
@@ -43,9 +44,7 @@ Future<MultipleResponse<TidalAlbum>> getAlbumsByBarcodeIdImpl(
 
   return handleHttpResponse(
     response: response,
-    onSuccessfulResponse: (json) => MultipleResponse.fromJson(
-      json: json,
-      itemFactory: TidalAlbum.fromJson,
-    ),
+    onSuccessfulResponse: (json) =>
+        MultipleResponse.fromJson(json: json, itemFactory: TidalAlbum.fromJson),
   );
 }

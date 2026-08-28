@@ -44,11 +44,7 @@ abstract class Tidal {
   static Future<Tidal> initialize({
     required String clientId,
     required String clientSecret,
-  }) =>
-      initializeImpl(
-        clientId: clientId,
-        clientSecret: clientSecret,
-      );
+  }) => initializeImpl(clientId: clientId, clientSecret: clientSecret);
 
   /// Disposes the Tidal instance, releasing any resources associated with it.
   void dispose();

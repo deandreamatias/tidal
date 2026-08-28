@@ -22,10 +22,7 @@ void main(List<String> args) async {
 
   // Fetch multiple artists with their IDs.
   final multipleArtists = await tidal.artist.getMultipleArtists(
-    ids: [
-      "7804",
-      "1566",
-    ],
+    ids: ["7804", "1566"],
     countryCode: "US",
   );
 

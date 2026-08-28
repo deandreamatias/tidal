@@ -59,34 +59,29 @@ class VideoAPIImpl implements VideoAPI {
   final TidalAuthToken tidalAuthToken;
 
   /// Creates a [VideoAPIImpl] instance with the specified [client] and [tidalAuthToken].
-  const VideoAPIImpl({
-    required this.client,
-    required this.tidalAuthToken,
-  });
+  const VideoAPIImpl({required this.client, required this.tidalAuthToken});
 
   @override
   Future<MultipleResponse<TidalMedia>> getMultipleVideos({
     required List<String> ids,
     required String countryCode,
-  }) =>
-      getMultipleVideosImpl(
-        client,
-        tidalAuthToken: tidalAuthToken,
-        ids: ids,
-        countryCode: countryCode,
-      );
+  }) => getMultipleVideosImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    ids: ids,
+    countryCode: countryCode,
+  );
 
   @override
   Future<TidalMedia> getSingleVideo({
     required String id,
     required String countryCode,
-  }) =>
-      getSingleVideoImpl(
-        client,
-        tidalAuthToken: tidalAuthToken,
-        id: id,
-        countryCode: countryCode,
-      );
+  }) => getSingleVideoImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    id: id,
+    countryCode: countryCode,
+  );
 
   @override
   Future<MultipleResponse<TidalMedia>> search({
@@ -95,15 +90,14 @@ class VideoAPIImpl implements VideoAPI {
     int offset = 0,
     int limit = 10,
     TidalSearchPopularity popularity = TidalSearchPopularity.UNDEFINED,
-  }) =>
-      searchForCatalogItemsImpl(
-        client,
-        tidalAuthToken: tidalAuthToken,
-        query: query,
-        countryCode: countryCode,
-        offset: offset,
-        limit: limit,
-        popularity: popularity,
-        type: TidalSearchType.VIDEOS,
-      ).then((result) => result.videos);
+  }) => searchForCatalogItemsImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    query: query,
+    countryCode: countryCode,
+    offset: offset,
+    limit: limit,
+    popularity: popularity,
+    type: TidalSearchType.VIDEOS,
+  ).then((result) => result.videos);
 }

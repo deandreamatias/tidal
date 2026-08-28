@@ -64,10 +64,7 @@ class SearchAPIImpl implements SearchAPI {
   final TidalAuthToken tidalAuthToken;
 
   /// Creates a [SearchAPIImpl] instance with the specified [client] and [tidalAuthToken].
-  const SearchAPIImpl({
-    required this.client,
-    required this.tidalAuthToken,
-  });
+  const SearchAPIImpl({required this.client, required this.tidalAuthToken});
 
   @override
   Future<TidalSearchResponse> searchForCatalogItems({
@@ -77,11 +74,10 @@ class SearchAPIImpl implements SearchAPI {
     int limit = 10,
     TidalSearchType type = TidalSearchType.UNDEFINED,
     TidalSearchPopularity popularity = TidalSearchPopularity.UNDEFINED,
-  }) =>
-      searchForCatalogItemsImpl(
-        client,
-        tidalAuthToken: tidalAuthToken,
-        query: query,
-        countryCode: countryCode,
-      );
+  }) => searchForCatalogItemsImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    query: query,
+    countryCode: countryCode,
+  );
 }

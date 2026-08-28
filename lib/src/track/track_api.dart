@@ -77,34 +77,29 @@ class TrackAPIImpl implements TrackAPI {
   final TidalAuthToken tidalAuthToken;
 
   /// Creates a [TrackAPIImpl] instance with the specified [client] and [tidalAuthToken].
-  const TrackAPIImpl({
-    required this.client,
-    required this.tidalAuthToken,
-  });
+  const TrackAPIImpl({required this.client, required this.tidalAuthToken});
 
   @override
   Future<MultipleResponse<TidalMedia>> getMultipleTracks({
     required List<String> ids,
     required String countryCode,
-  }) =>
-      getMultipleTracksImpl(
-        client,
-        tidalAuthToken: tidalAuthToken,
-        ids: ids,
-        countryCode: countryCode,
-      );
+  }) => getMultipleTracksImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    ids: ids,
+    countryCode: countryCode,
+  );
 
   @override
   Future<TidalMedia> getSingleTrack({
     required String id,
     required String countryCode,
-  }) =>
-      getSingleTrackImpl(
-        client,
-        tidalAuthToken: tidalAuthToken,
-        id: id,
-        countryCode: countryCode,
-      );
+  }) => getSingleTrackImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    id: id,
+    countryCode: countryCode,
+  );
 
   @override
   Future<MultipleResponse<TidalMedia>> search({
@@ -113,17 +108,16 @@ class TrackAPIImpl implements TrackAPI {
     int offset = 0,
     int limit = 10,
     TidalSearchPopularity popularity = TidalSearchPopularity.UNDEFINED,
-  }) =>
-      searchForCatalogItemsImpl(
-        client,
-        tidalAuthToken: tidalAuthToken,
-        query: query,
-        countryCode: countryCode,
-        offset: offset,
-        limit: limit,
-        popularity: popularity,
-        type: TidalSearchType.TRACKS,
-      ).then((result) => result.tracks);
+  }) => searchForCatalogItemsImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    query: query,
+    countryCode: countryCode,
+    offset: offset,
+    limit: limit,
+    popularity: popularity,
+    type: TidalSearchType.TRACKS,
+  ).then((result) => result.tracks);
 
   @override
   Future<List<String>> getSimilarTracksForGivenTrack({
@@ -131,11 +125,10 @@ class TrackAPIImpl implements TrackAPI {
     required String countryCode,
     int offset = 0,
     int limit = 10,
-  }) =>
-      getSimilarTracksForGivenTrackImpl(
-        client,
-        tidalAuthToken: tidalAuthToken,
-        id: id,
-        countryCode: countryCode,
-      );
+  }) => getSimilarTracksForGivenTrackImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    id: id,
+    countryCode: countryCode,
+  );
 }

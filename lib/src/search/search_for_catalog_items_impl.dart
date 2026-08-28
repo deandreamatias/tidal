@@ -32,14 +32,16 @@ Future<TidalSearchResponse> searchForCatalogItemsImpl(
   TidalSearchType type = TidalSearchType.UNDEFINED,
   TidalSearchPopularity popularity = TidalSearchPopularity.UNDEFINED,
 }) async {
-  String typeQuery =
-      type != TidalSearchType.UNDEFINED ? "&type=${type.name}" : "";
+  String typeQuery = type != TidalSearchType.UNDEFINED
+      ? "&type=${type.name}"
+      : "";
   String popularityQuery = popularity != TidalSearchPopularity.UNDEFINED
       ? "&popularity=${popularity.name}"
       : "";
   final response = await client.get(
     Uri.parse(
-        '$_searchForCatalogItemsEndpointUrl?query=$query&offset=$offset&limit=$limit&countryCode=$countryCode$typeQuery$popularityQuery'),
+      '$_searchForCatalogItemsEndpointUrl?query=$query&offset=$offset&limit=$limit&countryCode=$countryCode$typeQuery$popularityQuery',
+    ),
     headers: {
       ..._acceptHeader,
       ..._contentTypeHeader,

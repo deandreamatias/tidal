@@ -77,10 +77,10 @@ void main() {
                 ),
               ],
               mediaMetadata: {
-                'tags': ["HIRES_LOSSLESS"]
+                'tags': ["HIRES_LOSSLESS"],
               },
               properties: {
-                'content': ["explicit"]
+                'content': ["explicit"],
               },
             ),
             id: "4328473",
@@ -88,11 +88,7 @@ void main() {
             message: "success",
           ),
         ],
-        metadata: {
-          "requested": 10,
-          "success": 8,
-          "failure": 2,
-        },
+        metadata: {"requested": 10, "success": 8, "failure": 2},
       );
 
       // Act

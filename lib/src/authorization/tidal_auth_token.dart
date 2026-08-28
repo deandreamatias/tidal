@@ -25,9 +25,9 @@ class TidalAuthToken extends Equatable {
   TidalAuthToken.fromJson({
     required Map<String, dynamic> json,
     required this.createdAt,
-  })  : accessToken = json['access_token'],
-        tokenType = json['token_type'],
-        expiresIn = json['expires_in'];
+  }) : accessToken = json['access_token'],
+       tokenType = json['token_type'],
+       expiresIn = json['expires_in'];
 
   /// Checks whether the token has expired based on the current date.
   ///

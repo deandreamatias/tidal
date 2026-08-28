@@ -30,7 +30,8 @@ Future<List<String>> getSimilarAlbumsForGivenAlbumImpl(
   final limitQuery = "&limit=$limit";
   final response = await client.get(
     Uri.parse(
-        '$_getSimilarAlbumsForGivenAlbum/$id/similar?countryCode=$countryCode$offsetQuery$limitQuery'),
+      '$_getSimilarAlbumsForGivenAlbum/$id/similar?countryCode=$countryCode$offsetQuery$limitQuery',
+    ),
     headers: {
       ..._acceptHeader,
       ..._contentTypeHeader,

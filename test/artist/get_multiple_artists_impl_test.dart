@@ -26,9 +26,7 @@ void main() {
         expiresIn: 86400,
         createdAt: DateTime(2023),
       );
-      const ids = [
-        '7804',
-      ];
+      const ids = ['7804'];
       const countryCode = 'US';
       const expectedUrl =
           'https://openapi.tidal.com/artists?ids=7804&countryCode=US';
@@ -107,11 +105,7 @@ void main() {
             ),
           ),
         ],
-        metadata: {
-          'requested': 1,
-          'success': 1,
-          'failure': 0,
-        },
+        metadata: {'requested': 1, 'success': 1, 'failure': 0},
       );
 
       // Act

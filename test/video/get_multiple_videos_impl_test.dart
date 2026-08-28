@@ -91,7 +91,7 @@ void main() {
                 "content": "explicit",
                 "additionalProp1": ["string"],
                 "additionalProp2": ["string"],
-                "additionalProp3": ["string"]
+                "additionalProp3": ["string"],
               },
               image: [
                 TidalImage(

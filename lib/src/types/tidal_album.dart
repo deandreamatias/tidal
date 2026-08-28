@@ -111,7 +111,7 @@ class TidalAlbum extends TidalBaseAlbum {
   ///
   /// Parameters:
   /// - [json]: The JSON map containing album data.
-  TidalAlbum.fromJson(Map<String, dynamic> json)
+  TidalAlbum.fromJson(super.json)
     : barcodeId = json["barcodeId"],
       duration = json["duration"],
       releaseDate = DateTime.parse(json["releaseDate"]),
@@ -125,7 +125,7 @@ class TidalAlbum extends TidalBaseAlbum {
       artists = (json["artists"] as List)
           .map((e) => TidalMediaArtist.fromJson(e))
           .toList(),
-      super.fromJson(json);
+      super.fromJson();
 
   @override
   List<Object?> get props => [

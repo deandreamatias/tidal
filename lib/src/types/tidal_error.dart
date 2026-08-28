@@ -56,9 +56,9 @@ class BadRequestTidalErrorItem extends TidalErrorItem {
   ///
   /// Parameters:
   /// - [json]: The JSON map containing error data.
-  BadRequestTidalErrorItem.fromJson(Map<String, dynamic> json)
+  BadRequestTidalErrorItem.fromJson(super.json)
     : field = json['field'],
-      super.fromJson(json);
+      super.fromJson();
 
   @override
   List<Object?> get props => [...super.props, field];

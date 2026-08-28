@@ -72,9 +72,7 @@ class TidalMediaArtist extends TidalArtist {
   ///
   /// Parameters:
   /// - [json]: The JSON map containing artist data.
-  TidalMediaArtist.fromJson(Map<String, dynamic> json)
-    : main = json["main"],
-      super.fromJson(json);
+  TidalMediaArtist.fromJson(super.json) : main = json["main"], super.fromJson();
 
   @override
   List<Object?> get props => [...super.props, main];

@@ -8,3 +8,10 @@ pubspec.lock
 
 coverage/
 build/
+
+# FVM Version Cache
+.fvm/
+.fvmrc
+
+# VsCode settings
+.vscode/

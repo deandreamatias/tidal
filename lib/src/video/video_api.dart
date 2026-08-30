@@ -1,10 +1,8 @@
 import 'package:http/http.dart' as http;
 
 import '../authorization/tidal_auth_token.dart';
-import '../search/search_api.dart';
-import '../search/search_for_catalog_items_impl.dart';
-import '../types/multiple_response.dart';
-import '../types/tidal_media.dart';
+import '../types/video/videos_multi_document.dart';
+import '../types/video/videos_single_document.dart';
 import 'get_multiple_videos_impl.dart';
 import 'get_single_video_impl.dart';
 
@@ -12,57 +10,46 @@ import 'get_single_video_impl.dart';
 abstract class VideoAPI {
   /// Retrieves a single Tidal video based on its unique ID.
   ///
-  /// Parameters:
-  /// - [id]: The unique ID of the video.
-  /// - [countryCode]: The country code for the requested video.
+  /// {@macro tidal.param.id}
   ///
-  /// Returns a [Future] containing a [TidalMedia] instance representing the video.
-  Future<TidalMedia> getSingleVideo({
+  /// {@macro tidal.param.countryCode}
+  ///
+  /// {@macro tidal.param.include}
+  Future<VideosSingleResourceDataDocument> getSingleVideo({
     required String id,
     required String countryCode,
+    List<String> include = const ['artists', 'albums'],
   });
 
   /// Retrieves multiple Tidal videos based on their unique IDs.
   ///
-  /// Parameters:
-  /// - [ids]: A list of unique video IDs to retrieve.
-  /// - [countryCode]: The country code for the requested videos.
+  /// The [ids] parameter accepts a list of video identifiers to fetch
+  /// in a single request.
   ///
-  /// Returns a [Future] containing a [MultipleResponse] of [TidalMedia] instances.
-  Future<MultipleResponse<TidalMedia>> getMultipleVideos({
+  /// {@macro tidal.param.countryCode}
+  Future<VideosMultiResourceDataDocument> getMultipleVideos({
     required List<String> ids,
     required String countryCode,
   });
-
-  /// Searches videos by given query string.
-  ///
-  /// This methods returns multiple videos by searching the database with the [query] parameter in a specific [countryCode].
-  ///
-  /// Parameters:
-  /// - [query]: The query string to search.
-  /// - [countryCode]: The country code for the request.
-  /// - [offset]: Optional. The starting point for fetching albums.
-  /// - [limit]: Optional. The maximum number of videos to retrieve.
-  /// - [popularity]: Optional. The level popularity of the searched videos.
-  Future<MultipleResponse<TidalMedia>> search({
-    required String query,
-    required String countryCode,
-    int offset = 0,
-    int limit = 10,
-    TidalSearchPopularity popularity = TidalSearchPopularity.UNDEFINED,
-  });
 }
 
-/// An implementation of the [TrackAPI] interface for accessing Tidal video information.
+/// An implementation of the [VideoAPI] interface for accessing Tidal video information.
+///
+/// Delegates each operation to a corresponding implementation function,
+/// passing along the HTTP [client] and [tidalAuthToken] for authentication.
 class VideoAPIImpl implements VideoAPI {
+  /// The HTTP client used for API requests.
   final http.Client client;
+
+  /// The authentication token for the TIDAL API.
   final TidalAuthToken tidalAuthToken;
 
-  /// Creates a [VideoAPIImpl] instance with the specified [client] and [tidalAuthToken].
+  /// Creates a [VideoAPIImpl] with the given HTTP [client] and
+  /// [tidalAuthToken].
   const VideoAPIImpl({required this.client, required this.tidalAuthToken});
 
   @override
-  Future<MultipleResponse<TidalMedia>> getMultipleVideos({
+  Future<VideosMultiResourceDataDocument> getMultipleVideos({
     required List<String> ids,
     required String countryCode,
   }) => getMultipleVideosImpl(
@@ -73,31 +60,15 @@ class VideoAPIImpl implements VideoAPI {
   );
 
   @override
-  Future<TidalMedia> getSingleVideo({
+  Future<VideosSingleResourceDataDocument> getSingleVideo({
     required String id,
     required String countryCode,
+    List<String> include = const ['artists', 'albums'],
   }) => getSingleVideoImpl(
     client,
     tidalAuthToken: tidalAuthToken,
     id: id,
     countryCode: countryCode,
+    include: include,
   );
-
-  @override
-  Future<MultipleResponse<TidalMedia>> search({
-    required String query,
-    required String countryCode,
-    int offset = 0,
-    int limit = 10,
-    TidalSearchPopularity popularity = TidalSearchPopularity.UNDEFINED,
-  }) => searchForCatalogItemsImpl(
-    client,
-    tidalAuthToken: tidalAuthToken,
-    query: query,
-    countryCode: countryCode,
-    offset: offset,
-    limit: limit,
-    popularity: popularity,
-    type: TidalSearchType.VIDEOS,
-  ).then((result) => result.videos);
 }

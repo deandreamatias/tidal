@@ -1,18 +1,14 @@
 import 'package:equatable/equatable.dart';
 
-/// Represents an error item in the Tidal service.
-///
-/// A [TidalErrorItem] contains information about an error, including its category, code, and detail.
-///
-/// This class is used to represent error data retrieved from the Tidal service.
-///
-/// Parameters:
-/// - [category]: The category of the error.
-/// - [code]: The error code.
-/// - [detail]: Additional details about the error.
+/// An error returned by the TIDAL API.
 class TidalErrorItem extends Equatable {
+  /// The error category.
   final String category;
+
+  /// A machine-readable error code.
   final String code;
+
+  /// A human-readable description of the error.
   final String detail;
 
   const TidalErrorItem({
@@ -21,28 +17,22 @@ class TidalErrorItem extends Equatable {
     required this.detail,
   });
 
-  /// Constructs a TidalErrorItem object from JSON data.
-  ///
-  /// Parameters:
-  /// - [json]: The JSON map containing error data.
   TidalErrorItem.fromJson(Map<String, dynamic> json)
-    : category = json['category'],
-      code = json['code'],
-      detail = json['detail'];
+    : category = json['category'] ?? '',
+      code = json['code'] ?? '',
+      detail = json['detail'] ?? '';
 
   @override
   List<Object?> get props => [category, code, detail];
 }
 
-/// Represents a bad request error item in the Tidal service.
+/// A 400 Bad Request error with the offending field name.
 ///
-/// A [BadRequestTidalErrorItem] extends [TidalErrorItem] to include information about the error field.
+/// See also:
 ///
-/// This class is used to represent bad request error data retrieved from the Tidal service.
-///
-/// Parameters:
-/// - [field]: The specific field related to the error.
+/// - [TidalErrorItem], the base error class.
 class BadRequestTidalErrorItem extends TidalErrorItem {
+  /// The request field that caused the error.
   final String field;
 
   const BadRequestTidalErrorItem({
@@ -52,30 +42,114 @@ class BadRequestTidalErrorItem extends TidalErrorItem {
     required super.detail,
   });
 
-  /// Constructs a BadRequestTidalErrorItem object from JSON data.
-  ///
-  /// Parameters:
-  /// - [json]: The JSON map containing error data.
   BadRequestTidalErrorItem.fromJson(super.json)
-    : field = json['field'],
+    : field = json['field'] ?? '',
       super.fromJson();
 
   @override
   List<Object?> get props => [...super.props, field];
 }
 
-/// Represents a Tidal error response.
-///
-/// A [TidalError] contains a list of error items, which can be of type [TidalErrorItem] or [BadRequestTidalErrorItem].
-///
-/// This class is used to represent error responses retrieved from the Tidal service.
-///
-/// Parameters:
-/// - [errors]: The list of error items.
+/// A wrapper for a list of TIDAL API errors.
 class TidalError<T extends TidalErrorItem> extends Equatable {
+  /// The errors returned by the API.
   final List<T> errors;
 
   const TidalError({required this.errors});
+
+  @override
+  List<Object?> get props => [errors];
+}
+
+/// The source location of a JSON:API error.
+class TidalApiErrorSource extends Equatable {
+  /// The query parameter that caused the error.
+  final String? parameter;
+
+  /// A JSON Pointer [RFC 6901] to the value in the request document.
+  final String? pointer;
+
+  /// The header that caused the error.
+  final String? header;
+
+  const TidalApiErrorSource({this.parameter, this.pointer, this.header});
+
+  factory TidalApiErrorSource.fromJson(Map<String, dynamic> json) {
+    return TidalApiErrorSource(
+      parameter: json['parameter'] as String?,
+      pointer: json['pointer'] as String?,
+      header: json['header'] as String?,
+    );
+  }
+
+  @override
+  List<Object?> get props => [parameter, pointer, header];
+}
+
+/// A single error from the JSON:API error document.
+///
+/// See also:
+///
+/// - [TidalApiErrorSource], the source location of the error.
+/// - [TidalApiErrorDocument], the document containing this error.
+class TidalApiError extends Equatable {
+  /// A unique identifier for this particular occurrence of the error.
+  final String? id;
+
+  /// The HTTP status code applicable to this error.
+  final String? status;
+
+  /// A machine-readable error code.
+  final String code;
+
+  /// A human-readable description of the error.
+  final String detail;
+
+  /// The source location of the error, if available.
+  final TidalApiErrorSource? source;
+
+  const TidalApiError({
+    this.id,
+    this.status,
+    required this.code,
+    required this.detail,
+    this.source,
+  });
+
+  factory TidalApiError.fromJson(Map<String, dynamic> json) {
+    return TidalApiError(
+      id: json['id'] as String?,
+      status: json['status'] as String?,
+      code: json['code'] as String? ?? '',
+      detail: json['detail'] as String? ?? '',
+      source: json['source'] != null
+          ? TidalApiErrorSource.fromJson(json['source'] as Map<String, dynamic>)
+          : null,
+    );
+  }
+
+  @override
+  List<Object?> get props => [id, status, code, detail, source];
+}
+
+/// A JSON:API error document containing one or more errors.
+///
+/// See also:
+///
+/// - [TidalApiError], a single error within this document.
+class TidalApiErrorDocument extends Equatable {
+  /// The list of errors returned by the API.
+  final List<TidalApiError> errors;
+
+  const TidalApiErrorDocument({required this.errors});
+
+  factory TidalApiErrorDocument.fromJson(Map<String, dynamic> json) {
+    final errorsList = (json['errors'] as List<dynamic>?)
+            ?.map((e) => TidalApiError.fromJson(e as Map<String, dynamic>))
+            .toList() ??
+        [];
+    return TidalApiErrorDocument(errors: errorsList);
+  }
 
   @override
   List<Object?> get props => [errors];

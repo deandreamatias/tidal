@@ -4,36 +4,62 @@ import 'package:http/http.dart' as http;
 
 import '../types/tidal_error.dart';
 
-/// Handles an HTTP response and processes it based on the provided functions.
+/// Decodes an HTTP response and delegates to the appropriate handler.
 ///
-/// This method handles an HTTP response, checks its status code, and processes
-/// the response data using the [onSuccessfulResponse] function when the response
-/// is successful (status code 200). If the status code is 400, it handles it as a
-/// BadRequest error and if the status code is greater than 400, it handles it
-/// as a general Tidal error.
-///
-/// Parameters:
-/// - [response]: The HTTP response to handle.
-/// - [onSuccessfulResponse]: A function that processes the JSON response data in case of a successful response.
-///
-/// Returns: The result of processing the response based on the [onSuccessfulResponse] function.
+/// If the response status code is 400 or above, a [TidalError] is thrown.
+/// Otherwise, [onSuccessfulResponse] is called with the decoded JSON.
 T handleHttpResponse<T>({
+  /// The HTTP response to decode.
   required http.Response response,
+
+  /// Called with the decoded JSON body when the response is successful.
   required T Function(Map<String, dynamic> json) onSuccessfulResponse,
 }) {
-  final json = jsonDecode(response.body);
+  final json = jsonDecode(response.body) as Map<String, dynamic>;
 
-  if (response.statusCode == 400) {
-    final errors = (json["errors"] as List)
-        .map((json) => BadRequestTidalErrorItem.fromJson(json))
-        .toList();
-    throw TidalError(errors: errors);
-  }
+  if (response.statusCode >= 400) {
+    if (json.containsKey('errors')) {
+      final errorDoc = TidalApiErrorDocument.fromJson(json);
+      if (errorDoc.errors.isNotEmpty) {
+        final firstError = errorDoc.errors.first;
+        if (response.statusCode == 400) {
+          throw TidalError(
+            errors: [
+              BadRequestTidalErrorItem(
+                field: firstError.source?.parameter ?? '',
+                code: firstError.code,
+                category: firstError.status ?? '',
+                detail: firstError.detail,
+              ),
+            ],
+          );
+        }
+      }
+      throw TidalError(
+        errors: errorDoc.errors
+            .map(
+              (e) => TidalErrorItem(
+                category: e.status ?? '',
+                code: e.code,
+                detail: e.detail,
+              ),
+            )
+            .toList(),
+      );
+    }
 
-  if (response.statusCode > 400) {
-    final errors = (json["errors"] as List)
-        .map((json) => TidalErrorItem.fromJson(json))
-        .toList();
+    if (response.statusCode == 400) {
+      final errors = (json["errors"] as List<dynamic>?)
+              ?.map((e) => BadRequestTidalErrorItem.fromJson(e))
+              .toList() ??
+          [];
+      throw TidalError(errors: errors);
+    }
+
+    final errors = (json["errors"] as List<dynamic>?)
+            ?.map((e) => TidalErrorItem.fromJson(e))
+            .toList() ??
+        [];
     throw TidalError(errors: errors);
   }
 

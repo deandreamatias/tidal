@@ -1,10 +1,11 @@
 import 'package:http/http.dart' as http;
 
 import '../authorization/tidal_auth_token.dart';
-import '../search/search_api.dart';
-import '../search/search_for_catalog_items_impl.dart';
-import '../types/multiple_response.dart';
-import '../types/tidal_album.dart';
+import '../types/album/albums_multi_document.dart';
+import '../types/album/albums_multi_relationship_document.dart';
+import '../types/album/albums_single_document.dart';
+import '../types/track/tracks_multi_document.dart';
+import 'get_album_items_impl.dart';
 import 'get_albums_by_artist_impl.dart';
 import 'get_albums_by_barcode_id_impl.dart';
 import 'get_multiple_albums_impl.dart';
@@ -12,190 +13,183 @@ import 'get_similar_albums_for_given_album_impl.dart';
 import 'get_single_album_impl.dart';
 
 /// An abstract class that defines the contract for interacting with Tidal album-related operations.
-///
-/// Implementations of this class are responsible for fetching and managing album-related data
-/// from Tidal's APIs. The methods defined in this class include operations to retrieve albums by artist,
-/// retrieve a single album by its ID, obtain multiple albums by their IDs, and fetch albums by barcode ID.
 abstract class AlbumAPI {
-  /// Fetches multiple albums by a specific artist from Tidal.
-  ///
-  /// This method retrieves multiple albums associated with a particular artist identified by [artistId]
-  /// in a specific [countryCode]. Optional [offset] and [limit] parameters can be provided to paginate
-  /// the results.
-  ///
-  /// Parameters:
-  /// - [artistId]: The identifier of the artist whose albums are to be fetched.
-  /// - [countryCode]: The country code for the request.
-  /// - [offset]: Optional. The starting point for fetching albums.
-  /// - [limit]: Optional. The maximum number of albums to retrieve.
-  ///
-  /// Returns: A [Future] containing a [MultipleResponse] of [TidalAlbum] objects.
-  Future<MultipleResponse<TidalAlbum>> getAlbumsByArtist({
-    required String artistId,
-    required String countryCode,
-    int? offset,
-    int? limit,
-  });
-
   /// Retrieves a single album by its ID from Tidal.
   ///
-  /// This method fetches a single album identified by [albumId] in a specific [countryCode].
+  /// {@macro tidal.param.id}
   ///
-  /// Parameters:
-  /// - [albumId]: The identifier of the album to be fetched.
-  /// - [countryCode]: The country code for the request.
+  /// {@macro tidal.param.countryCode}
   ///
-  /// Returns: A [Future] containing the retrieved [TidalAlbum].
-  Future<TidalAlbum> getSingleAlbum({
+  /// {@macro tidal.param.include}
+  Future<AlbumsSingleResourceDataDocument> getSingleAlbum({
     required String albumId,
     required String countryCode,
+    List<String> include = const ['artists'],
   });
 
   /// Fetches multiple albums by their IDs from Tidal.
   ///
-  /// This method retrieves multiple albums identified by their [ids] from Tidal in a specific [countryCode].
+  /// The [ids] parameter accepts a list of album identifiers to fetch
+  /// in a single request.
   ///
-  /// Parameters:
-  /// - [ids]: A list of album identifiers to be fetched.
-  /// - [countryCode]: The country code for the request.
+  /// {@macro tidal.param.countryCode}
   ///
-  /// Returns: A [Future] containing a [MultipleResponse] of [TidalAlbum] objects.
-  Future<MultipleResponse<TidalAlbum>> getMultipleAlbums({
+  /// {@macro tidal.param.include}
+  Future<AlbumsMultiResourceDataDocument> getMultipleAlbums({
     required List<String> ids,
     required String countryCode,
+    List<String> include = const ['artists'],
   });
 
   /// Fetches multiple albums by their barcode identifier from Tidal.
   ///
-  /// This method retrieves multiple albums identified by their [barcodeId] from Tidal in a specific [countryCode].
+  /// The [barcodeId] is the UPC/EAN barcode associated with the album.
   ///
-  /// Parameters:
-  /// - [barcodeId]: The barcode identifier of the albums to be fetched.
-  /// - [countryCode]: The country code for the request.
+  /// {@macro tidal.param.countryCode}
   ///
-  /// Returns: A [Future] containing a [MultipleResponse] of [TidalAlbum] objects.
-  Future<MultipleResponse<TidalAlbum>> getAlbumsByBarcodeId({
+  /// {@macro tidal.param.include}
+  Future<AlbumsMultiResourceDataDocument> getAlbumsByBarcodeId({
     required String barcodeId,
     required String countryCode,
+    List<String> include = const ['artists'],
   });
 
-  /// Searches albums by given query string.
+  /// Fetches multiple albums by a specific artist from Tidal.
   ///
-  /// This methods returns multiple albums by searching the database with the [query] parameter in a specific [countryCode].
+  /// The [artistId] is the unique identifier of the artist whose albums
+  /// to retrieve.
   ///
-  /// Parameters:
-  /// - [query]: The query string to search.
-  /// - [countryCode]: The country code for the request.
-  /// - [offset]: Optional. The starting point for fetching albums.
-  /// - [limit]: Optional. The maximum number of albums to retrieve.
-  /// - [popularity]: Optional. The level popularity of the searched album.
-  Future<MultipleResponse<TidalAlbum>> search({
-    required String query,
+  /// {@macro tidal.param.countryCode}
+  ///
+  /// {@macro tidal.param.include}
+  ///
+  /// {@macro tidal.param.cursor}
+  Future<AlbumsMultiResourceDataDocument> getAlbumsByArtist({
+    required String artistId,
     required String countryCode,
-    int offset = 0,
-    int limit = 10,
-    TidalSearchPopularity popularity = TidalSearchPopularity.UNDEFINED,
+    List<String> include = const ['artists'],
+    String? cursor,
   });
 
   /// Retrieves a list of similar albums for a given album.
   ///
-  /// Parameters:
-  /// - [id]: The unique identifier of the target album.
-  /// - [countryCode]: The country code for which the search is performed.
-  /// - [offset]: The index from which to start retrieving similar albums (default is 0).
-  /// - [limit]: The maximum number of similar albums to retrieve (default is 10).
+  /// {@macro tidal.param.id}
   ///
-  /// Returns:
-  /// A [Future<List<String>>] representing the unique identifiers of similar albums.
-  Future<List<String>> getSimilarAlbumsForGivenAlbum({
+  /// {@macro tidal.param.countryCode}
+  ///
+  /// {@macro tidal.param.cursor}
+  Future<AlbumsMultiRelationshipDataDocument> getSimilarAlbumsForGivenAlbum({
     required String id,
     required String countryCode,
-    int offset = 0,
-    int limit = 10,
+    String? cursor,
+  });
+
+  /// Retrieves the items (tracks/videos) of an album.
+  ///
+  /// The [albumId] is the unique identifier of the album.
+  ///
+  /// {@macro tidal.param.countryCode}
+  ///
+  /// {@macro tidal.param.cursor}
+  Future<TracksMultiResourceDataDocument> getAlbumItems({
+    required String albumId,
+    required String countryCode,
+    String? cursor,
   });
 }
 
 /// An implementation of the [AlbumAPI] interface that interacts with the Tidal API.
+///
+/// Delegates each operation to a corresponding implementation function,
+/// passing along the HTTP [client] and [tidalAuthToken] for authentication.
 class AlbumAPIImpl implements AlbumAPI {
+  /// The HTTP client used for API requests.
   final http.Client client;
+
+  /// The authentication token for the TIDAL API.
   final TidalAuthToken tidalAuthToken;
 
+  /// Creates an [AlbumAPIImpl] with the given HTTP [client] and
+  /// [tidalAuthToken].
   const AlbumAPIImpl({required this.client, required this.tidalAuthToken});
 
   @override
-  Future<MultipleResponse<TidalAlbum>> getAlbumsByArtist({
-    required String artistId,
-    required String countryCode,
-    int? offset,
-    int? limit,
-  }) => getAlbumsByArtistImpl(
-    client,
-    tidalAuthToken: tidalAuthToken,
-    artistId: artistId,
-    countryCode: countryCode,
-  );
-
-  @override
-  Future<MultipleResponse<TidalAlbum>> getAlbumsByBarcodeId({
-    required String barcodeId,
-    required String countryCode,
-  }) => getAlbumsByBarcodeIdImpl(
-    client,
-    tidalAuthToken: tidalAuthToken,
-    barcodeId: barcodeId,
-    countryCode: countryCode,
-  );
-
-  @override
-  Future<MultipleResponse<TidalAlbum>> getMultipleAlbums({
-    required List<String> ids,
-    required String countryCode,
-  }) => getMultipleAlbumsImpl(
-    client,
-    tidalAuthToken: tidalAuthToken,
-    ids: ids,
-    countryCode: countryCode,
-  );
-
-  @override
-  Future<TidalAlbum> getSingleAlbum({
+  Future<AlbumsSingleResourceDataDocument> getSingleAlbum({
     required String albumId,
     required String countryCode,
+    List<String> include = const ['artists'],
   }) => getSingleAlbumImpl(
     client,
     tidalAuthToken: tidalAuthToken,
     id: albumId,
     countryCode: countryCode,
+    include: include,
   );
 
   @override
-  Future<MultipleResponse<TidalAlbum>> search({
-    required String query,
+  Future<AlbumsMultiResourceDataDocument> getMultipleAlbums({
+    required List<String> ids,
     required String countryCode,
-    int offset = 0,
-    int limit = 10,
-    TidalSearchPopularity popularity = TidalSearchPopularity.UNDEFINED,
-  }) => searchForCatalogItemsImpl(
+    List<String> include = const ['artists'],
+  }) => getMultipleAlbumsImpl(
     client,
     tidalAuthToken: tidalAuthToken,
-    query: query,
+    ids: ids,
     countryCode: countryCode,
-    offset: offset,
-    limit: limit,
-    popularity: popularity,
-    type: TidalSearchType.ALBUMS,
-  ).then((result) => result.albums);
+    include: include,
+  );
 
   @override
-  Future<List<String>> getSimilarAlbumsForGivenAlbum({
+  Future<AlbumsMultiResourceDataDocument> getAlbumsByBarcodeId({
+    required String barcodeId,
+    required String countryCode,
+    List<String> include = const ['artists'],
+  }) => getAlbumsByBarcodeIdImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    barcodeId: barcodeId,
+    countryCode: countryCode,
+    include: include,
+  );
+
+  @override
+  Future<AlbumsMultiResourceDataDocument> getAlbumsByArtist({
+    required String artistId,
+    required String countryCode,
+    List<String> include = const ['artists'],
+    String? cursor,
+  }) => getAlbumsByArtistImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    artistId: artistId,
+    countryCode: countryCode,
+    include: include,
+    cursor: cursor,
+  );
+
+  @override
+  Future<AlbumsMultiRelationshipDataDocument> getSimilarAlbumsForGivenAlbum({
     required String id,
     required String countryCode,
-    int offset = 0,
-    int limit = 10,
+    String? cursor,
   }) => getSimilarAlbumsForGivenAlbumImpl(
     client,
     tidalAuthToken: tidalAuthToken,
     id: id,
     countryCode: countryCode,
+    cursor: cursor,
+  );
+
+  @override
+  Future<TracksMultiResourceDataDocument> getAlbumItems({
+    required String albumId,
+    required String countryCode,
+    String? cursor,
+  }) => getAlbumItemsImpl(
+    client,
+    tidalAuthToken: tidalAuthToken,
+    albumId: albumId,
+    countryCode: countryCode,
+    cursor: cursor,
   );
 }

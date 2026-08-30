@@ -1,7 +1,16 @@
 name: tidal
 description: A Dart library for connecting to and interacting with the Tidal Developer Portal APIs.
 version: 0.3.0
-repository: https://github.com/filippomenchini/tidal
+repository: https://github.com/deandreamatias/tidal
+issue_tracker: https://github.com/deandreamatias/tidal/issues
+topics: 
+  - dart
+  - tidal
+  - music
+  - api
+  - streaming
+homepage: https://developer.tidal.com/
+funding: https://www.paypal.com/paypalme/deandreamatias
 
 environment:
   sdk: ^3.12.0

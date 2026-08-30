@@ -1,94 +1,70 @@
 import 'package:http/http.dart' as http;
 
 import '../authorization/tidal_auth_token.dart';
-import '../search/search_api.dart';
-import '../search/search_for_catalog_items_impl.dart';
-import '../types/multiple_response.dart';
-import '../types/tidal_artist.dart';
+import '../types/artist/artists_multi_document.dart';
+import '../types/artist/artists_multi_relationship_document.dart';
+import '../types/artist/artists_single_document.dart';
 import 'get_multiple_artists_impl.dart';
 import 'get_similar_artists_for_given_artist.dart';
 import 'get_single_artist_impl.dart';
 
 /// An abstract interface for accessing artist-related operations in the Tidal service.
-///
-/// This interface defines methods for fetching information about single artists or multiple artists
-/// from the Tidal service.
 abstract class ArtistAPI {
   /// Fetches information about a single artist based on their [id] and [countryCode].
   ///
-  /// This method retrieves information about a single artist from the Tidal service
-  /// using their unique [id] and the [countryCode] for the request.
+  /// {@macro tidal.param.id}
   ///
-  /// Parameters:
-  /// - [id]: The unique identifier of the artist to retrieve.
-  /// - [countryCode]: The country code for the request.
+  /// {@macro tidal.param.countryCode}
   ///
-  /// Returns: A [TidalArtist] object representing the requested artist.
-  Future<TidalArtist> getSingleArtist({
+  /// {@macro tidal.param.include}
+  Future<ArtistsSingleResourceDataDocument> getSingleArtist({
     required String id,
     required String countryCode,
+    List<String> include = const [],
   });
 
   /// Fetches information about multiple artists based on their [ids] and [countryCode].
   ///
-  /// This method retrieves information about multiple artists from the Tidal service
-  /// using a list of artist [ids] and the [countryCode] for the request.
+  /// The [ids] parameter accepts a list of artist identifiers to fetch
+  /// in a single request.
   ///
-  /// Parameters:
-  /// - [ids]: A list of unique identifiers for the artists to retrieve.
-  /// - [countryCode]: The country code for the request.
-  ///
-  /// Returns: A [MultipleResponse] containing [TidalArtist] objects for the requested artists.
-  Future<MultipleResponse<TidalArtist>> getMultipleArtists({
+  /// {@macro tidal.param.countryCode}
+  Future<ArtistsMultiResourceDataDocument> getMultipleArtists({
     required List<String> ids,
     required String countryCode,
   });
 
-  /// Searches artists by given query string.
-  ///
-  /// This methods returns multiple artists by searching the database with the [query] parameter in a specific [countryCode].
-  ///
-  /// Parameters:
-  /// - [query]: The query string to search.
-  /// - [countryCode]: The country code for the request.
-  /// - [offset]: Optional. The starting point for fetching albums.
-  /// - [limit]: Optional. The maximum number of artists to retrieve.
-  /// - [popularity]: Optional. The level popularity of the searched artists.
-  Future<MultipleResponse<TidalArtist>> search({
-    required String query,
-    required String countryCode,
-    int offset = 0,
-    int limit = 10,
-    TidalSearchPopularity popularity = TidalSearchPopularity.UNDEFINED,
-  });
-
   /// Retrieves a list of similar artists for a given artist.
   ///
-  /// Parameters:
-  /// - [id]: The unique identifier of the target artist.
-  /// - [countryCode]: The country code for which the search is performed.
-  /// - [offset]: The index from which to start retrieving similar artists (default is 0).
-  /// - [limit]: The maximum number of similar artists to retrieve (default is 10).
+  /// {@macro tidal.param.id}
   ///
-  /// Returns:
-  /// A [Future<List<String>>] representing the unique identifiers of similar artists.
-  Future<List<String>> getSimilarArtistsForGivenArtist({
+  /// {@macro tidal.param.countryCode}
+  ///
+  /// {@macro tidal.param.cursor}
+  Future<ArtistsMultiRelationshipDataDocument> getSimilarArtistsForGivenArtist({
     required String id,
     required String countryCode,
-    int offset = 0,
-    int limit = 10,
+    String? cursor,
   });
 }
 
 /// An implementation of the [ArtistAPI] interface that interacts with the Tidal API.
+///
+/// Delegates each operation to a corresponding implementation function,
+/// passing along the HTTP [client] and [tidalAuthToken] for authentication.
 class ArtistAPIImpl implements ArtistAPI {
+  /// The HTTP client used for API requests.
   final http.Client client;
+
+  /// The authentication token for the TIDAL API.
   final TidalAuthToken tidalAuthToken;
 
+  /// Creates an [ArtistAPIImpl] with the given HTTP [client] and
+  /// [tidalAuthToken].
   const ArtistAPIImpl({required this.client, required this.tidalAuthToken});
 
   @override
-  Future<MultipleResponse<TidalArtist>> getMultipleArtists({
+  Future<ArtistsMultiResourceDataDocument> getMultipleArtists({
     required List<String> ids,
     required String countryCode,
   }) => getMultipleArtistsImpl(
@@ -99,44 +75,28 @@ class ArtistAPIImpl implements ArtistAPI {
   );
 
   @override
-  Future<TidalArtist> getSingleArtist({
+  Future<ArtistsSingleResourceDataDocument> getSingleArtist({
     required String id,
     required String countryCode,
+    List<String> include = const [],
   }) => getSingleArtistImpl(
     client,
     tidalAuthToken: tidalAuthToken,
     id: id,
     countryCode: countryCode,
+    include: include,
   );
 
   @override
-  Future<MultipleResponse<TidalArtist>> search({
-    required String query,
-    required String countryCode,
-    int offset = 0,
-    int limit = 10,
-    TidalSearchPopularity popularity = TidalSearchPopularity.UNDEFINED,
-  }) => searchForCatalogItemsImpl(
-    client,
-    tidalAuthToken: tidalAuthToken,
-    query: query,
-    countryCode: countryCode,
-    offset: offset,
-    limit: limit,
-    popularity: popularity,
-    type: TidalSearchType.ARTISTS,
-  ).then((result) => result.artists);
-
-  @override
-  Future<List<String>> getSimilarArtistsForGivenArtist({
+  Future<ArtistsMultiRelationshipDataDocument> getSimilarArtistsForGivenArtist({
     required String id,
     required String countryCode,
-    int offset = 0,
-    int limit = 10,
+    String? cursor,
   }) => getSimilarArtistsForGivenArtistImpl(
     client,
     tidalAuthToken: tidalAuthToken,
     id: id,
     countryCode: countryCode,
+    cursor: cursor,
   );
 }

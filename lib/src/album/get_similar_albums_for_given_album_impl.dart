@@ -1,46 +1,45 @@
 import 'package:http/http.dart' as http;
 
 import '../authorization/tidal_auth_token.dart';
-import '../commons/handle_get_similar_response.dart';
 import '../commons/handle_http_response.dart';
+import '../commons/query_params.dart';
+import '../commons/tidal_api_config.dart';
+import '../types/album/albums_multi_relationship_document.dart';
 
-const _getSimilarAlbumsForGivenAlbum = 'https://openapi.tidal.com/albums';
-const _acceptHeader = {'accept': 'application/vnd.tidal.v1+json'};
-const _contentTypeHeader = {'Content-Type': 'application/vnd.tidal.v1+json'};
-
-/// Retrieves a list of similar albums for a given album.
+/// Fetches similar album relationships for a given album.
 ///
-/// Parameters:
-/// - [id]: The unique identifier of the target album.
-/// - [countryCode]: The country code for which the search is performed.
-/// - [offset]: The index from which to start retrieving similar albums (default is 0).
-/// - [limit]: The maximum number of similar albums to retrieve (default is 10).
+/// {@macro tidal.response.jsonApiDoc}
 ///
-/// Returns:
-/// A [Future<List<String>>] representing the unique identifiers of similar albums.
-Future<List<String>> getSimilarAlbumsForGivenAlbumImpl(
+/// [client] is the HTTP client used to make the request.
+/// [tidalAuthToken] is the authentication token for the TIDAL API.
+/// {@macro tidal.param.id}
+/// {@macro tidal.param.countryCode}
+/// {@macro tidal.param.cursor}
+Future<AlbumsMultiRelationshipDataDocument>
+    getSimilarAlbumsForGivenAlbumImpl(
   http.Client client, {
   required TidalAuthToken tidalAuthToken,
   required String id,
   required String countryCode,
-  int offset = 0,
-  int limit = 10,
+  String? cursor,
 }) async {
-  final offsetQuery = "&offset=$offset";
-  final limitQuery = "&limit=$limit";
+  final queryParams = QueryParams()
+    ..add('countryCode', countryCode)
+    ..addCursor(cursor);
+
   final response = await client.get(
     Uri.parse(
-      '$_getSimilarAlbumsForGivenAlbum/$id/similar?countryCode=$countryCode$offsetQuery$limitQuery',
+      '$tidalBaseUrl/albums/$id/relationships/similarAlbums?${queryParams.toQueryString()}',
     ),
     headers: {
-      ..._acceptHeader,
-      ..._contentTypeHeader,
+      ...tidalAcceptHeader,
+      ...tidalContentTypeHeader,
       ...tidalAuthToken.header,
     },
   );
 
   return handleHttpResponse(
     response: response,
-    onSuccessfulResponse: handleGetSimilarResponse,
+    onSuccessfulResponse: AlbumsMultiRelationshipDataDocument.fromJson,
   );
 }

@@ -2,55 +2,42 @@ import 'package:http/http.dart' as http;
 
 import '../authorization/tidal_auth_token.dart';
 import '../commons/handle_http_response.dart';
-import '../types/tidal_search_response.dart';
-import 'search_api.dart';
+import '../commons/query_params.dart';
+import '../commons/tidal_api_config.dart';
+import '../types/search/search_results_single_document.dart';
 
-const _searchForCatalogItemsEndpointUrl = 'https://openapi.tidal.com/search';
-const _acceptHeader = {'accept': 'application/vnd.tidal.v1+json'};
-const _contentTypeHeader = {'Content-Type': 'application/vnd.tidal.v1+json'};
-
-/// Retrieves a data set of items given a search query.
+/// Searches the TIDAL catalog for matching albums, artists, tracks, and videos.
 ///
-/// Parameters:
-/// - [client]: The HTTP client for making the API request.
-/// - [tidalAuthToken]: The Tidal authentication token.
-/// - [query]: The search query.
-/// - [countryCode]: The country code for localized results.
-/// - [offset]: The offset for paginating through search results (default is 0).
-/// - [limit]: The maximum number of items to retrieve per request (default is 10).
-/// - [type]: Optional parameter to filter results by item type.
-/// - [popularity]: Optional parameter to filter results by popularity.
+/// {@macro tidal.response.jsonApiDoc}
 ///
-/// Returns a [TidalMedia] instance representing the retrieved track.
-Future<TidalSearchResponse> searchForCatalogItemsImpl(
+/// [client] is the HTTP client used to make the request.
+/// [tidalAuthToken] is the authentication token for the TIDAL API.
+/// [query] is the search query string.
+/// {@macro tidal.param.countryCode}
+/// {@macro tidal.param.include}
+Future<SearchResultsSingleResourceDataDocument> searchForCatalogItemsImpl(
   http.Client client, {
   required TidalAuthToken tidalAuthToken,
   required String query,
   required String countryCode,
-  int offset = 0,
-  int limit = 10,
-  TidalSearchType type = TidalSearchType.UNDEFINED,
-  TidalSearchPopularity popularity = TidalSearchPopularity.UNDEFINED,
+  List<String> include = const ['albums', 'artists', 'tracks', 'videos'],
 }) async {
-  String typeQuery = type != TidalSearchType.UNDEFINED
-      ? "&type=${type.name}"
-      : "";
-  String popularityQuery = popularity != TidalSearchPopularity.UNDEFINED
-      ? "&popularity=${popularity.name}"
-      : "";
+  final queryParams = QueryParams()
+    ..add('countryCode', countryCode)
+    ..addInclude(include);
+
   final response = await client.get(
     Uri.parse(
-      '$_searchForCatalogItemsEndpointUrl?query=$query&offset=$offset&limit=$limit&countryCode=$countryCode$typeQuery$popularityQuery',
-    ),
+        '$tidalBaseUrl/searchResults/${Uri.encodeComponent(query)}?${queryParams.toQueryString()}'),
     headers: {
-      ..._acceptHeader,
-      ..._contentTypeHeader,
+      ...tidalAcceptHeader,
+      ...tidalContentTypeHeader,
       ...tidalAuthToken.header,
     },
   );
 
   return handleHttpResponse(
     response: response,
-    onSuccessfulResponse: TidalSearchResponse.fromJson,
+    onSuccessfulResponse: SearchResultsSingleResourceDataDocument.fromJson,
   );
 }

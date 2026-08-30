@@ -2,48 +2,40 @@ import 'package:http/http.dart' as http;
 
 import '../authorization/tidal_auth_token.dart';
 import '../commons/handle_http_response.dart';
-import '../types/multiple_response.dart';
-import '../types/tidal_artist.dart';
+import '../commons/query_params.dart';
+import '../commons/tidal_api_config.dart';
+import '../types/artist/artists_multi_document.dart';
 
-const _getMultipleArtistsEndpointUrl = 'https://openapi.tidal.com/artists';
-const _acceptHeader = {'accept': 'application/vnd.tidal.v1+json'};
-const _contentTypeHeader = {'Content-Type': 'application/vnd.tidal.v1+json'};
-
-/// Fetches information about multiple artists based on their [ids] and [countryCode].
+/// Fetches multiple artists by their IDs from the TIDAL API.
 ///
-/// This method retrieves information about multiple artists from the Tidal service
-/// using a list of artist [ids] and the [countryCode] for the request.
+/// {@macro tidal.response.jsonApiDoc}
 ///
-/// Parameters:
-/// - [client]: The HTTP client used to make the API request.
-/// - [tidalAuthToken]: The authentication token required for the request.
-/// - [ids]: A list of unique identifiers for the artists to retrieve.
-/// - [countryCode]: The country code for the request.
-///
-/// Returns: A [MultipleResponse] containing [TidalArtist] objects for the requested artists.
-Future<MultipleResponse<TidalArtist>> getMultipleArtistsImpl(
+/// [client] is the HTTP client used to make the request.
+/// [tidalAuthToken] is the authentication token for the TIDAL API.
+/// [ids] is the list of artist IDs to fetch.
+/// {@macro tidal.param.countryCode}
+Future<ArtistsMultiResourceDataDocument> getMultipleArtistsImpl(
   http.Client client, {
   required TidalAuthToken tidalAuthToken,
   required List<String> ids,
   required String countryCode,
 }) async {
-  final urlIds = ids.map((id) => "ids=$id").join("&");
+  final queryParams = QueryParams()..add('countryCode', countryCode);
+  for (final id in ids) {
+    queryParams.addFilter('id', id);
+  }
+
   final response = await client.get(
-    Uri.parse(
-      '$_getMultipleArtistsEndpointUrl?$urlIds&countryCode=$countryCode',
-    ),
+    Uri.parse('$tidalBaseUrl/artists?${queryParams.toQueryString()}'),
     headers: {
-      ..._acceptHeader,
-      ..._contentTypeHeader,
+      ...tidalAcceptHeader,
+      ...tidalContentTypeHeader,
       ...tidalAuthToken.header,
     },
   );
 
   return handleHttpResponse(
     response: response,
-    onSuccessfulResponse: (json) => MultipleResponse.fromJson(
-      json: json,
-      itemFactory: TidalArtist.fromJson,
-    ),
+    onSuccessfulResponse: ArtistsMultiResourceDataDocument.fromJson,
   );
 }

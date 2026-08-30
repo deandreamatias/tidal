@@ -8,6 +8,7 @@ class TidalAuthError extends Equatable {
   /// A message describing the authentication error.
   final String errorMessage;
 
+  /// Creates a [TidalAuthError] with the given [errorCode] and [errorMessage].
   const TidalAuthError({required this.errorCode, required this.errorMessage});
 
   @override

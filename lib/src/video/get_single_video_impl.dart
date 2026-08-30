@@ -2,38 +2,41 @@ import 'package:http/http.dart' as http;
 
 import '../authorization/tidal_auth_token.dart';
 import '../commons/handle_http_response.dart';
-import '../types/tidal_media.dart';
+import '../commons/query_params.dart';
+import '../commons/tidal_api_config.dart';
+import '../types/video/videos_single_document.dart';
 
-const _getSingleVideoEndpointUrl = 'https://openapi.tidal.com/videos';
-const _acceptHeader = {'accept': 'application/vnd.tidal.v1+json'};
-const _contentTypeHeader = {'Content-Type': 'application/vnd.tidal.v1+json'};
-
-/// Retrieves a single Tidal video using its unique identifier.
+/// Fetches a single video by its ID from the TIDAL API.
 ///
-/// Parameters:
-/// - [client]: The HTTP client for making the API request.
-/// - [tidalAuthToken]: The Tidal authentication token.
-/// - [id]: The unique identifier of the video to retrieve.
-/// - [countryCode]: The country code for regional data filtering.
+/// {@macro tidal.response.jsonApiDoc}
 ///
-/// Returns a [TidalMedia] instance representing the retrieved video.
-Future<TidalMedia> getSingleVideoImpl(
+/// [client] is the HTTP client used to make the request.
+/// [tidalAuthToken] is the authentication token for the TIDAL API.
+/// {@macro tidal.param.id}
+/// {@macro tidal.param.countryCode}
+/// {@macro tidal.param.include}
+Future<VideosSingleResourceDataDocument> getSingleVideoImpl(
   http.Client client, {
   required TidalAuthToken tidalAuthToken,
   required String id,
   required String countryCode,
+  List<String> include = const ['artists', 'albums'],
 }) async {
+  final queryParams = QueryParams()
+    ..add('countryCode', countryCode)
+    ..addInclude(include);
+
   final response = await client.get(
-    Uri.parse('$_getSingleVideoEndpointUrl/$id?countryCode=$countryCode'),
+    Uri.parse('$tidalBaseUrl/videos/$id?${queryParams.toQueryString()}'),
     headers: {
-      ..._acceptHeader,
-      ..._contentTypeHeader,
+      ...tidalAcceptHeader,
+      ...tidalContentTypeHeader,
       ...tidalAuthToken.header,
     },
   );
 
   return handleHttpResponse(
     response: response,
-    onSuccessfulResponse: (json) => TidalMedia.fromJson(json["resource"]),
+    onSuccessfulResponse: VideosSingleResourceDataDocument.fromJson,
   );
 }

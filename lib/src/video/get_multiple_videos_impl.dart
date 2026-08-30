@@ -2,45 +2,40 @@ import 'package:http/http.dart' as http;
 
 import '../authorization/tidal_auth_token.dart';
 import '../commons/handle_http_response.dart';
-import '../types/multiple_response.dart';
-import '../types/tidal_media.dart';
+import '../commons/query_params.dart';
+import '../commons/tidal_api_config.dart';
+import '../types/video/videos_multi_document.dart';
 
-const _getMultipleVideosEndpointUrl = 'https://openapi.tidal.com/videos';
-const _acceptHeader = {'accept': 'application/vnd.tidal.v1+json'};
-const _contentTypeHeader = {'Content-Type': 'application/vnd.tidal.v1+json'};
-
-/// Retrieves multiple Tidal videos based on their unique IDs.
+/// Fetches multiple videos by their IDs from the TIDAL API.
 ///
-/// Parameters:
-/// - [client]: The HTTP client for making the API request.
-/// - [tidalAuthToken]: The Tidal authentication token for authorization.
-/// - [ids]: A list of unique video IDs to retrieve.
-/// - [countryCode]: The country code for the requested videos.
+/// {@macro tidal.response.jsonApiDoc}
 ///
-/// Returns a [Future] containing a [MultipleResponse] of [TidalMedia] instances.
-///
-/// Throws a [TidalError] in case of API errors, which includes [TidalErrorItem] details.
-Future<MultipleResponse<TidalMedia>> getMultipleVideosImpl(
+/// [client] is the HTTP client used to make the request.
+/// [tidalAuthToken] is the authentication token for the TIDAL API.
+/// [ids] is the list of video IDs to fetch.
+/// {@macro tidal.param.countryCode}
+Future<VideosMultiResourceDataDocument> getMultipleVideosImpl(
   http.Client client, {
   required TidalAuthToken tidalAuthToken,
   required List<String> ids,
   required String countryCode,
 }) async {
-  final urlIds = ids.map((id) => "ids=$id").join("&");
+  final queryParams = QueryParams()..add('countryCode', countryCode);
+  for (final id in ids) {
+    queryParams.addFilter('id', id);
+  }
+
   final response = await client.get(
-    Uri.parse(
-      '$_getMultipleVideosEndpointUrl?$urlIds&countryCode=$countryCode',
-    ),
+    Uri.parse('$tidalBaseUrl/videos?${queryParams.toQueryString()}'),
     headers: {
-      ..._acceptHeader,
-      ..._contentTypeHeader,
+      ...tidalAcceptHeader,
+      ...tidalContentTypeHeader,
       ...tidalAuthToken.header,
     },
   );
 
   return handleHttpResponse(
     response: response,
-    onSuccessfulResponse: (json) =>
-        MultipleResponse.fromJson(json: json, itemFactory: TidalMedia.fromJson),
+    onSuccessfulResponse: VideosMultiResourceDataDocument.fromJson,
   );
 }

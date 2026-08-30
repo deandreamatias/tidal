@@ -2,22 +2,38 @@ import 'package:http/http.dart' as http;
 
 import 'album/album_api.dart';
 import 'artist/artist_api.dart';
-import 'authorization/authorize.dart';
+import 'authorization/tidal_auth_token.dart';
+import 'authorization/token_repository.dart';
 import 'search/search_api.dart';
 import 'tidal_base.dart';
 import 'track/track_api.dart';
 import 'video/video_api.dart';
 
-/// An implementation of the [Tidal] interface that provides access to artist and album-related operations.
+/// An implementation of the [Tidal] interface.
+///
+/// Wires together the individual API implementations and manages
+/// the underlying HTTP client lifecycle.
 class TidalImpl implements Tidal {
+  /// The [ArtistAPI] implementation for artist-related operations.
   final ArtistAPI artistAPI;
+
+  /// The [AlbumAPI] implementation for album-related operations.
   final AlbumAPI albumAPI;
+
+  /// The [TrackAPI] implementation for track-related operations.
   final TrackAPI trackAPI;
+
+  /// The [VideoAPI] implementation for video-related operations.
   final VideoAPI videoAPI;
+
+  /// The [SearchAPI] implementation for search operations.
   final SearchAPI searchAPI;
+
+  /// The HTTP client shared by all API implementations.
   final http.Client client;
 
-  /// Creates a [TidalImpl] instance with the provided artist and album API implementations and an HTTP client.
+  /// Creates a [TidalImpl] with the given API implementations and HTTP
+  /// [client].
   TidalImpl({
     required this.artistAPI,
     required this.albumAPI,
@@ -42,47 +58,55 @@ class TidalImpl implements Tidal {
   @override
   SearchAPI get search => searchAPI;
 
+  /// Closes the underlying HTTP client, releasing associated resources.
   @override
   void dispose() => client.close();
 }
 
 /// Initializes and sets up a Tidal instance for making API requests.
-///
-/// Parameters:
-/// - [clientId]: The client ID for authentication.
-/// - [clientSecret]: The client secret for authentication.
-///
-/// Returns a [Tidal] instance for interacting with the Tidal service.
 Future<Tidal> initializeImpl({
   required String clientId,
   required String clientSecret,
 }) async {
   final client = http.Client();
 
-  final currentDateTime = DateTime.now();
-
-  final tidalAuthToken = await authorize(
-    client,
+  final tokenRepository = TokenRepository(
+    client: client,
     clientId: clientId,
     clientSecret: clientSecret,
-    currentDateTime: currentDateTime,
   );
 
-  final artistAPI = ArtistAPIImpl(
+  final tidalAuthToken = await tokenRepository.getCredentials();
+
+  return _createTidal(
     client: client,
     tidalAuthToken: tidalAuthToken,
   );
+}
 
+/// Initializes a Tidal instance with an existing [CredentialsProvider].
+Future<Tidal> initializeImplWithCredentials({
+  required CredentialsProvider credentialsProvider,
+}) async {
+  final client = http.Client();
+
+  final tidalAuthToken = await credentialsProvider.getCredentials();
+
+  return _createTidal(
+    client: client,
+    tidalAuthToken: tidalAuthToken,
+  );
+}
+
+Tidal _createTidal({
+  required http.Client client,
+  required TidalAuthToken tidalAuthToken,
+}) {
+  final artistAPI = ArtistAPIImpl(client: client, tidalAuthToken: tidalAuthToken);
   final albumAPI = AlbumAPIImpl(client: client, tidalAuthToken: tidalAuthToken);
-
   final trackAPI = TrackAPIImpl(client: client, tidalAuthToken: tidalAuthToken);
-
   final videoAPI = VideoAPIImpl(client: client, tidalAuthToken: tidalAuthToken);
-
-  final searchAPI = SearchAPIImpl(
-    client: client,
-    tidalAuthToken: tidalAuthToken,
-  );
+  final searchAPI = SearchAPIImpl(client: client, tidalAuthToken: tidalAuthToken);
 
   return TidalImpl(
     artistAPI: artistAPI,

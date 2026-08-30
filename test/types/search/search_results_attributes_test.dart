@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:test/test.dart';
 import 'package:tidal/tidal.dart';
 
@@ -14,11 +15,21 @@ void main() {
       expect(attrs.query, 'jayz');
     });
 
-    test('Should default to empty string for missing fields', () {
-      final attrs = SearchResultsAttributes.fromJson(<String, dynamic>{});
-      expect(attrs.trackingId, '');
+    test('Should throw when required fields are missing', () {
+      expect(
+        () => SearchResultsAttributes.fromJson(<String, dynamic>{}),
+        throwsA(isA<PickException>()),
+      );
+    });
+
+    test('Should construct from JSON with only required fields', () {
+      final attrs = SearchResultsAttributes.fromJson({
+        'trackingId': 'track-abc-123',
+        'query': 'jayz',
+      });
+      expect(attrs.trackingId, 'track-abc-123');
       expect(attrs.didYouMean, isNull);
-      expect(attrs.query, '');
+      expect(attrs.query, 'jayz');
     });
 
     test('Should have correct Equatable props', () {

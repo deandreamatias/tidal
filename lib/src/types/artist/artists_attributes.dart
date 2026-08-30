@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:equatable/equatable.dart';
 
 import '../shared/catalog_enums.dart';
@@ -42,16 +43,19 @@ class ArtistsAttributes extends Equatable {
 
   factory ArtistsAttributes.fromJson(Map<String, dynamic> json) {
     return ArtistsAttributes(
-      contributionsEnabled: json['contributionsEnabled'] as bool?,
-      contributionsSalesPitch: json['contributionsSalesPitch'] as String?,
-      externalLinks: (json['externalLinks'] as List<dynamic>?)
-          ?.map((e) => ExternalLink.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      handle: json['handle'] as String?,
-      name: json['name'] as String? ?? '',
-      ownerType: enumFromName(OwnerType.values, json['ownerType']),
-      popularity: (json['popularity'] as num?)?.toDouble() ?? 0.0,
-      spotlighted: json['spotlighted'] as bool?,
+      contributionsEnabled: pick(json, 'contributionsEnabled').asBoolOrNull(),
+      contributionsSalesPitch: pick(
+        json,
+        'contributionsSalesPitch',
+      ).asStringOrNull(),
+      externalLinks: pick(json, 'externalLinks').asListOrNull(
+        (it) => ExternalLink.fromJson(it.value as Map<String, dynamic>),
+      ),
+      handle: pick(json, 'handle').asStringOrNull(),
+      name: pick(json, 'name').required().asStringOrThrow(),
+      ownerType: enumFromName(OwnerType.values, pick(json, 'ownerType').value),
+      popularity: pick(json, 'popularity').required().asDoubleOrThrow(),
+      spotlighted: pick(json, 'spotlighted').asBoolOrNull(),
     );
   }
 

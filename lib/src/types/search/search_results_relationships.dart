@@ -33,24 +33,12 @@ class SearchResultsRelationships extends Equatable {
 
   factory SearchResultsRelationships.fromJson(Map<String, dynamic> json) {
     return SearchResultsRelationships(
-      albums: json['albums'] != null
-          ? RelationshipData.fromJson(json['albums'] as Map<String, dynamic>)
-          : null,
-      artists: json['artists'] != null
-          ? RelationshipData.fromJson(json['artists'] as Map<String, dynamic>)
-          : null,
-      tracks: json['tracks'] != null
-          ? RelationshipData.fromJson(json['tracks'] as Map<String, dynamic>)
-          : null,
-      videos: json['videos'] != null
-          ? RelationshipData.fromJson(json['videos'] as Map<String, dynamic>)
-          : null,
-      playlists: json['playlists'] != null
-          ? RelationshipData.fromJson(json['playlists'] as Map<String, dynamic>)
-          : null,
-      topHits: json['topHits'] != null
-          ? RelationshipData.fromJson(json['topHits'] as Map<String, dynamic>)
-          : null,
+      albums: relationshipDataFromJson(json, 'albums'),
+      artists: relationshipDataFromJson(json, 'artists'),
+      tracks: relationshipDataFromJson(json, 'tracks'),
+      videos: relationshipDataFromJson(json, 'videos'),
+      playlists: relationshipDataFromJson(json, 'playlists'),
+      topHits: relationshipDataFromJson(json, 'topHits'),
     );
   }
 

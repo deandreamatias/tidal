@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:equatable/equatable.dart';
 
 import '../shared/catalog_enums.dart';
@@ -51,23 +52,24 @@ class VideosAttributes extends Equatable {
 
   factory VideosAttributes.fromJson(Map<String, dynamic> json) {
     return VideosAttributes(
-      availability: (json['availability'] as List<dynamic>?)
-          ?.map((e) => enumFromName(Availability.values, e))
-          .whereType<Availability>()
+      availability: pick(json, 'availability')
+          .asListOrNull((it) => enumFromName(Availability.values, it.value))
+          ?.whereType<Availability>()
           .toList(),
-      copyright: json['copyright'] != null
-          ? Copyright.fromJson(json['copyright'] as Map<String, dynamic>)
-          : null,
-      duration: json['duration'] as String? ?? '',
-      explicit: json['explicit'] as bool? ?? false,
-      externalLinks: (json['externalLinks'] as List<dynamic>?)
-          ?.map((e) => ExternalLink.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      isrc: json['isrc'] as String? ?? '',
-      popularity: (json['popularity'] as num?)?.toDouble() ?? 0.0,
-      releaseDate: json['releaseDate'] as String?,
-      title: json['title'] as String? ?? '',
-      version: json['version'] as String?,
+      copyright: pick(
+        json,
+        'copyright',
+      ).letOrNull((it) => Copyright.fromJson(it.value as Map<String, dynamic>)),
+      duration: pick(json, 'duration').required().asStringOrThrow(),
+      explicit: pick(json, 'explicit').required().asBoolOrThrow(),
+      externalLinks: pick(json, 'externalLinks').asListOrNull(
+        (it) => ExternalLink.fromJson(it.value as Map<String, dynamic>),
+      ),
+      isrc: pick(json, 'isrc').required().asStringOrThrow(),
+      popularity: pick(json, 'popularity').required().asDoubleOrThrow(),
+      releaseDate: pick(json, 'releaseDate').asStringOrNull(),
+      title: pick(json, 'title').required().asStringOrThrow(),
+      version: pick(json, 'version').asStringOrNull(),
     );
   }
 

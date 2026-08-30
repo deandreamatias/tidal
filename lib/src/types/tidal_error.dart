@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:equatable/equatable.dart';
 
 /// The source location of a JSON:API error.
@@ -15,9 +16,9 @@ class TidalApiErrorSource extends Equatable {
 
   factory TidalApiErrorSource.fromJson(Map<String, dynamic> json) {
     return TidalApiErrorSource(
-      parameter: json['parameter'] as String?,
-      pointer: json['pointer'] as String?,
-      header: json['header'] as String?,
+      parameter: pick(json, 'parameter').asStringOrNull(),
+      pointer: pick(json, 'pointer').asStringOrNull(),
+      header: pick(json, 'header').asStringOrNull(),
     );
   }
 
@@ -57,13 +58,13 @@ class TidalApiError extends Equatable {
 
   factory TidalApiError.fromJson(Map<String, dynamic> json) {
     return TidalApiError(
-      id: json['id'] as String?,
-      status: json['status'] as String?,
-      code: json['code'] as String? ?? '',
-      detail: json['detail'] as String? ?? '',
-      source: json['source'] != null
-          ? TidalApiErrorSource.fromJson(json['source'] as Map<String, dynamic>)
-          : null,
+      id: pick(json, 'id').asStringOrNull(),
+      status: pick(json, 'status').asStringOrNull(),
+      code: pick(json, 'code').required().asStringOrThrow(),
+      detail: pick(json, 'detail').required().asStringOrThrow(),
+      source: pick(json, 'source').letOrNull(
+        (it) => TidalApiErrorSource.fromJson(it.value as Map<String, dynamic>),
+      ),
     );
   }
 
@@ -83,12 +84,11 @@ class TidalApiErrorDocument extends Equatable {
   const TidalApiErrorDocument({required this.errors});
 
   factory TidalApiErrorDocument.fromJson(Map<String, dynamic> json) {
-    final errorsList =
-        (json['errors'] as List<dynamic>?)
-            ?.map((e) => TidalApiError.fromJson(e as Map<String, dynamic>))
-            .toList() ??
-        [];
-    return TidalApiErrorDocument(errors: errorsList);
+    return TidalApiErrorDocument(
+      errors: pick(json, 'errors').asListOrEmpty(
+        (it) => TidalApiError.fromJson(it.value as Map<String, dynamic>),
+      ),
+    );
   }
 
   @override

@@ -3,7 +3,9 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:test/test.dart';
 import 'package:tidal/src/commons/handle_http_response.dart';
+import 'package:tidal/src/types/artist/artists_resource_object.dart';
 import 'package:tidal/src/types/tidal_error.dart';
+import 'package:tidal/src/types/tidal_parse_exception.dart';
 
 void main() {
   group('handleHttpResponse', () {
@@ -148,6 +150,50 @@ void main() {
             onSuccessfulResponse: (json) => json,
           ),
           throwsA(isA<FormatException>()),
+        );
+      });
+    });
+
+    group('When parsing throws a PickException', () {
+      test('Should rethrow as TidalParseException for successful response', () {
+        // Arrange
+        final response = http.Response('{"attributes": {"name": "test"}}', 200);
+
+        // Act & Assert
+        expect(
+          () => handleHttpResponse(
+            response: response,
+            onSuccessfulResponse: ArtistsResourceObject.fromJson,
+          ),
+          throwsA(
+            isA<TidalParseException>().having(
+              (e) => e.message,
+              'message',
+              contains('id'),
+            ),
+          ),
+        );
+      });
+
+      test('Should rethrow as TidalParseException for malformed error '
+          'document', () {
+        // Arrange
+        final response = http.Response(
+          jsonEncode({
+            'errors': [
+              {'status': '400'},
+            ],
+          }),
+          400,
+        );
+
+        // Act & Assert
+        expect(
+          () => handleHttpResponse(
+            response: response,
+            onSuccessfulResponse: (json) => json,
+          ),
+          throwsA(isA<TidalParseException>()),
         );
       });
     });

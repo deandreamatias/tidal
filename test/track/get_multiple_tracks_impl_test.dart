@@ -25,7 +25,9 @@ void main() {
         "copyright": {"text": "(p)(c) 2017 S. CARTER ENTERPRISES, LLC. MARKETED BY ROC NATION & DISTRIBUTED BY ROC NATION/UMG RECORDINGS INC."},
         "explicit": true,
         "popularity": 0.85,
-        "mediaTags": ["HIRES_LOSSLESS"]
+        "mediaTags": ["HIRES_LOSSLESS"],
+        "key": "CSharp",
+        "keyScale": "MAJOR"
       },
       "relationships": {
         "artists": {
@@ -66,6 +68,8 @@ void main() {
               'explicit': true,
               'popularity': 0.85,
               'mediaTags': ['HIRES_LOSSLESS'],
+              'key': 'CSharp',
+              'keyScale': 'MAJOR',
             },
             'relationships': {
               'artists': {

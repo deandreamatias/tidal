@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:test/test.dart';
 import 'package:tidal/tidal.dart';
 
@@ -8,9 +9,11 @@ void main() {
       expect(copyright.text, '© 2024 Test Label');
     });
 
-    test('Should default to empty string for missing text', () {
-      final copyright = Copyright.fromJson(<String, dynamic>{});
-      expect(copyright.text, '');
+    test('Should throw when text is missing', () {
+      expect(
+        () => Copyright.fromJson(<String, dynamic>{}),
+        throwsA(isA<PickException>()),
+      );
     });
 
     test('Should have correct Equatable props', () {

@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:equatable/equatable.dart';
 
 import '../shared/catalog_enums.dart';
@@ -83,31 +84,41 @@ class TracksAttributes extends Equatable {
 
   factory TracksAttributes.fromJson(Map<String, dynamic> json) {
     return TracksAttributes(
-      accessType: enumFromName(AccessType.values, json['accessType']),
-      ai: json['ai'] as bool?,
-      availability: (json['availability'] as List<dynamic>?)
-          ?.map((e) => enumFromName(Availability.values, e))
-          .whereType<Availability>()
+      accessType: enumFromName(
+        AccessType.values,
+        pick(json, 'accessType').value,
+      ),
+      ai: pick(json, 'ai').asBoolOrNull(),
+      availability: pick(json, 'availability')
+          .asListOrNull((it) => enumFromName(Availability.values, it.value))
+          ?.whereType<Availability>()
           .toList(),
-      bpm: (json['bpm'] as num?)?.toDouble(),
-      copyright: json['copyright'] != null
-          ? Copyright.fromJson(json['copyright'] as Map<String, dynamic>)
-          : null,
-      createdAt: json['createdAt'] as String?,
-      duration: json['duration'] as String? ?? '',
-      explicit: json['explicit'] as bool? ?? false,
-      externalLinks: (json['externalLinks'] as List<dynamic>?)
-          ?.map((e) => ExternalLink.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      isrc: json['isrc'] as String? ?? '',
-      key: enumFromName(MusicalKey.values, json['key']),
-      keyScale: enumFromName(KeyScale.values, json['keyScale']),
-      mediaTags: (json['mediaTags'] as List<dynamic>?)?.cast<String>(),
-      popularity: (json['popularity'] as num?)?.toDouble() ?? 0.0,
-      spotlighted: json['spotlighted'] as bool?,
-      title: json['title'] as String? ?? '',
-      toneTags: (json['toneTags'] as List<dynamic>?)?.cast<String>(),
-      version: json['version'] as String?,
+      bpm: pick(json, 'bpm').asDoubleOrNull(),
+      copyright: pick(
+        json,
+        'copyright',
+      ).letOrNull((it) => Copyright.fromJson(it.value as Map<String, dynamic>)),
+      createdAt: pick(json, 'createdAt').asStringOrNull(),
+      duration: pick(json, 'duration').required().asStringOrThrow(),
+      explicit: pick(json, 'explicit').required().asBoolOrThrow(),
+      externalLinks: pick(json, 'externalLinks').asListOrNull(
+        (it) => ExternalLink.fromJson(it.value as Map<String, dynamic>),
+      ),
+      isrc: pick(json, 'isrc').required().asStringOrThrow(),
+      key: enumFromName(MusicalKey.values, pick(json, 'key').required().value),
+      keyScale: enumFromName(
+        KeyScale.values,
+        pick(json, 'keyScale').required().value,
+      ),
+      mediaTags: pick(
+        json,
+        'mediaTags',
+      ).required().asListOrThrow((it) => it.value as String),
+      popularity: pick(json, 'popularity').required().asDoubleOrThrow(),
+      spotlighted: pick(json, 'spotlighted').asBoolOrNull(),
+      title: pick(json, 'title').required().asStringOrThrow(),
+      toneTags: pick(json, 'toneTags').asListOrNull((it) => it.value as String),
+      version: pick(json, 'version').asStringOrNull(),
     );
   }
 

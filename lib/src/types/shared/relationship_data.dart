@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:equatable/equatable.dart';
 
 import 'resource_identifier.dart';
@@ -10,12 +11,11 @@ class RelationshipData extends Equatable {
   const RelationshipData({required this.data});
 
   factory RelationshipData.fromJson(Map<String, dynamic> json) {
-    final dataList =
-        (json['data'] as List<dynamic>?)
-            ?.map((e) => ResourceIdentifier.fromJson(e as Map<String, dynamic>))
-            .toList() ??
-        [];
-    return RelationshipData(data: dataList);
+    return RelationshipData(
+      data: pick(json, 'data').asListOrEmpty(
+        (it) => ResourceIdentifier.fromJson(it.value as Map<String, dynamic>),
+      ),
+    );
   }
 
   @override
@@ -29,10 +29,9 @@ RelationshipData? relationshipDataFromJson(
   Map<String, dynamic> json,
   String key,
 ) {
-  final relationship = json[key];
-  return relationship != null
-      ? RelationshipData.fromJson(relationship as Map<String, dynamic>)
-      : null;
+  return pick(json, key).letOrNull(
+    (it) => RelationshipData.fromJson(it.value as Map<String, dynamic>),
+  );
 }
 
 /// Parses the to-one relationship stored under [key] in [json].
@@ -42,8 +41,7 @@ ResourceIdentifier? singleRelationshipIdentifierFromJson(
   Map<String, dynamic> json,
   String key,
 ) {
-  final data = (json[key] as Map<String, dynamic>?)?['data'];
-  return data != null
-      ? ResourceIdentifier.fromJson(data as Map<String, dynamic>)
-      : null;
+  return pick(json, key, 'data').letOrNull(
+    (it) => ResourceIdentifier.fromJson(it.value as Map<String, dynamic>),
+  );
 }

@@ -1,3 +1,5 @@
+import 'package:deep_pick/deep_pick.dart';
+
 /// Pagination links from a JSON:API collection response.
 class TidalPagination {
   /// The cursor for the next page, or `null` if no more pages.
@@ -16,11 +18,10 @@ class TidalPagination {
 
   /// Parses a JSON:API `links` object in the shape `{self, next, meta}`.
   factory TidalPagination.fromJson(Map<String, dynamic> json) {
-    final meta = json['meta'] as Map<String, dynamic>?;
     return TidalPagination(
-      nextCursor: meta?['nextCursor'] as String?,
-      selfUrl: json['self'] as String?,
-      nextUrl: json['next'] as String?,
+      nextCursor: pick(json, 'meta', 'nextCursor').asStringOrNull(),
+      selfUrl: pick(json, 'self').asStringOrNull(),
+      nextUrl: pick(json, 'next').asStringOrNull(),
     );
   }
 }

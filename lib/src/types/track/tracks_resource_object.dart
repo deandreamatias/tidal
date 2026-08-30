@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:equatable/equatable.dart';
 
 import 'tracks_attributes.dart';
@@ -28,18 +29,14 @@ class TracksResourceObject extends Equatable {
 
   factory TracksResourceObject.fromJson(Map<String, dynamic> json) {
     return TracksResourceObject(
-      id: json['id'] as String? ?? '',
-      type: json['type'] as String? ?? 'tracks',
-      attributes: json['attributes'] != null
-          ? TracksAttributes.fromJson(
-              json['attributes'] as Map<String, dynamic>,
-            )
-          : null,
-      relationships: json['relationships'] != null
-          ? TracksRelationships.fromJson(
-              json['relationships'] as Map<String, dynamic>,
-            )
-          : null,
+      id: pick(json, 'id').required().asStringOrThrow(),
+      type: pick(json, 'type').required().asStringOrThrow(),
+      attributes: pick(json, 'attributes').letOrNull(
+        (it) => TracksAttributes.fromJson(it.value as Map<String, dynamic>),
+      ),
+      relationships: pick(json, 'relationships').letOrNull(
+        (it) => TracksRelationships.fromJson(it.value as Map<String, dynamic>),
+      ),
     );
   }
 

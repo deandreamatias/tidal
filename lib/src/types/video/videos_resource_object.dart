@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:equatable/equatable.dart';
 
 import 'videos_attributes.dart';
@@ -28,18 +29,14 @@ class VideosResourceObject extends Equatable {
 
   factory VideosResourceObject.fromJson(Map<String, dynamic> json) {
     return VideosResourceObject(
-      id: json['id'] as String? ?? '',
-      type: json['type'] as String? ?? 'videos',
-      attributes: json['attributes'] != null
-          ? VideosAttributes.fromJson(
-              json['attributes'] as Map<String, dynamic>,
-            )
-          : null,
-      relationships: json['relationships'] != null
-          ? VideosRelationships.fromJson(
-              json['relationships'] as Map<String, dynamic>,
-            )
-          : null,
+      id: pick(json, 'id').required().asStringOrThrow(),
+      type: pick(json, 'type').required().asStringOrThrow(),
+      attributes: pick(json, 'attributes').letOrNull(
+        (it) => VideosAttributes.fromJson(it.value as Map<String, dynamic>),
+      ),
+      relationships: pick(json, 'relationships').letOrNull(
+        (it) => VideosRelationships.fromJson(it.value as Map<String, dynamic>),
+      ),
     );
   }
 

@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:test/test.dart';
 import 'package:tidal/tidal.dart';
 
@@ -33,16 +34,29 @@ void main() {
       expect(attrs.externalLinks, hasLength(1));
     });
 
-    test('Should default to empty/zero for missing fields', () {
-      final attrs = VideosAttributes.fromJson(<String, dynamic>{});
-      expect(attrs.title, '');
+    test('Should throw when required fields are missing', () {
+      expect(
+        () => VideosAttributes.fromJson(<String, dynamic>{}),
+        throwsA(isA<PickException>()),
+      );
+    });
+
+    test('Should construct from JSON with only required fields', () {
+      final attrs = VideosAttributes.fromJson({
+        'title': 'Test Video',
+        'isrc': 'USRC17607839',
+        'duration': 'PT4M30S',
+        'explicit': true,
+        'popularity': 0.6,
+      });
+      expect(attrs.title, 'Test Video');
       expect(attrs.version, isNull);
-      expect(attrs.isrc, '');
-      expect(attrs.duration, '');
+      expect(attrs.isrc, 'USRC17607839');
+      expect(attrs.duration, 'PT4M30S');
       expect(attrs.copyright, isNull);
       expect(attrs.releaseDate, isNull);
-      expect(attrs.explicit, isFalse);
-      expect(attrs.popularity, 0.0);
+      expect(attrs.explicit, isTrue);
+      expect(attrs.popularity, 0.6);
       expect(attrs.availability, isNull);
       expect(attrs.externalLinks, isNull);
     });

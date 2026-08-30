@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:test/test.dart';
 import 'package:tidal/tidal.dart';
 
@@ -9,6 +10,7 @@ void main() {
         'type': 'searchResults',
         'attributes': {
           'trackingId': 'track-abc',
+          'query': 'jayz',
           'didYouMean': 'did you mean...',
         },
         'relationships': {
@@ -31,9 +33,19 @@ void main() {
       expect(obj.relationships, isNotNull);
     });
 
-    test('Should default to empty for missing fields', () {
-      final obj = SearchResultsResourceObject.fromJson(<String, dynamic>{});
-      expect(obj.id, '');
+    test('Should throw when required fields are missing', () {
+      expect(
+        () => SearchResultsResourceObject.fromJson(<String, dynamic>{}),
+        throwsA(isA<PickException>()),
+      );
+    });
+
+    test('Should construct from JSON with only required fields', () {
+      final obj = SearchResultsResourceObject.fromJson({
+        'id': 'search-1',
+        'type': 'searchResults',
+      });
+      expect(obj.id, 'search-1');
       expect(obj.type, 'searchResults');
       expect(obj.attributes, isNull);
       expect(obj.relationships, isNull);

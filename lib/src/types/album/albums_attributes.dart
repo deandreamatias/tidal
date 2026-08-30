@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:equatable/equatable.dart';
 
 import '../shared/catalog_enums.dart';
@@ -79,30 +80,40 @@ class AlbumsAttributes extends Equatable {
 
   factory AlbumsAttributes.fromJson(Map<String, dynamic> json) {
     return AlbumsAttributes(
-      accessType: enumFromName(AccessType.values, json['accessType']),
-      ai: json['ai'] as bool?,
-      albumType: enumFromName(AlbumType.values, json['albumType']),
-      availability: (json['availability'] as List<dynamic>?)
-          ?.map((e) => enumFromName(Availability.values, e))
-          .whereType<Availability>()
+      accessType: enumFromName(
+        AccessType.values,
+        pick(json, 'accessType').value,
+      ),
+      ai: pick(json, 'ai').asBoolOrNull(),
+      albumType: enumFromName(
+        AlbumType.values,
+        pick(json, 'albumType').required().value,
+      ),
+      availability: pick(json, 'availability')
+          .asListOrNull((it) => enumFromName(Availability.values, it.value))
+          ?.whereType<Availability>()
           .toList(),
-      barcodeId: json['barcodeId'] as String? ?? '',
-      copyright: json['copyright'] != null
-          ? Copyright.fromJson(json['copyright'] as Map<String, dynamic>)
-          : null,
-      createdAt: json['createdAt'] as String?,
-      duration: json['duration'] as String? ?? '',
-      explicit: json['explicit'] as bool? ?? false,
-      externalLinks: (json['externalLinks'] as List<dynamic>?)
-          ?.map((e) => ExternalLink.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      mediaTags: (json['mediaTags'] as List<dynamic>?)?.cast<String>(),
-      numberOfItems: json['numberOfItems'] as int? ?? 0,
-      numberOfVolumes: json['numberOfVolumes'] as int? ?? 0,
-      popularity: (json['popularity'] as num?)?.toDouble() ?? 0.0,
-      releaseDate: json['releaseDate'] as String?,
-      title: json['title'] as String? ?? '',
-      version: json['version'] as String?,
+      barcodeId: pick(json, 'barcodeId').required().asStringOrThrow(),
+      copyright: pick(
+        json,
+        'copyright',
+      ).letOrNull((it) => Copyright.fromJson(it.value as Map<String, dynamic>)),
+      createdAt: pick(json, 'createdAt').asStringOrNull(),
+      duration: pick(json, 'duration').required().asStringOrThrow(),
+      explicit: pick(json, 'explicit').required().asBoolOrThrow(),
+      externalLinks: pick(json, 'externalLinks').asListOrNull(
+        (it) => ExternalLink.fromJson(it.value as Map<String, dynamic>),
+      ),
+      mediaTags: pick(
+        json,
+        'mediaTags',
+      ).required().asListOrThrow((it) => it.value as String),
+      numberOfItems: pick(json, 'numberOfItems').required().asIntOrThrow(),
+      numberOfVolumes: pick(json, 'numberOfVolumes').required().asIntOrThrow(),
+      popularity: pick(json, 'popularity').required().asDoubleOrThrow(),
+      releaseDate: pick(json, 'releaseDate').asStringOrNull(),
+      title: pick(json, 'title').required().asStringOrThrow(),
+      version: pick(json, 'version').asStringOrNull(),
     );
   }
 

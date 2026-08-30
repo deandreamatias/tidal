@@ -1,3 +1,8 @@
+## Unreleased
+
+- Refactored JSON parsing to use `deep_pick` with null safety.
+- Required fields from the TIDAL OpenAPI spec now throw `TidalParseException` when missing.
+
 ## 0.3.0
 
 - Implemented "Get Similar albums for the given album" API.

@@ -111,3 +111,4 @@ export 'src/types/search/search_results_relationships.dart';
 export 'src/types/tidal_pagination.dart';
 export 'src/types/tidal_error.dart';
 export 'src/types/tidal_rate_limit.dart';
+export 'src/types/tidal_parse_exception.dart';

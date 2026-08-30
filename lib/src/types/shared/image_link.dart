@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:equatable/equatable.dart';
 
 /// Dimensions of an image resource.
@@ -12,8 +13,8 @@ class ImageLinkMeta extends Equatable {
 
   factory ImageLinkMeta.fromJson(Map<String, dynamic> json) {
     return ImageLinkMeta(
-      width: json['width'] as int? ?? 0,
-      height: json['height'] as int? ?? 0,
+      width: pick(json, 'width').asIntOrNull() ?? 0,
+      height: pick(json, 'height').asIntOrNull() ?? 0,
     );
   }
 
@@ -33,10 +34,12 @@ class ImageLink extends Equatable {
 
   factory ImageLink.fromJson(Map<String, dynamic> json) {
     return ImageLink(
-      href: json['href'] as String? ?? '',
-      meta: json['meta'] != null
-          ? ImageLinkMeta.fromJson(json['meta'] as Map<String, dynamic>)
-          : const ImageLinkMeta(width: 0, height: 0),
+      href: pick(json, 'href').asStringOrNull() ?? '',
+      meta:
+          pick(json, 'meta').letOrNull(
+            (it) => ImageLinkMeta.fromJson(it.value as Map<String, dynamic>),
+          ) ??
+          const ImageLinkMeta(width: 0, height: 0),
     );
   }
 

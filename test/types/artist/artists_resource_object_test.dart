@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:test/test.dart';
 import 'package:tidal/tidal.dart';
 
@@ -23,9 +24,19 @@ void main() {
       expect(obj.relationships, isNotNull);
     });
 
-    test('Should default to empty/zero for missing fields', () {
-      final obj = ArtistsResourceObject.fromJson(<String, dynamic>{});
-      expect(obj.id, '');
+    test('Should throw when required fields are missing', () {
+      expect(
+        () => ArtistsResourceObject.fromJson(<String, dynamic>{}),
+        throwsA(isA<PickException>()),
+      );
+    });
+
+    test('Should construct from JSON with only required fields', () {
+      final obj = ArtistsResourceObject.fromJson({
+        'id': 'artist-1',
+        'type': 'artists',
+      });
+      expect(obj.id, 'artist-1');
       expect(obj.type, 'artists');
       expect(obj.attributes, isNull);
       expect(obj.relationships, isNull);

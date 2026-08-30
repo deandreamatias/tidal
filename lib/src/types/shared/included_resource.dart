@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:equatable/equatable.dart';
 
 /// A side-loaded resource included in a JSON:API compound document.
@@ -19,9 +20,9 @@ class IncludedResource extends Equatable {
 
   factory IncludedResource.fromJson(Map<String, dynamic> json) {
     return IncludedResource(
-      id: json['id'] as String? ?? '',
-      type: json['type'] as String? ?? '',
-      attributes: json['attributes'] as Map<String, dynamic>? ?? {},
+      id: pick(json, 'id').asStringOrNull() ?? '',
+      type: pick(json, 'type').asStringOrNull() ?? '',
+      attributes: pick(json, 'attributes').asMapOrEmpty<String, dynamic>(),
     );
   }
 

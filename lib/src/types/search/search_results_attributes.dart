@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:equatable/equatable.dart';
 
 /// Attributes of a search result from the TIDAL catalog.
@@ -19,9 +20,9 @@ class SearchResultsAttributes extends Equatable {
 
   factory SearchResultsAttributes.fromJson(Map<String, dynamic> json) {
     return SearchResultsAttributes(
-      trackingId: json['trackingId'] as String? ?? '',
-      didYouMean: json['didYouMean'] as String?,
-      query: json['query'] as String? ?? '',
+      trackingId: pick(json, 'trackingId').required().asStringOrThrow(),
+      didYouMean: pick(json, 'didYouMean').asStringOrNull(),
+      query: pick(json, 'query').required().asStringOrThrow(),
     );
   }
 

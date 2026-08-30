@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:test/test.dart';
 import 'package:tidal/tidal.dart';
 
@@ -49,25 +50,41 @@ void main() {
       expect(attrs.externalLinks, hasLength(1));
     });
 
-    test('Should default to empty/zero for missing fields', () {
-      final attrs = TracksAttributes.fromJson(<String, dynamic>{});
+    test('Should throw when required fields are missing', () {
+      expect(
+        () => TracksAttributes.fromJson(<String, dynamic>{}),
+        throwsA(isA<PickException>()),
+      );
+    });
+
+    test('Should construct from JSON with only required fields', () {
+      final attrs = TracksAttributes.fromJson({
+        'title': 'Test Track',
+        'isrc': 'USRC17607839',
+        'duration': 'PT3M45S',
+        'key': 'C',
+        'keyScale': 'MAJOR',
+        'explicit': true,
+        'popularity': 0.9,
+        'mediaTags': ['HIRES_LOSSLESS'],
+      });
       expect(attrs.accessType, isNull);
       expect(attrs.ai, isNull);
       expect(attrs.availability, isNull);
       expect(attrs.bpm, isNull);
-      expect(attrs.title, '');
+      expect(attrs.title, 'Test Track');
       expect(attrs.version, isNull);
-      expect(attrs.isrc, '');
-      expect(attrs.duration, '');
+      expect(attrs.isrc, 'USRC17607839');
+      expect(attrs.duration, 'PT3M45S');
       expect(attrs.createdAt, isNull);
-      expect(attrs.key, isNull);
-      expect(attrs.keyScale, isNull);
+      expect(attrs.key, MusicalKey.C);
+      expect(attrs.keyScale, KeyScale.MAJOR);
       expect(attrs.spotlighted, isNull);
       expect(attrs.toneTags, isNull);
       expect(attrs.copyright, isNull);
-      expect(attrs.explicit, isFalse);
-      expect(attrs.popularity, 0.0);
-      expect(attrs.mediaTags, isNull);
+      expect(attrs.explicit, isTrue);
+      expect(attrs.popularity, 0.9);
+      expect(attrs.mediaTags, ['HIRES_LOSSLESS']);
       expect(attrs.externalLinks, isNull);
     });
 

@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:test/test.dart';
 import 'package:tidal/tidal.dart';
 
@@ -30,16 +31,12 @@ void main() {
         expect(link.meta.type, ExternalLinkMetaType.TWITTER);
       });
 
-      test('Should default when meta is absent', () {
-        final link = ExternalLink.fromJson({'href': 'https://example.com'});
-        expect(link.href, 'https://example.com');
-        expect(link.meta.type, isNull);
-      });
-
-      test('Should default when all fields missing', () {
-        final link = ExternalLink.fromJson({});
-        expect(link.href, '');
-        expect(link.meta.type, isNull);
+      test('Should throw when href or meta is missing', () {
+        expect(
+          () => ExternalLink.fromJson({'href': 'https://example.com'}),
+          throwsA(isA<PickException>()),
+        );
+        expect(() => ExternalLink.fromJson({}), throwsA(isA<PickException>()));
       });
 
       test('Should have correct Equatable props', () {
@@ -111,11 +108,11 @@ void main() {
         expect(id.meta, {'role': 'main'});
       });
 
-      test('Should default to empty strings and null meta', () {
-        final id = ResourceIdentifier.fromJson({});
-        expect(id.id, '');
-        expect(id.type, '');
-        expect(id.meta, isNull);
+      test('Should throw when id or type is missing', () {
+        expect(
+          () => ResourceIdentifier.fromJson({}),
+          throwsA(isA<PickException>()),
+        );
       });
 
       test('Should have correct Equatable props', () {

@@ -26,7 +26,7 @@ void main() {
         "popularity": 0.8,
         "availability": ["STREAM"],
         "mediaTags": ["HIRES_LOSSLESS"],
-        "type": "ALBUM",
+        "albumType": "ALBUM",
         "numberOfVolumes": 1,
         "numberOfItems": 13
       },

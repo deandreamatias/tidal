@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:test/test.dart';
 import 'package:tidal/tidal.dart';
 
@@ -30,10 +31,20 @@ void main() {
       expect(attrs.externalLinks!.first.href, 'https://example.com');
     });
 
-    test('Should default to empty/zero for missing fields', () {
-      final attrs = ArtistsAttributes.fromJson(<String, dynamic>{});
-      expect(attrs.name, '');
-      expect(attrs.popularity, 0.0);
+    test('Should throw when required fields are missing', () {
+      expect(
+        () => ArtistsAttributes.fromJson(<String, dynamic>{}),
+        throwsA(isA<PickException>()),
+      );
+    });
+
+    test('Should construct from JSON with only required fields', () {
+      final attrs = ArtistsAttributes.fromJson({
+        'name': 'Test Artist',
+        'popularity': 0.85,
+      });
+      expect(attrs.name, 'Test Artist');
+      expect(attrs.popularity, 0.85);
       expect(attrs.contributionsEnabled, isNull);
       expect(attrs.contributionsSalesPitch, isNull);
       expect(attrs.handle, isNull);

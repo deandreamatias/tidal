@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:equatable/equatable.dart';
 
 /// A JSON:API resource identifier referencing a related resource.
@@ -15,9 +16,9 @@ class ResourceIdentifier extends Equatable {
 
   factory ResourceIdentifier.fromJson(Map<String, dynamic> json) {
     return ResourceIdentifier(
-      id: json['id'] as String? ?? '',
-      type: json['type'] as String? ?? '',
-      meta: json['meta'] as Map<String, dynamic>?,
+      id: pick(json, 'id').required().asStringOrThrow(),
+      type: pick(json, 'type').required().asStringOrThrow(),
+      meta: pick(json, 'meta').asMapOrNull<String, dynamic>(),
     );
   }
 

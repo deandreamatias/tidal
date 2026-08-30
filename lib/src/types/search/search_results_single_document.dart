@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:equatable/equatable.dart';
 
 import '../shared/included_resource.dart';
@@ -30,12 +31,12 @@ class SearchResultsSingleResourceDataDocument extends Equatable {
       data: SearchResultsResourceObject.fromJson(
         json['data'] as Map<String, dynamic>,
       ),
-      included: (json['included'] as List<dynamic>?)
-          ?.map((e) => IncludedResource.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      links: json['links'] != null
-          ? TidalPagination.fromJson(json['links'] as Map<String, dynamic>)
-          : null,
+      included: pick(json, 'included').asListOrNull(
+        (it) => IncludedResource.fromJson(it.value as Map<String, dynamic>),
+      ),
+      links: pick(json, 'links').letOrNull(
+        (it) => TidalPagination.fromJson(it.value as Map<String, dynamic>),
+      ),
     );
   }
 

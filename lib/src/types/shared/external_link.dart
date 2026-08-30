@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:equatable/equatable.dart';
 
 import 'catalog_enums.dart';
@@ -11,7 +12,7 @@ class ExternalLinkMeta extends Equatable {
 
   factory ExternalLinkMeta.fromJson(Map<String, dynamic> json) {
     return ExternalLinkMeta(
-      type: enumFromName(ExternalLinkMetaType.values, json['type']),
+      type: enumFromName(ExternalLinkMetaType.values, pick(json, 'type').value),
     );
   }
 
@@ -31,10 +32,10 @@ class ExternalLink extends Equatable {
 
   factory ExternalLink.fromJson(Map<String, dynamic> json) {
     return ExternalLink(
-      href: json['href'] as String? ?? '',
-      meta: json['meta'] != null
-          ? ExternalLinkMeta.fromJson(json['meta'] as Map<String, dynamic>)
-          : const ExternalLinkMeta(),
+      href: pick(json, 'href').required().asStringOrThrow(),
+      meta: pick(json, 'meta').required().letOrThrow(
+        (it) => ExternalLinkMeta.fromJson(it.value as Map<String, dynamic>),
+      ),
     );
   }
 

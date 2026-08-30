@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:test/test.dart';
 import 'package:tidal/tidal.dart';
 
@@ -48,24 +49,40 @@ void main() {
       expect(attrs.externalLinks!.first.href, 'https://example.com');
     });
 
-    test('Should default to empty/zero for missing fields', () {
-      final attrs = AlbumsAttributes.fromJson(<String, dynamic>{});
+    test('Should throw when required fields are missing', () {
+      expect(
+        () => AlbumsAttributes.fromJson(<String, dynamic>{}),
+        throwsA(isA<PickException>()),
+      );
+    });
+
+    test('Should construct from JSON with only required fields', () {
+      final attrs = AlbumsAttributes.fromJson({
+        'albumType': 'ALBUM',
+        'barcodeId': '00854242007552',
+        'duration': 'PT41M5S',
+        'explicit': true,
+        'numberOfItems': 2,
+        'numberOfVolumes': 1,
+        'popularity': 0.5,
+        'title': 'Test Album',
+        'mediaTags': ['HIRES_LOSSLESS'],
+      });
       expect(attrs.accessType, isNull);
       expect(attrs.ai, isNull);
-      expect(attrs.albumType, isNull);
+      expect(attrs.albumType, AlbumType.ALBUM);
       expect(attrs.availability, isNull);
-      expect(attrs.title, '');
-      expect(attrs.barcodeId, '');
-      expect(attrs.numberOfVolumes, 0);
-      expect(attrs.numberOfItems, 0);
-      expect(attrs.duration, '');
-      expect(attrs.explicit, isFalse);
+      expect(attrs.title, 'Test Album');
+      expect(attrs.barcodeId, '00854242007552');
+      expect(attrs.numberOfVolumes, 1);
+      expect(attrs.numberOfItems, 2);
+      expect(attrs.explicit, isTrue);
       expect(attrs.releaseDate, isNull);
       expect(attrs.createdAt, isNull);
       expect(attrs.version, isNull);
       expect(attrs.copyright, isNull);
-      expect(attrs.popularity, 0.0);
-      expect(attrs.mediaTags, isNull);
+      expect(attrs.popularity, 0.5);
+      expect(attrs.mediaTags, ['HIRES_LOSSLESS']);
       expect(attrs.externalLinks, isNull);
     });
 

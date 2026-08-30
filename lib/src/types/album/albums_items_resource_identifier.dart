@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:equatable/equatable.dart';
 
 /// The resource identifier of an album item.
@@ -19,11 +20,11 @@ class AlbumsItemsResourceIdentifier extends Equatable {
 
   factory AlbumsItemsResourceIdentifier.fromJson(Map<String, dynamic> json) {
     return AlbumsItemsResourceIdentifier(
-      id: json['id'] as String,
-      type: json['type'] as String,
-      meta: json['meta'] != null
-          ? AlbumsItemsMeta.fromJson(json['meta'] as Map<String, dynamic>)
-          : null,
+      id: pick(json, 'id').required().asStringOrThrow(),
+      type: pick(json, 'type').required().asStringOrThrow(),
+      meta: pick(json, 'meta').letOrNull(
+        (it) => AlbumsItemsMeta.fromJson(it.value as Map<String, dynamic>),
+      ),
     );
   }
 
@@ -54,10 +55,10 @@ class AlbumsItemsMeta extends Equatable {
 
   factory AlbumsItemsMeta.fromJson(Map<String, dynamic> json) {
     return AlbumsItemsMeta(
-      trackNumber: json['trackNumber'] as int?,
-      volumeNumber: json['volumeNumber'] as int?,
-      itemCursor: json['itemCursor'] as String?,
-      replacement: json['replacement'] as Map<String, dynamic>?,
+      trackNumber: pick(json, 'trackNumber').asIntOrNull(),
+      volumeNumber: pick(json, 'volumeNumber').asIntOrNull(),
+      itemCursor: pick(json, 'itemCursor').asStringOrNull(),
+      replacement: pick(json, 'replacement').asMapOrNull<String, dynamic>(),
     );
   }
 

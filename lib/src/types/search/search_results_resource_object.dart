@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:equatable/equatable.dart';
 
 import 'search_results_attributes.dart';
@@ -28,18 +29,17 @@ class SearchResultsResourceObject extends Equatable {
 
   factory SearchResultsResourceObject.fromJson(Map<String, dynamic> json) {
     return SearchResultsResourceObject(
-      id: json['id'] as String? ?? '',
-      type: json['type'] as String? ?? 'searchResults',
-      attributes: json['attributes'] != null
-          ? SearchResultsAttributes.fromJson(
-              json['attributes'] as Map<String, dynamic>,
-            )
-          : null,
-      relationships: json['relationships'] != null
-          ? SearchResultsRelationships.fromJson(
-              json['relationships'] as Map<String, dynamic>,
-            )
-          : null,
+      id: pick(json, 'id').required().asStringOrThrow(),
+      type: pick(json, 'type').required().asStringOrThrow(),
+      attributes: pick(json, 'attributes').letOrNull(
+        (it) =>
+            SearchResultsAttributes.fromJson(it.value as Map<String, dynamic>),
+      ),
+      relationships: pick(json, 'relationships').letOrNull(
+        (it) => SearchResultsRelationships.fromJson(
+          it.value as Map<String, dynamic>,
+        ),
+      ),
     );
   }
 

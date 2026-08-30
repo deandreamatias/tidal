@@ -1,3 +1,4 @@
+import 'package:deep_pick/deep_pick.dart';
 import 'package:equatable/equatable.dart';
 
 /// Copyright information for a resource.
@@ -13,7 +14,7 @@ class Copyright extends Equatable {
   const Copyright({required this.text});
 
   factory Copyright.fromJson(Map<String, dynamic> json) {
-    return Copyright(text: json['text'] as String? ?? '');
+    return Copyright(text: pick(json, 'text').required().asStringOrThrow());
   }
 
   @override

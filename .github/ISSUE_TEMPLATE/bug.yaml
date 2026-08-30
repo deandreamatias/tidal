@@ -1,0 +1,77 @@
+name: 🐛 Bug
+description: Something is crashing or not working as intended
+title: "<title>"
+labels: [bug]
+type: bug
+body:
+- type: checkboxes
+  attributes:
+    label: Is there an existing issue for this?
+    description: Please search to see if an issue already exists for the bug you encountered.
+    options:
+    - label: I have searched the existing issues
+      required: true
+- type: input
+  attributes:
+    label: Package version
+    description: Version number
+    placeholder: '1.0.0'
+  validations:
+    required: true
+- type: input
+  attributes:
+    label: Dart version
+    description: Version number
+    placeholder: '3.0.0'
+  validations:
+    required: true
+- type: textarea
+  attributes:
+    label: Minimal code example
+    description: |
+      Create a minimal code example to reproduce the issue. 
+      Try to not use external packages not related with tidal package.
+      Without this we will unlikely be able to progress on the issue, and because of that
+      we regretfully will have to close it.
+    value: |
+      <details>
+        <summary>Code sample</summary>
+
+      <!-- Paste the output below inside ``` and ``` -->
+
+      ```dart
+
+      ```
+
+      </details>
+  validations:
+    required: true
+- type: textarea
+  attributes:
+    label: Current Behavior
+    description: A concise description of what you're experiencing.
+  validations:
+    required: true
+- type: textarea
+  attributes:
+    label: Expected Behavior
+    description: A concise description of what you expected to happen.
+  validations:
+    required: true
+- type: textarea
+  attributes:
+    label: Steps To Reproduce
+    description: Steps to reproduce the behavior.
+    placeholder: |
+      1. In this environment...
+      2. With this config...
+      3. Run '...'
+      4. See error...
+  validations:
+    required: true
+- type: textarea
+  attributes:
+    label: Aditional information
+    placeholder: Can add images, videos, more context, etc.
+  validations:
+    required: false

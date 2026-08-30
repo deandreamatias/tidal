@@ -41,9 +41,9 @@ void main() {
   "links": {"self": "/artists/15356/relationships/albums"},
   "included": [
     {
-      "id": "15356",
-      "type": "artists",
-      "attributes": {"name": "Lupe Fiasco", "popularity": 0.7}
+      "id": "304761400",
+      "type": "albums",
+      "attributes": {"title": "Roc-A-Fella Y'all", "popularity": 0.5}
     }
   ]
 }''', 200);
@@ -57,7 +57,7 @@ void main() {
       const artistId = '15356';
       const countryCode = 'US';
       const expectedUrl =
-          'https://openapi.tidal.com/v2/artists/15356/relationships/albums?countryCode=US&include=artists';
+          'https://openapi.tidal.com/v2/artists/15356/relationships/albums?countryCode=US&include=albums';
 
       // Act
       final result = await getAlbumsByArtistImpl(

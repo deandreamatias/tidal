@@ -21,7 +21,7 @@ Future<AlbumsMultiResourceDataDocument> getAlbumsByArtistImpl(
   required TidalAuthToken tidalAuthToken,
   required String artistId,
   required String countryCode,
-  List<String> include = const ['artists'],
+  List<String> include = const ['albums'],
   String? cursor,
 }) async {
   final queryParams = QueryParams()

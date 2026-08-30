@@ -67,7 +67,7 @@ abstract class AlbumAPI {
   Future<AlbumsMultiResourceDataDocument> getAlbumsByArtist({
     required String artistId,
     required String countryCode,
-    List<String> include = const ['artists'],
+    List<String> include = const ['albums'],
     String? cursor,
   });
 
@@ -156,7 +156,7 @@ class AlbumAPIImpl implements AlbumAPI {
   Future<AlbumsMultiResourceDataDocument> getAlbumsByArtist({
     required String artistId,
     required String countryCode,
-    List<String> include = const ['artists'],
+    List<String> include = const ['albums'],
     String? cursor,
   }) => getAlbumsByArtistImpl(
     client,

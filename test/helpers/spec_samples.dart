@@ -15,6 +15,29 @@ Map<String, dynamic> loadSchema(String name) {
   return schemas[name] as Map<String, dynamic>;
 }
 
+/// Parses the "Available options" of [path]'s GET `include` parameter from the
+/// OpenAPI definition.
+List<String> includeOptionsForPath(String path) {
+  final paths = _spec['paths'] as Map<String, dynamic>;
+  final get =
+      (paths[path] as Map<String, dynamic>)['get'] as Map<String, dynamic>;
+  final parameters = get['parameters'] as List<dynamic>;
+  final include =
+      parameters.firstWhere(
+            (parameter) =>
+                (parameter as Map<String, dynamic>)['name'] == 'include',
+          )
+          as Map<String, dynamic>;
+  final description = include['description'] as String;
+  final match = RegExp(r'Available options:\s*(.+)').firstMatch(description);
+  return match!
+      .group(1)!
+      .split(',')
+      .map((option) => option.trim())
+      .where((option) => option.isNotEmpty)
+      .toList();
+}
+
 String _refName(String ref) => ref.split('/').last;
 
 /// Builds a deterministic sample value from [schema].

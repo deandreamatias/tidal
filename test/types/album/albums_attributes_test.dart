@@ -12,7 +12,7 @@ void main() {
         'duration': 'PT41M5S',
         'explicit': true,
         'releaseDate': '2024-01-15',
-        'copyright': '2024 Test Label',
+        'copyright': {'text': '2024 Test Label'},
         'popularity': 0.75,
         'availability': ['US', 'GB'],
         'mediaTags': ['HI_RES', 'LOSSLESS'],
@@ -37,7 +37,7 @@ void main() {
       expect(attrs.duration, 'PT41M5S');
       expect(attrs.explicit, true);
       expect(attrs.releaseDate, '2024-01-15');
-      expect(attrs.copyright, '2024 Test Label');
+      expect(attrs.copyright?.text, '2024 Test Label');
       expect(attrs.popularity, 0.75);
       expect(attrs.availability, ['US', 'GB']);
       expect(attrs.mediaTags, ['HI_RES', 'LOSSLESS']);

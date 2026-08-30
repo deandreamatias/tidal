@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 
+import '../shared/copyright.dart';
 import '../shared/external_link.dart';
 import '../shared/image_link.dart';
 
@@ -20,7 +21,7 @@ class VideosAttributes extends Equatable {
   final String duration;
 
   /// Copyright notice for the video.
-  final String? copyright;
+  final Copyright? copyright;
 
   /// The date the video was released.
   final String? releaseDate;
@@ -60,7 +61,9 @@ class VideosAttributes extends Equatable {
       version: json['version'] as String?,
       isrc: json['isrc'] as String? ?? '',
       duration: json['duration'] as String? ?? '',
-      copyright: json['copyright'] as String?,
+      copyright: json['copyright'] != null
+          ? Copyright.fromJson(json['copyright'] as Map<String, dynamic>)
+          : null,
       releaseDate: json['releaseDate'] as String?,
       explicit: json['explicit'] as bool? ?? false,
       popularity: (json['popularity'] as num?)?.toDouble() ?? 0.0,

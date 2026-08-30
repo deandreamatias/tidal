@@ -22,7 +22,7 @@ void main() {
         "duration": "PT5M0S",
         "releaseDate": "2023-07-21",
         "explicit": true,
-        "copyright": "(C) 2023 1st and 15th Too marketed and distributed by Thirty Tigers",
+        "copyright": {"text": "(C) 2023 1st and 15th Too marketed and distributed by Thirty Tigers"},
         "popularity": 0.5,
         "availability": ["STREAM"],
         "mediaTags": ["HIRES_LOSSLESS", "LOSSLESS"],

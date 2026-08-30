@@ -9,7 +9,7 @@ void main() {
         'version': 'Official Video',
         'isrc': 'USRC17607839',
         'duration': 'PT4M30S',
-        'copyright': '2024 Test Label',
+        'copyright': {'text': '2024 Test Label'},
         'releaseDate': '2024-01-15',
         'explicit': true,
         'popularity': 0.6,
@@ -31,7 +31,7 @@ void main() {
       expect(attrs.version, 'Official Video');
       expect(attrs.isrc, 'USRC17607839');
       expect(attrs.duration, 'PT4M30S');
-      expect(attrs.copyright, '2024 Test Label');
+      expect(attrs.copyright?.text, '2024 Test Label');
       expect(attrs.releaseDate, '2024-01-15');
       expect(attrs.explicit, true);
       expect(attrs.popularity, 0.6);

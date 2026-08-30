@@ -22,7 +22,7 @@ void main() {
         "trackNumber": 1,
         "volumeNumber": 1,
         "isrc": "QMJMT1701229",
-        "copyright": "(p)(c) 2017 S. CARTER ENTERPRISES, LLC.",
+        "copyright": {"text": "(p)(c) 2017 S. CARTER ENTERPRISES, LLC."},
         "explicit": true,
         "popularity": 0.6,
         "availability": ["STREAM"]

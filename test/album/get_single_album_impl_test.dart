@@ -23,7 +23,7 @@ void main() {
       "duration": "PT40M57S",
       "releaseDate": "2022-06-24",
       "explicit": true,
-      "copyright": "(C) 2022 1st and 15th Too marketed and distributed by Thirty Tigers",
+      "copyright": {"text": "(C) 2022 1st and 15th Too marketed and distributed by Thirty Tigers"},
       "popularity": 0.75,
       "availability": ["STREAM"],
       "mediaTags": ["HIRES_LOSSLESS"],

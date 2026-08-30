@@ -21,7 +21,7 @@ void main() {
       "version": "Kill Jay Z",
       "isrc": "TIDAL2274",
       "duration": "PT0M30S",
-      "copyright": "(p)(c) 2017 S. CARTER ENTERPRISES, LLC. MARKETED BY ROC NATION & DISTRIBUTED BY ROC NATION/UMG RECORDINGS INC.",
+      "copyright": {"text": "(p)(c) 2017 S. CARTER ENTERPRISES, LLC. MARKETED BY ROC NATION & DISTRIBUTED BY ROC NATION/UMG RECORDINGS INC."},
       "explicit": true,
       "popularity": 0.90,
       "releaseDate": "2017-06-27",
@@ -75,8 +75,10 @@ void main() {
             'version': 'Kill Jay Z',
             'isrc': 'TIDAL2274',
             'duration': 'PT0M30S',
-            'copyright':
-                '(p)(c) 2017 S. CARTER ENTERPRISES, LLC. MARKETED BY ROC NATION & DISTRIBUTED BY ROC NATION/UMG RECORDINGS INC.',
+            'copyright': {
+              'text':
+                  '(p)(c) 2017 S. CARTER ENTERPRISES, LLC. MARKETED BY ROC NATION & DISTRIBUTED BY ROC NATION/UMG RECORDINGS INC.',
+            },
             'explicit': true,
             'popularity': 0.90,
             'releaseDate': '2017-06-27',

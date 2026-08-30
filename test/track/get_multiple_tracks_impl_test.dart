@@ -22,7 +22,7 @@ void main() {
         "version": "Deluxe Edition",
         "isrc": "QMJMT1701229",
         "duration": "PT2M58S",
-        "copyright": "(p)(c) 2017 S. CARTER ENTERPRISES, LLC. MARKETED BY ROC NATION & DISTRIBUTED BY ROC NATION/UMG RECORDINGS INC.",
+        "copyright": {"text": "(p)(c) 2017 S. CARTER ENTERPRISES, LLC. MARKETED BY ROC NATION & DISTRIBUTED BY ROC NATION/UMG RECORDINGS INC."},
         "explicit": true,
         "popularity": 0.85,
         "mediaTags": ["HIRES_LOSSLESS"]
@@ -59,8 +59,10 @@ void main() {
               'version': 'Deluxe Edition',
               'isrc': 'QMJMT1701229',
               'duration': 'PT2M58S',
-              'copyright':
-                  '(p)(c) 2017 S. CARTER ENTERPRISES, LLC. MARKETED BY ROC NATION & DISTRIBUTED BY ROC NATION/UMG RECORDINGS INC.',
+              'copyright': {
+                'text':
+                    '(p)(c) 2017 S. CARTER ENTERPRISES, LLC. MARKETED BY ROC NATION & DISTRIBUTED BY ROC NATION/UMG RECORDINGS INC.',
+              },
               'explicit': true,
               'popularity': 0.85,
               'mediaTags': ['HIRES_LOSSLESS'],

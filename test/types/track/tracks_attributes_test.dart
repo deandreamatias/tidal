@@ -9,7 +9,7 @@ void main() {
         'version': 'Radio Edit',
         'isrc': 'USRC17607839',
         'duration': 'PT3M45S',
-        'copyright': '2024 Test Label',
+        'copyright': {'text': '2024 Test Label'},
         'explicit': true,
         'popularity': 0.9,
         'availability': ['US', 'GB'],
@@ -25,7 +25,7 @@ void main() {
       expect(attrs.version, 'Radio Edit');
       expect(attrs.isrc, 'USRC17607839');
       expect(attrs.duration, 'PT3M45S');
-      expect(attrs.copyright, '2024 Test Label');
+      expect(attrs.copyright?.text, '2024 Test Label');
       expect(attrs.explicit, true);
       expect(attrs.popularity, 0.9);
       expect(attrs.availability, ['US', 'GB']);

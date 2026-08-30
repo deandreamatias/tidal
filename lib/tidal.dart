@@ -64,6 +64,7 @@ export 'src/types/shared/external_link.dart';
 export 'src/types/shared/resource_identifier.dart';
 export 'src/types/shared/relationship_data.dart';
 export 'src/types/shared/included_resource.dart';
+export 'src/types/shared/copyright.dart';
 
 // Album types
 export 'src/types/album/albums_single_document.dart';

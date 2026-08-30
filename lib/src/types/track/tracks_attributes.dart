@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 
+import '../shared/copyright.dart';
 import '../shared/external_link.dart';
 
 /// Attributes of a track resource in the TIDAL catalog.
@@ -19,7 +20,7 @@ class TracksAttributes extends Equatable {
   final String duration;
 
   /// Copyright notice for the track.
-  final String? copyright;
+  final Copyright? copyright;
 
   /// Whether the track contains explicit content.
   final bool explicit;
@@ -55,7 +56,9 @@ class TracksAttributes extends Equatable {
       version: json['version'] as String?,
       isrc: json['isrc'] as String? ?? '',
       duration: json['duration'] as String? ?? '',
-      copyright: json['copyright'] as String?,
+      copyright: json['copyright'] != null
+          ? Copyright.fromJson(json['copyright'] as Map<String, dynamic>)
+          : null,
       explicit: json['explicit'] as bool? ?? false,
       popularity: (json['popularity'] as num?)?.toDouble() ?? 0.0,
       availability: (json['availability'] as List<dynamic>?)

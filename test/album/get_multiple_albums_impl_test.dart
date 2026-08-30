@@ -22,7 +22,7 @@ void main() {
         "duration": "PT46M17S",
         "releaseDate": "2017-06-30",
         "explicit": true,
-        "copyright": "(p)(c) 2017 S. CARTER ENTERPRISES, LLC.",
+        "copyright": {"text": "(p)(c) 2017 S. CARTER ENTERPRISES, LLC."},
         "popularity": 0.8,
         "availability": ["STREAM"],
         "mediaTags": ["HIRES_LOSSLESS"],

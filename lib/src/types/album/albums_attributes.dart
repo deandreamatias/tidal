@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 
+import '../shared/copyright.dart';
 import '../shared/external_link.dart';
 import '../shared/image_link.dart';
 
@@ -30,7 +31,7 @@ class AlbumsAttributes extends Equatable {
   final String? releaseDate;
 
   /// The copyright holder for the album.
-  final String? copyright;
+  final Copyright? copyright;
 
   /// Popularity score from 0.00 to 1.00.
   final double popularity;
@@ -76,7 +77,9 @@ class AlbumsAttributes extends Equatable {
       duration: json['duration'] as String? ?? '',
       explicit: json['explicit'] as bool? ?? false,
       releaseDate: json['releaseDate'] as String?,
-      copyright: json['copyright'] as String?,
+      copyright: json['copyright'] != null
+          ? Copyright.fromJson(json['copyright'] as Map<String, dynamic>)
+          : null,
       popularity: (json['popularity'] as num?)?.toDouble() ?? 0.0,
       availability: (json['availability'] as List<dynamic>?)
           ?.map((e) => e.toString())

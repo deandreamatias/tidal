@@ -78,16 +78,16 @@ class VideosAttributes extends Equatable {
 
   @override
   List<Object?> get props => [
-        title,
-        version,
-        isrc,
-        duration,
-        copyright,
-        releaseDate,
-        explicit,
-        popularity,
-        availability,
-        imageLinks,
-        externalLinks,
-      ];
+    title,
+    version,
+    isrc,
+    duration,
+    copyright,
+    releaseDate,
+    explicit,
+    popularity,
+    availability,
+    imageLinks,
+    externalLinks,
+  ];
 }

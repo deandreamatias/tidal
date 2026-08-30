@@ -37,7 +37,8 @@ class TokenRepository implements CredentialsProvider {
     required this._clientSecret,
     String? previousClientSecret,
     this._currentToken,
-  }) : _previousClientSecret = previousClientSecret; // ignore: prefer_initializing_formals
+  }) : _previousClientSecret =
+           previousClientSecret; // ignore: prefer_initializing_formals
 
   /// Returns a valid [TidalAuthToken], refreshing or acquiring one as needed.
   ///
@@ -83,9 +84,7 @@ class TokenRepository implements CredentialsProvider {
       throw Exception('Failed to obtain client credentials: ${response.body}');
     }
 
-    final json = Map<String, dynamic>.from(
-      Uri.splitQueryString(response.body),
-    );
+    final json = Map<String, dynamic>.from(Uri.splitQueryString(response.body));
 
     _currentToken = TidalAuthToken.fromJson(
       json: json,
@@ -118,9 +117,7 @@ class TokenRepository implements CredentialsProvider {
       return _getClientCredentials();
     }
 
-    final json = Map<String, dynamic>.from(
-      Uri.splitQueryString(response.body),
-    );
+    final json = Map<String, dynamic>.from(Uri.splitQueryString(response.body));
 
     _currentToken = TidalAuthToken.fromJson(
       json: json,
@@ -138,7 +135,8 @@ class TokenRepository implements CredentialsProvider {
       'Content-Type': 'application/x-www-form-urlencoded',
     };
 
-    final body = 'grant_type=update_client'
+    final body =
+        'grant_type=update_client'
         '&client_id=$_clientId'
         '&client_secret=$_clientSecret';
 
@@ -153,9 +151,7 @@ class TokenRepository implements CredentialsProvider {
       return _getClientCredentials();
     }
 
-    final json = Map<String, dynamic>.from(
-      Uri.splitQueryString(response.body),
-    );
+    final json = Map<String, dynamic>.from(Uri.splitQueryString(response.body));
 
     _previousClientSecret = null;
     _currentToken = TidalAuthToken.fromJson(

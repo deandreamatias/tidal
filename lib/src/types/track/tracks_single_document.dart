@@ -23,11 +23,9 @@ class TracksSingleResourceDataDocument extends Equatable {
     this.links,
   });
 
-  factory TracksSingleResourceDataDocument.fromJson(
-      Map<String, dynamic> json) {
+  factory TracksSingleResourceDataDocument.fromJson(Map<String, dynamic> json) {
     return TracksSingleResourceDataDocument(
-      data: TracksResourceObject.fromJson(
-          json['data'] as Map<String, dynamic>),
+      data: TracksResourceObject.fromJson(json['data'] as Map<String, dynamic>),
       included: (json['included'] as List<dynamic>?)
           ?.map((e) => IncludedResource.fromJson(e as Map<String, dynamic>))
           .toList(),

@@ -78,10 +78,7 @@ Future<Tidal> initializeImpl({
 
   final tidalAuthToken = await tokenRepository.getCredentials();
 
-  return _createTidal(
-    client: client,
-    tidalAuthToken: tidalAuthToken,
-  );
+  return _createTidal(client: client, tidalAuthToken: tidalAuthToken);
 }
 
 /// Initializes a Tidal instance with an existing [CredentialsProvider].
@@ -92,21 +89,24 @@ Future<Tidal> initializeImplWithCredentials({
 
   final tidalAuthToken = await credentialsProvider.getCredentials();
 
-  return _createTidal(
-    client: client,
-    tidalAuthToken: tidalAuthToken,
-  );
+  return _createTidal(client: client, tidalAuthToken: tidalAuthToken);
 }
 
 Tidal _createTidal({
   required http.Client client,
   required TidalAuthToken tidalAuthToken,
 }) {
-  final artistAPI = ArtistAPIImpl(client: client, tidalAuthToken: tidalAuthToken);
+  final artistAPI = ArtistAPIImpl(
+    client: client,
+    tidalAuthToken: tidalAuthToken,
+  );
   final albumAPI = AlbumAPIImpl(client: client, tidalAuthToken: tidalAuthToken);
   final trackAPI = TrackAPIImpl(client: client, tidalAuthToken: tidalAuthToken);
   final videoAPI = VideoAPIImpl(client: client, tidalAuthToken: tidalAuthToken);
-  final searchAPI = SearchAPIImpl(client: client, tidalAuthToken: tidalAuthToken);
+  final searchAPI = SearchAPIImpl(
+    client: client,
+    tidalAuthToken: tidalAuthToken,
+  );
 
   return TidalImpl(
     artistAPI: artistAPI,

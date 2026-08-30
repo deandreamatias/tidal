@@ -23,12 +23,13 @@ class AlbumsMultiResourceDataDocument extends Equatable {
     this.links,
   });
 
-  factory AlbumsMultiResourceDataDocument.fromJson(
-      Map<String, dynamic> json) {
+  factory AlbumsMultiResourceDataDocument.fromJson(Map<String, dynamic> json) {
     return AlbumsMultiResourceDataDocument(
-      data: (json['data'] as List<dynamic>?)
-              ?.map((e) =>
-                  AlbumsResourceObject.fromJson(e as Map<String, dynamic>))
+      data:
+          (json['data'] as List<dynamic>?)
+              ?.map(
+                (e) => AlbumsResourceObject.fromJson(e as Map<String, dynamic>),
+              )
               .toList() ??
           [],
       included: (json['included'] as List<dynamic>?)

@@ -15,8 +15,7 @@ import '../types/track/tracks_multi_relationship_document.dart';
 /// {@macro tidal.param.id}
 /// {@macro tidal.param.countryCode}
 /// {@macro tidal.param.cursor}
-Future<TracksMultiRelationshipDataDocument>
-    getSimilarTracksForGivenTrackImpl(
+Future<TracksMultiRelationshipDataDocument> getSimilarTracksForGivenTrackImpl(
   http.Client client, {
   required TidalAuthToken tidalAuthToken,
   required String id,

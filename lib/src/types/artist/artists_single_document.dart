@@ -24,10 +24,12 @@ class ArtistsSingleResourceDataDocument extends Equatable {
   });
 
   factory ArtistsSingleResourceDataDocument.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     return ArtistsSingleResourceDataDocument(
       data: ArtistsResourceObject.fromJson(
-          json['data'] as Map<String, dynamic>),
+        json['data'] as Map<String, dynamic>,
+      ),
       included: (json['included'] as List<dynamic>?)
           ?.map((e) => IncludedResource.fromJson(e as Map<String, dynamic>))
           .toList(),

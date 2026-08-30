@@ -33,11 +33,14 @@ class AlbumsResourceObject extends Equatable {
       id: json['id'] as String? ?? '',
       type: json['type'] as String? ?? 'albums',
       attributes: json['attributes'] != null
-          ? AlbumsAttributes.fromJson(json['attributes'] as Map<String, dynamic>)
+          ? AlbumsAttributes.fromJson(
+              json['attributes'] as Map<String, dynamic>,
+            )
           : null,
       relationships: json['relationships'] != null
           ? AlbumsRelationships.fromJson(
-              json['relationships'] as Map<String, dynamic>)
+              json['relationships'] as Map<String, dynamic>,
+            )
           : null,
     );
   }

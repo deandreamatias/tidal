@@ -61,11 +61,8 @@ void main(List<String> args) async {
   print("${searchResult.data.relationships}\n");
 
   // You can retrieve similar artists for a given artist.
-  final similarArtistsResponse =
-      await tidal.artist.getSimilarArtistsForGivenArtist(
-    id: "7804",
-    countryCode: "US",
-  );
+  final similarArtistsResponse = await tidal.artist
+      .getSimilarArtistsForGivenArtist(id: "7804", countryCode: "US");
 
   print("${similarArtistsResponse.data}\n");
 

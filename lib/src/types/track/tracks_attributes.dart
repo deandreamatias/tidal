@@ -72,15 +72,15 @@ class TracksAttributes extends Equatable {
 
   @override
   List<Object?> get props => [
-        title,
-        version,
-        isrc,
-        duration,
-        copyright,
-        explicit,
-        popularity,
-        availability,
-        mediaTags,
-        externalLinks,
-      ];
+    title,
+    version,
+    isrc,
+    duration,
+    copyright,
+    explicit,
+    popularity,
+    availability,
+    mediaTags,
+    externalLinks,
+  ];
 }

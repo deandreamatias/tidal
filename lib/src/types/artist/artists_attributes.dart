@@ -70,5 +70,11 @@ class ArtistsAttributes extends Equatable {
   }
 
   @override
-  List<Object?> get props => [name, popularity, imageLinks, externalLinks, roles];
+  List<Object?> get props => [
+    name,
+    popularity,
+    imageLinks,
+    externalLinks,
+    roles,
+  ];
 }

@@ -22,11 +22,14 @@ class AlbumsMultiRelationshipDataDocument extends Equatable {
   });
 
   factory AlbumsMultiRelationshipDataDocument.fromJson(
-      Map<String, dynamic> json) {
+    Map<String, dynamic> json,
+  ) {
     return AlbumsMultiRelationshipDataDocument(
-      data: (json['data'] as List<dynamic>?)
-              ?.map((e) =>
-                  ResourceIdentifier.fromJson(e as Map<String, dynamic>))
+      data:
+          (json['data'] as List<dynamic>?)
+              ?.map(
+                (e) => ResourceIdentifier.fromJson(e as Map<String, dynamic>),
+              )
               .toList() ??
           [],
       included: (json['included'] as List<dynamic>?)

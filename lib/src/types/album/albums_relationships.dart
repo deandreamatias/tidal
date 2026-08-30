@@ -36,7 +36,8 @@ class AlbumsRelationships extends Equatable {
           : null,
       similarAlbums: json['similarAlbums'] != null
           ? RelationshipData.fromJson(
-              json['similarAlbums'] as Map<String, dynamic>)
+              json['similarAlbums'] as Map<String, dynamic>,
+            )
           : null,
     );
   }

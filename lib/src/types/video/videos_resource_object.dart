@@ -31,11 +31,14 @@ class VideosResourceObject extends Equatable {
       id: json['id'] as String? ?? '',
       type: json['type'] as String? ?? 'videos',
       attributes: json['attributes'] != null
-          ? VideosAttributes.fromJson(json['attributes'] as Map<String, dynamic>)
+          ? VideosAttributes.fromJson(
+              json['attributes'] as Map<String, dynamic>,
+            )
           : null,
       relationships: json['relationships'] != null
           ? VideosRelationships.fromJson(
-              json['relationships'] as Map<String, dynamic>)
+              json['relationships'] as Map<String, dynamic>,
+            )
           : null,
     );
   }

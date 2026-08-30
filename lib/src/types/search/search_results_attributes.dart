@@ -8,10 +8,7 @@ class SearchResultsAttributes extends Equatable {
   /// Suggested correction if the query may contain a typo.
   final String? didYouMean;
 
-  const SearchResultsAttributes({
-    required this.trackingId,
-    this.didYouMean,
-  });
+  const SearchResultsAttributes({required this.trackingId, this.didYouMean});
 
   factory SearchResultsAttributes.fromJson(Map<String, dynamic> json) {
     return SearchResultsAttributes(

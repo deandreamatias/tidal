@@ -31,11 +31,14 @@ class TracksResourceObject extends Equatable {
       id: json['id'] as String? ?? '',
       type: json['type'] as String? ?? 'tracks',
       attributes: json['attributes'] != null
-          ? TracksAttributes.fromJson(json['attributes'] as Map<String, dynamic>)
+          ? TracksAttributes.fromJson(
+              json['attributes'] as Map<String, dynamic>,
+            )
           : null,
       relationships: json['relationships'] != null
           ? TracksRelationships.fromJson(
-              json['relationships'] as Map<String, dynamic>)
+              json['relationships'] as Map<String, dynamic>,
+            )
           : null,
     );
   }

@@ -11,11 +11,7 @@ class ResourceIdentifier extends Equatable {
   /// Optional metadata about the relationship.
   final Map<String, dynamic>? meta;
 
-  const ResourceIdentifier({
-    required this.id,
-    required this.type,
-    this.meta,
-  });
+  const ResourceIdentifier({required this.id, required this.type, this.meta});
 
   factory ResourceIdentifier.fromJson(Map<String, dynamic> json) {
     return ResourceIdentifier(

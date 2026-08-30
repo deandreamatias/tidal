@@ -46,8 +46,7 @@ class SearchResultsRelationships extends Equatable {
           ? RelationshipData.fromJson(json['videos'] as Map<String, dynamic>)
           : null,
       playlists: json['playlists'] != null
-          ? RelationshipData.fromJson(
-              json['playlists'] as Map<String, dynamic>)
+          ? RelationshipData.fromJson(json['playlists'] as Map<String, dynamic>)
           : null,
       topHits: json['topHits'] != null
           ? RelationshipData.fromJson(json['topHits'] as Map<String, dynamic>)
@@ -56,6 +55,12 @@ class SearchResultsRelationships extends Equatable {
   }
 
   @override
-  List<Object?> get props =>
-      [albums, artists, tracks, videos, playlists, topHits];
+  List<Object?> get props => [
+    albums,
+    artists,
+    tracks,
+    videos,
+    playlists,
+    topHits,
+  ];
 }

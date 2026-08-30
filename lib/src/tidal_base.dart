@@ -54,9 +54,7 @@ abstract class Tidal {
   /// token persistence, or token refresh strategies).
   static Future<Tidal> initializeWithCredentials({
     required CredentialsProvider credentialsProvider,
-  }) => initializeImplWithCredentials(
-    credentialsProvider: credentialsProvider,
-  );
+  }) => initializeImplWithCredentials(credentialsProvider: credentialsProvider);
 
   /// Disposes the Tidal instance, releasing any resources associated with it.
   void dispose();

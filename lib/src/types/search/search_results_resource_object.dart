@@ -32,11 +32,13 @@ class SearchResultsResourceObject extends Equatable {
       type: json['type'] as String? ?? 'searchResults',
       attributes: json['attributes'] != null
           ? SearchResultsAttributes.fromJson(
-              json['attributes'] as Map<String, dynamic>)
+              json['attributes'] as Map<String, dynamic>,
+            )
           : null,
       relationships: json['relationships'] != null
           ? SearchResultsRelationships.fromJson(
-              json['relationships'] as Map<String, dynamic>)
+              json['relationships'] as Map<String, dynamic>,
+            )
           : null,
     );
   }

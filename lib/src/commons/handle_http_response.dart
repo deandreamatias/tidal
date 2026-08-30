@@ -49,14 +49,16 @@ T handleHttpResponse<T>({
     }
 
     if (response.statusCode == 400) {
-      final errors = (json["errors"] as List<dynamic>?)
+      final errors =
+          (json["errors"] as List<dynamic>?)
               ?.map((e) => BadRequestTidalErrorItem.fromJson(e))
               .toList() ??
           [];
       throw TidalError(errors: errors);
     }
 
-    final errors = (json["errors"] as List<dynamic>?)
+    final errors =
+        (json["errors"] as List<dynamic>?)
             ?.map((e) => TidalErrorItem.fromJson(e))
             .toList() ??
         [];

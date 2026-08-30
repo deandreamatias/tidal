@@ -28,7 +28,8 @@ Future<SearchResultsSingleResourceDataDocument> searchForCatalogItemsImpl(
 
   final response = await client.get(
     Uri.parse(
-        '$tidalBaseUrl/searchResults/${Uri.encodeComponent(query)}?${queryParams.toQueryString()}'),
+      '$tidalBaseUrl/searchResults/${Uri.encodeComponent(query)}?${queryParams.toQueryString()}',
+    ),
     headers: {
       ...tidalAcceptHeader,
       ...tidalContentTypeHeader,

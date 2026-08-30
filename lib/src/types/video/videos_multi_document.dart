@@ -23,12 +23,13 @@ class VideosMultiResourceDataDocument extends Equatable {
     this.links,
   });
 
-  factory VideosMultiResourceDataDocument.fromJson(
-      Map<String, dynamic> json) {
+  factory VideosMultiResourceDataDocument.fromJson(Map<String, dynamic> json) {
     return VideosMultiResourceDataDocument(
-      data: (json['data'] as List<dynamic>?)
-              ?.map((e) =>
-                  VideosResourceObject.fromJson(e as Map<String, dynamic>))
+      data:
+          (json['data'] as List<dynamic>?)
+              ?.map(
+                (e) => VideosResourceObject.fromJson(e as Map<String, dynamic>),
+              )
               .toList() ??
           [],
       included: (json['included'] as List<dynamic>?)

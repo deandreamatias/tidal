@@ -35,7 +35,8 @@ class ArtistsRelationships extends Equatable {
     return ArtistsRelationships(
       similarArtists: json['similarArtists'] != null
           ? RelationshipData.fromJson(
-              json['similarArtists'] as Map<String, dynamic>)
+              json['similarArtists'] as Map<String, dynamic>,
+            )
           : null,
       albums: json['albums'] != null
           ? RelationshipData.fromJson(json['albums'] as Map<String, dynamic>)
@@ -48,7 +49,8 @@ class ArtistsRelationships extends Equatable {
           : null,
       trackProviders: json['trackProviders'] != null
           ? RelationshipData.fromJson(
-              json['trackProviders'] as Map<String, dynamic>)
+              json['trackProviders'] as Map<String, dynamic>,
+            )
           : null,
       radio: json['radio'] != null
           ? RelationshipData.fromJson(json['radio'] as Map<String, dynamic>)
@@ -57,6 +59,12 @@ class ArtistsRelationships extends Equatable {
   }
 
   @override
-  List<Object?> get props =>
-      [similarArtists, albums, tracks, videos, trackProviders, radio];
+  List<Object?> get props => [
+    similarArtists,
+    albums,
+    tracks,
+    videos,
+    trackProviders,
+    radio,
+  ];
 }

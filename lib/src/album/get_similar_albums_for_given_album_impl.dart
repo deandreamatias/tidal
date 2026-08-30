@@ -15,8 +15,7 @@ import '../types/album/albums_multi_relationship_document.dart';
 /// {@macro tidal.param.id}
 /// {@macro tidal.param.countryCode}
 /// {@macro tidal.param.cursor}
-Future<AlbumsMultiRelationshipDataDocument>
-    getSimilarAlbumsForGivenAlbumImpl(
+Future<AlbumsMultiRelationshipDataDocument> getSimilarAlbumsForGivenAlbumImpl(
   http.Client client, {
   required TidalAuthToken tidalAuthToken,
   required String id,

@@ -60,17 +60,18 @@ class TidalAuthToken extends Equatable {
     required Map<String, dynamic> json,
     required this.createdAt,
     this.clientId,
-  })  : accessToken = json['access_token'] ?? '',
-        tokenType = json['token_type'] ?? 'bearer',
-        expiresIn = json['expires_in'] ?? 0,
-        refreshToken = json['refresh_token'],
-        level = json['user_id'] != null
-            ? TidalTokenLevel.user
-            : TidalTokenLevel.client;
+  }) : accessToken = json['access_token'] ?? '',
+       tokenType = json['token_type'] ?? 'bearer',
+       expiresIn = json['expires_in'] is String
+           ? int.tryParse(json['expires_in'] as String) ?? 0
+           : (json['expires_in'] as int? ?? 0),
+       refreshToken = json['refresh_token'],
+       level = json['user_id'] != null
+           ? TidalTokenLevel.user
+           : TidalTokenLevel.client;
 
   /// The [DateTime] at which this token expires.
-  DateTime get expiresAt =>
-      createdAt.add(Duration(seconds: expiresIn));
+  DateTime get expiresAt => createdAt.add(Duration(seconds: expiresIn));
 
   /// Whether the token has expired, with a 60-second buffer.
   bool get isExpired =>
@@ -108,12 +109,12 @@ class TidalAuthToken extends Equatable {
 
   @override
   List<Object?> get props => [
-        accessToken,
-        tokenType,
-        expiresIn,
-        createdAt,
-        refreshToken,
-        clientId,
-        level,
-      ];
+    accessToken,
+    tokenType,
+    expiresIn,
+    createdAt,
+    refreshToken,
+    clientId,
+    level,
+  ];
 }

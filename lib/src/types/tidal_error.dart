@@ -144,7 +144,8 @@ class TidalApiErrorDocument extends Equatable {
   const TidalApiErrorDocument({required this.errors});
 
   factory TidalApiErrorDocument.fromJson(Map<String, dynamic> json) {
-    final errorsList = (json['errors'] as List<dynamic>?)
+    final errorsList =
+        (json['errors'] as List<dynamic>?)
             ?.map((e) => TidalApiError.fromJson(e as Map<String, dynamic>))
             .toList() ??
         [];

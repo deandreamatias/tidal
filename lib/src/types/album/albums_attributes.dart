@@ -96,19 +96,19 @@ class AlbumsAttributes extends Equatable {
 
   @override
   List<Object?> get props => [
-        title,
-        barcodeId,
-        numberOfVolumes,
-        numberOfItems,
-        duration,
-        explicit,
-        releaseDate,
-        copyright,
-        popularity,
-        availability,
-        mediaTags,
-        imageLinks,
-        externalLinks,
-        type,
-      ];
+    title,
+    barcodeId,
+    numberOfVolumes,
+    numberOfItems,
+    duration,
+    explicit,
+    releaseDate,
+    copyright,
+    popularity,
+    availability,
+    mediaTags,
+    imageLinks,
+    externalLinks,
+    type,
+  ];
 }

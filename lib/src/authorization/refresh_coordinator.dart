@@ -34,8 +34,9 @@ class RefreshCoordinator {
     _pendingRefresh = Completer<TidalAuthToken>();
 
     try {
-      final token =
-          await _repository.getCredentials(apiErrorSubStatus: apiErrorSubStatus);
+      final token = await _repository.getCredentials(
+        apiErrorSubStatus: apiErrorSubStatus,
+      );
       _pendingRefresh!.complete(token);
       return token;
     } catch (e) {

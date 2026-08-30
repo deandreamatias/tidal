@@ -28,7 +28,8 @@ Future<TracksMultiResourceDataDocument> getAlbumItemsImpl(
 
   final response = await client.get(
     Uri.parse(
-        '$tidalBaseUrl/albums/$albumId/relationships/items?${queryParams.toQueryString()}'),
+      '$tidalBaseUrl/albums/$albumId/relationships/items?${queryParams.toQueryString()}',
+    ),
     headers: {
       ...tidalAcceptHeader,
       ...tidalContentTypeHeader,

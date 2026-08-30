@@ -37,7 +37,9 @@ class QueryParams {
   Map<String, String> build() {
     final result = Map<String, String>.from(_params);
     for (final entry in _listParams.entries) {
-      result[entry.key] = entry.value.join('&${Uri.encodeComponent(entry.key)}=');
+      result[entry.key] = entry.value.join(
+        '&${Uri.encodeComponent(entry.key)}=',
+      );
     }
     return result;
   }
@@ -47,11 +49,15 @@ class QueryParams {
     final parts = <String>[];
     for (final entry in _listParams.entries) {
       for (final value in entry.value) {
-        parts.add('${Uri.encodeComponent(entry.key)}=${Uri.encodeComponent(value)}');
+        parts.add(
+          '${Uri.encodeComponent(entry.key)}=${Uri.encodeComponent(value)}',
+        );
       }
     }
     for (final entry in _params.entries) {
-      parts.add('${Uri.encodeComponent(entry.key)}=${Uri.encodeComponent(entry.value)}');
+      parts.add(
+        '${Uri.encodeComponent(entry.key)}=${Uri.encodeComponent(entry.value)}',
+      );
     }
     return parts.join('&');
   }

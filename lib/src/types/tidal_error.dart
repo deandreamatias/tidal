@@ -63,7 +63,7 @@ class TidalApiError extends Equatable {
       code: pick(json, 'code').required().asStringOrThrow(),
       detail: pick(json, 'detail').required().asStringOrThrow(),
       source: pick(json, 'source').letOrNull(
-        (it) => TidalApiErrorSource.fromJson(it.value as Map<String, dynamic>),
+        (it) => TidalApiErrorSource.fromJson(it.asMapOrThrow<String, dynamic>()),
       ),
     );
   }
@@ -86,7 +86,7 @@ class TidalApiErrorDocument extends Equatable {
   factory TidalApiErrorDocument.fromJson(Map<String, dynamic> json) {
     return TidalApiErrorDocument(
       errors: pick(json, 'errors').asListOrEmpty(
-        (it) => TidalApiError.fromJson(it.value as Map<String, dynamic>),
+        (it) => TidalApiError.fromJson(it.asMapOrThrow<String, dynamic>()),
       ),
     );
   }

@@ -32,12 +32,13 @@ class SearchResultsResourceObject extends Equatable {
       id: pick(json, 'id').required().asStringOrThrow(),
       type: pick(json, 'type').required().asStringOrThrow(),
       attributes: pick(json, 'attributes').letOrNull(
-        (it) =>
-            SearchResultsAttributes.fromJson(it.value as Map<String, dynamic>),
+        (it) => SearchResultsAttributes.fromJson(
+          it.asMapOrThrow<String, dynamic>(),
+        ),
       ),
       relationships: pick(json, 'relationships').letOrNull(
         (it) => SearchResultsRelationships.fromJson(
-          it.value as Map<String, dynamic>,
+          it.asMapOrThrow<String, dynamic>(),
         ),
       ),
     );

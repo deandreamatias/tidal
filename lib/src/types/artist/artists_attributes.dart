@@ -49,7 +49,7 @@ class ArtistsAttributes extends Equatable {
         'contributionsSalesPitch',
       ).asStringOrNull(),
       externalLinks: pick(json, 'externalLinks').asListOrNull(
-        (it) => ExternalLink.fromJson(it.value as Map<String, dynamic>),
+        (it) => ExternalLink.fromJson(it.asMapOrThrow<String, dynamic>()),
       ),
       handle: pick(json, 'handle').asStringOrNull(),
       name: pick(json, 'name').required().asStringOrThrow(),

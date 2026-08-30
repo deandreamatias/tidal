@@ -37,7 +37,7 @@ class ImageLink extends Equatable {
       href: pick(json, 'href').asStringOrNull() ?? '',
       meta:
           pick(json, 'meta').letOrNull(
-            (it) => ImageLinkMeta.fromJson(it.value as Map<String, dynamic>),
+            (it) => ImageLinkMeta.fromJson(it.asMapOrThrow<String, dynamic>()),
           ) ??
           const ImageLinkMeta(width: 0, height: 0),
     );

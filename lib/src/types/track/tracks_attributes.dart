@@ -97,27 +97,29 @@ class TracksAttributes extends Equatable {
       copyright: pick(
         json,
         'copyright',
-      ).letOrNull((it) => Copyright.fromJson(it.value as Map<String, dynamic>)),
+      ).letOrNull(
+        (it) => Copyright.fromJson(it.asMapOrThrow<String, dynamic>()),
+      ),
       createdAt: pick(json, 'createdAt').asStringOrNull(),
       duration: pick(json, 'duration').required().asStringOrThrow(),
       explicit: pick(json, 'explicit').required().asBoolOrThrow(),
       externalLinks: pick(json, 'externalLinks').asListOrNull(
-        (it) => ExternalLink.fromJson(it.value as Map<String, dynamic>),
+        (it) => ExternalLink.fromJson(it.asMapOrThrow<String, dynamic>()),
       ),
       isrc: pick(json, 'isrc').required().asStringOrThrow(),
-      key: enumFromName(MusicalKey.values, pick(json, 'key').required().value),
+      key: enumFromName(MusicalKey.values, pick(json, 'key').value),
       keyScale: enumFromName(
         KeyScale.values,
-        pick(json, 'keyScale').required().value,
+        pick(json, 'keyScale').value,
       ),
       mediaTags: pick(
         json,
         'mediaTags',
-      ).required().asListOrThrow((it) => it.value as String),
+      ).required().asListOrThrow((it) => it.asStringOrThrow()),
       popularity: pick(json, 'popularity').required().asDoubleOrThrow(),
       spotlighted: pick(json, 'spotlighted').asBoolOrNull(),
       title: pick(json, 'title').required().asStringOrThrow(),
-      toneTags: pick(json, 'toneTags').asListOrNull((it) => it.value as String),
+      toneTags: pick(json, 'toneTags').asListOrNull((it) => it.asStringOrThrow()),
       version: pick(json, 'version').asStringOrNull(),
     );
   }

@@ -13,7 +13,7 @@ class RelationshipData extends Equatable {
   factory RelationshipData.fromJson(Map<String, dynamic> json) {
     return RelationshipData(
       data: pick(json, 'data').asListOrEmpty(
-        (it) => ResourceIdentifier.fromJson(it.value as Map<String, dynamic>),
+        (it) => ResourceIdentifier.fromJson(it.asMapOrThrow<String, dynamic>()),
       ),
     );
   }
@@ -30,7 +30,7 @@ RelationshipData? relationshipDataFromJson(
   String key,
 ) {
   return pick(json, key).letOrNull(
-    (it) => RelationshipData.fromJson(it.value as Map<String, dynamic>),
+    (it) => RelationshipData.fromJson(it.asMapOrThrow<String, dynamic>()),
   );
 }
 
@@ -42,6 +42,6 @@ ResourceIdentifier? singleRelationshipIdentifierFromJson(
   String key,
 ) {
   return pick(json, key, 'data').letOrNull(
-    (it) => ResourceIdentifier.fromJson(it.value as Map<String, dynamic>),
+    (it) => ResourceIdentifier.fromJson(it.asMapOrThrow<String, dynamic>()),
   );
 }

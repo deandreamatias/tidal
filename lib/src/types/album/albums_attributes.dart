@@ -97,17 +97,19 @@ class AlbumsAttributes extends Equatable {
       copyright: pick(
         json,
         'copyright',
-      ).letOrNull((it) => Copyright.fromJson(it.value as Map<String, dynamic>)),
+      ).letOrNull(
+        (it) => Copyright.fromJson(it.asMapOrThrow<String, dynamic>()),
+      ),
       createdAt: pick(json, 'createdAt').asStringOrNull(),
       duration: pick(json, 'duration').required().asStringOrThrow(),
       explicit: pick(json, 'explicit').required().asBoolOrThrow(),
       externalLinks: pick(json, 'externalLinks').asListOrNull(
-        (it) => ExternalLink.fromJson(it.value as Map<String, dynamic>),
+        (it) => ExternalLink.fromJson(it.asMapOrThrow<String, dynamic>()),
       ),
       mediaTags: pick(
         json,
         'mediaTags',
-      ).required().asListOrThrow((it) => it.value as String),
+      ).required().asListOrThrow((it) => it.asStringOrThrow()),
       numberOfItems: pick(json, 'numberOfItems').required().asIntOrThrow(),
       numberOfVolumes: pick(json, 'numberOfVolumes').required().asIntOrThrow(),
       popularity: pick(json, 'popularity').required().asDoubleOrThrow(),

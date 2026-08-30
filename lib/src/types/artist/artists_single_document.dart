@@ -29,13 +29,13 @@ class ArtistsSingleResourceDataDocument extends Equatable {
   ) {
     return ArtistsSingleResourceDataDocument(
       data: ArtistsResourceObject.fromJson(
-        json['data'] as Map<String, dynamic>,
+        pick(json, 'data').required().asMapOrThrow<String, dynamic>(),
       ),
       included: pick(json, 'included').asListOrNull(
-        (it) => IncludedResource.fromJson(it.value as Map<String, dynamic>),
+        (it) => IncludedResource.fromJson(it.asMapOrThrow<String, dynamic>()),
       ),
       links: pick(json, 'links').letOrNull(
-        (it) => TidalPagination.fromJson(it.value as Map<String, dynamic>),
+        (it) => TidalPagination.fromJson(it.asMapOrThrow<String, dynamic>()),
       ),
     );
   }

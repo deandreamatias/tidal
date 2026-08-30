@@ -59,11 +59,13 @@ class VideosAttributes extends Equatable {
       copyright: pick(
         json,
         'copyright',
-      ).letOrNull((it) => Copyright.fromJson(it.value as Map<String, dynamic>)),
+      ).letOrNull(
+        (it) => Copyright.fromJson(it.asMapOrThrow<String, dynamic>()),
+      ),
       duration: pick(json, 'duration').required().asStringOrThrow(),
       explicit: pick(json, 'explicit').required().asBoolOrThrow(),
       externalLinks: pick(json, 'externalLinks').asListOrNull(
-        (it) => ExternalLink.fromJson(it.value as Map<String, dynamic>),
+        (it) => ExternalLink.fromJson(it.asMapOrThrow<String, dynamic>()),
       ),
       isrc: pick(json, 'isrc').required().asStringOrThrow(),
       popularity: pick(json, 'popularity').required().asDoubleOrThrow(),

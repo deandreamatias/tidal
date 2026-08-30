@@ -34,10 +34,10 @@ class AlbumsResourceObject extends Equatable {
       id: pick(json, 'id').required().asStringOrThrow(),
       type: pick(json, 'type').required().asStringOrThrow(),
       attributes: pick(json, 'attributes').letOrNull(
-        (it) => AlbumsAttributes.fromJson(it.value as Map<String, dynamic>),
+        (it) => AlbumsAttributes.fromJson(it.asMapOrThrow<String, dynamic>()),
       ),
       relationships: pick(json, 'relationships').letOrNull(
-        (it) => AlbumsRelationships.fromJson(it.value as Map<String, dynamic>),
+        (it) => AlbumsRelationships.fromJson(it.asMapOrThrow<String, dynamic>()),
       ),
     );
   }

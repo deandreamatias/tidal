@@ -23,7 +23,7 @@ class AlbumsItemsResourceIdentifier extends Equatable {
       id: pick(json, 'id').required().asStringOrThrow(),
       type: pick(json, 'type').required().asStringOrThrow(),
       meta: pick(json, 'meta').letOrNull(
-        (it) => AlbumsItemsMeta.fromJson(it.value as Map<String, dynamic>),
+        (it) => AlbumsItemsMeta.fromJson(it.asMapOrThrow<String, dynamic>()),
       ),
     );
   }

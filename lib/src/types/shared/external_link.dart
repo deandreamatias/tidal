@@ -34,7 +34,7 @@ class ExternalLink extends Equatable {
     return ExternalLink(
       href: pick(json, 'href').required().asStringOrThrow(),
       meta: pick(json, 'meta').required().letOrThrow(
-        (it) => ExternalLinkMeta.fromJson(it.value as Map<String, dynamic>),
+        (it) => ExternalLinkMeta.fromJson(it.asMapOrThrow<String, dynamic>()),
       ),
     );
   }

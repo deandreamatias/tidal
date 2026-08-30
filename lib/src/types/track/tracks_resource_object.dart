@@ -32,10 +32,10 @@ class TracksResourceObject extends Equatable {
       id: pick(json, 'id').required().asStringOrThrow(),
       type: pick(json, 'type').required().asStringOrThrow(),
       attributes: pick(json, 'attributes').letOrNull(
-        (it) => TracksAttributes.fromJson(it.value as Map<String, dynamic>),
+        (it) => TracksAttributes.fromJson(it.asMapOrThrow<String, dynamic>()),
       ),
       relationships: pick(json, 'relationships').letOrNull(
-        (it) => TracksRelationships.fromJson(it.value as Map<String, dynamic>),
+        (it) => TracksRelationships.fromJson(it.asMapOrThrow<String, dynamic>()),
       ),
     );
   }

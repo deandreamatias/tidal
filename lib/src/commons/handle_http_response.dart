@@ -18,13 +18,18 @@ T handleHttpResponse<T>({
   required T Function(Map<String, dynamic> json) onSuccessfulResponse,
 }) {
   try {
-    final json = jsonDecode(response.body) as Map<String, dynamic>;
-
-    if (response.statusCode >= 400) {
-      throw TidalApiErrorDocument.fromJson(json);
+    final decoded = jsonDecode(response.body);
+    if (decoded is! Map<String, dynamic>) {
+      throw const TidalParseException(
+        'Expected the response body to be a JSON object.',
+      );
     }
 
-    return onSuccessfulResponse(json);
+    if (response.statusCode >= 400) {
+      throw TidalApiErrorDocument.fromJson(decoded);
+    }
+
+    return onSuccessfulResponse(decoded);
   } on PickException catch (e) {
     throw TidalParseException(e.message);
   }

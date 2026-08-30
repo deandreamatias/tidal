@@ -26,18 +26,14 @@ class VideosMultiRelationshipDataDocument extends Equatable {
     Map<String, dynamic> json,
   ) {
     return VideosMultiRelationshipDataDocument(
-      data:
-          (json['data'] as List<dynamic>?)
-              ?.map(
-                (e) => ResourceIdentifier.fromJson(e as Map<String, dynamic>),
-              )
-              .toList() ??
-          [],
+      data: pick(json, 'data').asListOrEmpty(
+        (it) => ResourceIdentifier.fromJson(it.asMapOrThrow<String, dynamic>()),
+      ),
       included: pick(json, 'included').asListOrNull(
-        (it) => IncludedResource.fromJson(it.value as Map<String, dynamic>),
+        (it) => IncludedResource.fromJson(it.asMapOrThrow<String, dynamic>()),
       ),
       links: pick(json, 'links').letOrNull(
-        (it) => TidalPagination.fromJson(it.value as Map<String, dynamic>),
+        (it) => TidalPagination.fromJson(it.asMapOrThrow<String, dynamic>()),
       ),
     );
   }

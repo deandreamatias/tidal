@@ -32,10 +32,10 @@ class VideosResourceObject extends Equatable {
       id: pick(json, 'id').required().asStringOrThrow(),
       type: pick(json, 'type').required().asStringOrThrow(),
       attributes: pick(json, 'attributes').letOrNull(
-        (it) => VideosAttributes.fromJson(it.value as Map<String, dynamic>),
+        (it) => VideosAttributes.fromJson(it.asMapOrThrow<String, dynamic>()),
       ),
       relationships: pick(json, 'relationships').letOrNull(
-        (it) => VideosRelationships.fromJson(it.value as Map<String, dynamic>),
+        (it) => VideosRelationships.fromJson(it.asMapOrThrow<String, dynamic>()),
       ),
     );
   }

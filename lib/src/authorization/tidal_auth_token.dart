@@ -62,9 +62,11 @@ class TidalAuthToken extends Equatable {
     this.clientId,
   }) : accessToken = json['access_token'] ?? '',
        tokenType = json['token_type'] ?? 'bearer',
-       expiresIn = json['expires_in'] is String
-           ? int.tryParse(json['expires_in'] as String) ?? 0
-           : (json['expires_in'] as int? ?? 0),
+        expiresIn = switch (json['expires_in']) {
+          final String value => int.tryParse(value) ?? 0,
+          final int value => value,
+          _ => 0,
+        },
        refreshToken = json['refresh_token'],
        level = json['user_id'] != null
            ? TidalTokenLevel.user

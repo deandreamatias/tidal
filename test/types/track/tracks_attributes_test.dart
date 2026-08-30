@@ -62,8 +62,6 @@ void main() {
         'title': 'Test Track',
         'isrc': 'USRC17607839',
         'duration': 'PT3M45S',
-        'key': 'C',
-        'keyScale': 'MAJOR',
         'explicit': true,
         'popularity': 0.9,
         'mediaTags': ['HIRES_LOSSLESS'],
@@ -77,8 +75,8 @@ void main() {
       expect(attrs.isrc, 'USRC17607839');
       expect(attrs.duration, 'PT3M45S');
       expect(attrs.createdAt, isNull);
-      expect(attrs.key, MusicalKey.C);
-      expect(attrs.keyScale, KeyScale.MAJOR);
+      expect(attrs.key, isNull);
+      expect(attrs.keyScale, isNull);
       expect(attrs.spotlighted, isNull);
       expect(attrs.toneTags, isNull);
       expect(attrs.copyright, isNull);

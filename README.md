@@ -47,7 +47,7 @@ final results = await tidal.search.searchForCatalogItems(
   query: 'beatles',
   countryCode: 'US',
 );
-// Access albums, artists, tracks, videos from results.data.relationships
+// Access albums, artists, tracks, videos from results.data.first.relationships
 ```
 
 ### Paginate results
@@ -62,7 +62,7 @@ final page1 = await tidal.album.getAlbumsByArtist(
 final page2 = await tidal.album.getAlbumsByArtist(
   artistId: '7804',
   countryCode: 'US',
-  cursor: page1.links.next,
+  cursor: page1.links?.nextCursor,
 );
 ```
 

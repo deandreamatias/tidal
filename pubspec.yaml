@@ -10,7 +10,8 @@ topics:
   - api
   - streaming
 homepage: https://developer.tidal.com/
-funding: https://www.paypal.com/paypalme/deandreamatias
+funding: 
+  - https://www.paypal.com/paypalme/deandreamatias
 
 environment:
   sdk: ^3.12.0

@@ -44,7 +44,7 @@ void main() {
             expect(request.method, 'POST');
             expect(request.body, 'grant_type=client_credentials');
             return http.Response(
-              'access_token=new-token&token_type=bearer&expires_in=3600',
+              '{"access_token":"new-token","token_type":"bearer","expires_in":3600}',
               200,
             );
           });
@@ -80,7 +80,7 @@ void main() {
             expect(request.body, contains('grant_type=refresh_token'));
             expect(request.body, contains('refresh_token=refresh-token-123'));
             return http.Response(
-              'access_token=refreshed-token&token_type=bearer&expires_in=3600',
+              '{"access_token":"refreshed-token","token_type":"bearer","expires_in":3600}',
               200,
             );
           });
@@ -111,7 +111,7 @@ void main() {
           final client = http_testing.MockClient((request) async {
             expect(request.body, 'grant_type=client_credentials');
             return http.Response(
-              'access_token=cc-token&token_type=bearer&expires_in=3600',
+              '{"access_token":"cc-token","token_type":"bearer","expires_in":3600}',
               200,
             );
           });
@@ -141,7 +141,7 @@ void main() {
           expect(request.body, contains('grant_type=refresh_token'));
           expect(request.body, contains('refresh_token=my-refresh-token'));
           return http.Response(
-            'access_token=refreshed&token_type=bearer&expires_in=3600',
+            '{"access_token":"refreshed","token_type":"bearer","expires_in":3600}',
             200,
           );
         });
@@ -179,7 +179,7 @@ void main() {
             if (body.contains('grant_type=client_credentials')) {
               ccCalled = true;
               return http.Response(
-                'access_token=cc-token&token_type=bearer&expires_in=3600',
+                '{"access_token":"cc-token","token_type":"bearer","expires_in":3600}',
                 200,
               );
             }
@@ -210,7 +210,7 @@ void main() {
             expect(request.body, contains('grant_type=update_client'));
             expect(request.body, contains('client_secret=new-secret'));
             return http.Response(
-              'access_token=upgraded-token&token_type=bearer&expires_in=3600',
+              '{"access_token":"upgraded-token","token_type":"bearer","expires_in":3600}',
               200,
             );
           });
@@ -228,35 +228,32 @@ void main() {
         },
       );
 
-      test(
-        'Should fall back to client credentials when upgrade fails',
-        () async {
-          final client = http_testing.MockClient((request) async {
-            final body = request.body;
-            if (body.contains('grant_type=update_client')) {
-              return http.Response('error=invalid_grant', 400);
-            }
-            if (body.contains('grant_type=client_credentials')) {
-              return http.Response(
-                'access_token=fallback-token&token_type=bearer&expires_in=3600',
-                200,
-              );
-            }
-            return http.Response('error', 500);
-          });
+      test('Should fall back to client credentials when upgrade fails', () async {
+        final client = http_testing.MockClient((request) async {
+          final body = request.body;
+          if (body.contains('grant_type=update_client')) {
+            return http.Response('error=invalid_grant', 400);
+          }
+          if (body.contains('grant_type=client_credentials')) {
+            return http.Response(
+              '{"access_token":"fallback-token","token_type":"bearer","expires_in":3600}',
+              200,
+            );
+          }
+          return http.Response('error', 500);
+        });
 
-          final repo = TokenRepository(
-            client: client,
-            clientId: 'id',
-            clientSecret: 'new-secret',
-            previousClientSecret: 'old-secret',
-          );
+        final repo = TokenRepository(
+          client: client,
+          clientId: 'id',
+          clientSecret: 'new-secret',
+          previousClientSecret: 'old-secret',
+        );
 
-          final result = await repo.getCredentials();
+        final result = await repo.getCredentials();
 
-          expect(result.accessToken, 'fallback-token');
-        },
-      );
+        expect(result.accessToken, 'fallback-token');
+      });
     });
 
     group('Client credentials failure', () {
@@ -281,7 +278,7 @@ void main() {
         final client = http_testing.MockClient((request) async {
           callCount++;
           return http.Response(
-            'access_token=token-$callCount&token_type=bearer&expires_in=86400',
+            '{"access_token":"token-$callCount","token_type":"bearer","expires_in":86400}',
             200,
           );
         });
@@ -299,6 +296,29 @@ void main() {
         expect(result2.accessToken, 'token-1');
         expect(callCount, 1);
       });
+      test(
+        'Should fall back to form-encoded parsing when response is not JSON',
+        () async {
+          final client = http_testing.MockClient((request) async {
+            return http.Response(
+              'access_token=form-token&token_type=bearer&expires_in=3600',
+              200,
+            );
+          });
+
+          final repo = TokenRepository(
+            client: client,
+            clientId: 'id',
+            clientSecret: 'secret',
+          );
+
+          final result = await repo.getCredentials();
+
+          expect(result.accessToken, 'form-token');
+          expect(result.tokenType, 'bearer');
+          expect(result.expiresIn, 3600);
+        },
+      );
     });
   });
 }

@@ -9,7 +9,7 @@ void main() {
     test('Should delegate to repository on single call', () async {
       final client = http_testing.MockClient((request) async {
         return http.Response(
-          'access_token=token&token_type=bearer&expires_in=3600',
+          '{"access_token":"token","token_type":"bearer","expires_in":3600}',
           200,
         );
       });
@@ -31,7 +31,7 @@ void main() {
         callCount++;
         await Future<void>.delayed(const Duration(milliseconds: 50));
         return http.Response(
-          'access_token=token-$callCount&token_type=bearer&expires_in=86400',
+          '{"access_token":"token-$callCount","token_type":"bearer","expires_in":86400}',
           200,
         );
       });
@@ -59,7 +59,7 @@ void main() {
       final client = http_testing.MockClient((request) async {
         callCount++;
         return http.Response(
-          'access_token=token-$callCount&token_type=bearer&expires_in=1',
+          '{"access_token":"token-$callCount","token_type":"bearer","expires_in":1}',
           200,
         );
       });
@@ -85,7 +85,7 @@ void main() {
       final responses = <int, http.Response>{
         1: http.Response('error', 500),
         2: http.Response(
-          'access_token=recovered&token_type=bearer&expires_in=3600',
+          '{"access_token":"recovered","token_type":"bearer","expires_in":3600}',
           200,
         ),
       };

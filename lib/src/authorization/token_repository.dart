@@ -84,7 +84,7 @@ class TokenRepository implements CredentialsProvider {
       throw Exception('Failed to obtain client credentials: ${response.body}');
     }
 
-    final json = Map<String, dynamic>.from(Uri.splitQueryString(response.body));
+    final json = _parseTokenResponseBody(response.body);
 
     _currentToken = TidalAuthToken.fromJson(
       json: json,
@@ -117,7 +117,7 @@ class TokenRepository implements CredentialsProvider {
       return _getClientCredentials();
     }
 
-    final json = Map<String, dynamic>.from(Uri.splitQueryString(response.body));
+    final json = _parseTokenResponseBody(response.body);
 
     _currentToken = TidalAuthToken.fromJson(
       json: json,
@@ -151,7 +151,7 @@ class TokenRepository implements CredentialsProvider {
       return _getClientCredentials();
     }
 
-    final json = Map<String, dynamic>.from(Uri.splitQueryString(response.body));
+    final json = _parseTokenResponseBody(response.body);
 
     _previousClientSecret = null;
     _currentToken = TidalAuthToken.fromJson(
@@ -160,5 +160,21 @@ class TokenRepository implements CredentialsProvider {
       clientId: _clientId,
     );
     return _currentToken!;
+  }
+
+  /// Parses a token endpoint response body.
+  ///
+  /// Tries JSON first (TIDAL's auth endpoint returns JSON), then
+  /// falls back to URL-encoded form data for compatibility.
+  Map<String, dynamic> _parseTokenResponseBody(String body) {
+    try {
+      final decoded = jsonDecode(body);
+      if (decoded is Map<String, dynamic>) return decoded;
+      if (decoded is Map) return Map<String, dynamic>.from(decoded);
+    } on FormatException {
+      // Body is not valid JSON, try form-encoded below.
+    }
+
+    return Map<String, dynamic>.from(Uri.splitQueryString(body));
   }
 }

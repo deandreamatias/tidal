@@ -8,15 +8,23 @@ class SearchResultsAttributes extends Equatable {
   /// Suggested correction if the query may contain a typo.
   final String? didYouMean;
 
-  const SearchResultsAttributes({required this.trackingId, this.didYouMean});
+  /// The search query string.
+  final String query;
+
+  const SearchResultsAttributes({
+    required this.trackingId,
+    this.didYouMean,
+    required this.query,
+  });
 
   factory SearchResultsAttributes.fromJson(Map<String, dynamic> json) {
     return SearchResultsAttributes(
       trackingId: json['trackingId'] as String? ?? '',
       didYouMean: json['didYouMean'] as String?,
+      query: json['query'] as String? ?? '',
     );
   }
 
   @override
-  List<Object?> get props => [trackingId, didYouMean];
+  List<Object?> get props => [trackingId, didYouMean, query];
 }

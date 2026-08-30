@@ -5,18 +5,18 @@ void main() {
   group('Shared types fromJson', () {
     group('ExternalLinkMeta', () {
       test('Should parse from valid JSON', () {
-        final meta = ExternalLinkMeta.fromJson({'type': 'email'});
-        expect(meta.type, 'email');
+        final meta = ExternalLinkMeta.fromJson({'type': 'TWITTER'});
+        expect(meta.type, ExternalLinkMetaType.TWITTER);
       });
 
-      test('Should default to empty string for missing type', () {
-        final meta = ExternalLinkMeta.fromJson({});
-        expect(meta.type, '');
+      test('Should be null for unknown or missing type', () {
+        final meta = ExternalLinkMeta.fromJson({'type': 'unknown'});
+        expect(meta.type, isNull);
       });
 
       test('Should have correct Equatable props', () {
-        const meta = ExternalLinkMeta(type: 'web');
-        expect(meta.props, ['web']);
+        const meta = ExternalLinkMeta(type: ExternalLinkMetaType.TWITTER);
+        expect(meta.props, [ExternalLinkMetaType.TWITTER]);
       });
     });
 
@@ -24,28 +24,28 @@ void main() {
       test('Should parse from valid JSON', () {
         final link = ExternalLink.fromJson({
           'href': 'https://example.com',
-          'meta': {'type': 'web'},
+          'meta': {'type': 'TWITTER'},
         });
         expect(link.href, 'https://example.com');
-        expect(link.meta.type, 'web');
+        expect(link.meta.type, ExternalLinkMetaType.TWITTER);
       });
 
       test('Should default when meta is absent', () {
         final link = ExternalLink.fromJson({'href': 'https://example.com'});
         expect(link.href, 'https://example.com');
-        expect(link.meta.type, '');
+        expect(link.meta.type, isNull);
       });
 
       test('Should default when all fields missing', () {
         final link = ExternalLink.fromJson({});
         expect(link.href, '');
-        expect(link.meta.type, '');
+        expect(link.meta.type, isNull);
       });
 
       test('Should have correct Equatable props', () {
         const link = ExternalLink(
           href: 'https://example.com',
-          meta: ExternalLinkMeta(type: 'web'),
+          meta: ExternalLinkMeta(type: ExternalLinkMetaType.TWITTER),
         );
         expect(link.props, ['https://example.com', link.meta]);
       });

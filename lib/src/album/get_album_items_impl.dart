@@ -4,7 +4,7 @@ import '../authorization/tidal_auth_token.dart';
 import '../commons/handle_http_response.dart';
 import '../commons/query_params.dart';
 import '../commons/tidal_api_config.dart';
-import '../types/track/tracks_multi_document.dart';
+import '../types/album/albums_items_multi_relationship_document.dart';
 
 /// Fetches the track and video items of an album.
 ///
@@ -15,7 +15,7 @@ import '../types/track/tracks_multi_document.dart';
 /// [albumId] is the unique identifier of the album.
 /// {@macro tidal.param.countryCode}
 /// {@macro tidal.param.cursor}
-Future<TracksMultiResourceDataDocument> getAlbumItemsImpl(
+Future<AlbumsItemsMultiRelationshipDataDocument> getAlbumItemsImpl(
   http.Client client, {
   required TidalAuthToken tidalAuthToken,
   required String albumId,
@@ -39,6 +39,6 @@ Future<TracksMultiResourceDataDocument> getAlbumItemsImpl(
 
   return handleHttpResponse(
     response: response,
-    onSuccessfulResponse: TracksMultiResourceDataDocument.fromJson,
+    onSuccessfulResponse: AlbumsItemsMultiRelationshipDataDocument.fromJson,
   );
 }

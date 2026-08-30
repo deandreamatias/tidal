@@ -1,70 +1,97 @@
 import 'package:equatable/equatable.dart';
 
 import '../shared/relationship_data.dart';
+import '../shared/resource_identifier.dart';
 
 /// Relationships of an artist resource.
 class ArtistsRelationships extends Equatable {
+  /// The albums of the artist.
+  final RelationshipData? albums;
+
+  /// The biography of the artist.
+  final ResourceIdentifier? biography;
+
+  /// The claim status of the artist.
+  final ResourceIdentifier? claimStatus;
+
+  /// The followers of the artist.
+  final RelationshipData? followers;
+
+  /// The artists that the artist is following.
+  final RelationshipData? following;
+
+  /// The owners of the artist.
+  final RelationshipData? owners;
+
+  /// The profile art of the artist.
+  final RelationshipData? profileArt;
+
+  /// The radio of the artist.
+  final RelationshipData? radio;
+
+  /// The roles of the artist.
+  final RelationshipData? roles;
+
   /// Artists similar to this one.
   final RelationshipData? similarArtists;
 
-  /// Albums released by this artist.
-  final RelationshipData? albums;
-
-  /// Tracks performed by this artist.
-  final RelationshipData? tracks;
-
-  /// Videos by this artist.
-  final RelationshipData? videos;
-
-  /// Track streaming providers for this artist.
+  /// The track providers of the artist.
   final RelationshipData? trackProviders;
 
-  /// Radio stations related to this artist.
-  final RelationshipData? radio;
+  /// The tracks of the artist.
+  final RelationshipData? tracks;
+
+  /// The videos of the artist.
+  final RelationshipData? videos;
 
   const ArtistsRelationships({
-    this.similarArtists,
     this.albums,
+    this.biography,
+    this.claimStatus,
+    this.followers,
+    this.following,
+    this.owners,
+    this.profileArt,
+    this.radio,
+    this.roles,
+    this.similarArtists,
+    this.trackProviders,
     this.tracks,
     this.videos,
-    this.trackProviders,
-    this.radio,
   });
 
   factory ArtistsRelationships.fromJson(Map<String, dynamic> json) {
     return ArtistsRelationships(
-      similarArtists: json['similarArtists'] != null
-          ? RelationshipData.fromJson(
-              json['similarArtists'] as Map<String, dynamic>,
-            )
-          : null,
-      albums: json['albums'] != null
-          ? RelationshipData.fromJson(json['albums'] as Map<String, dynamic>)
-          : null,
-      tracks: json['tracks'] != null
-          ? RelationshipData.fromJson(json['tracks'] as Map<String, dynamic>)
-          : null,
-      videos: json['videos'] != null
-          ? RelationshipData.fromJson(json['videos'] as Map<String, dynamic>)
-          : null,
-      trackProviders: json['trackProviders'] != null
-          ? RelationshipData.fromJson(
-              json['trackProviders'] as Map<String, dynamic>,
-            )
-          : null,
-      radio: json['radio'] != null
-          ? RelationshipData.fromJson(json['radio'] as Map<String, dynamic>)
-          : null,
+      albums: relationshipDataFromJson(json, 'albums'),
+      biography: singleRelationshipIdentifierFromJson(json, 'biography'),
+      claimStatus: singleRelationshipIdentifierFromJson(json, 'claimStatus'),
+      followers: relationshipDataFromJson(json, 'followers'),
+      following: relationshipDataFromJson(json, 'following'),
+      owners: relationshipDataFromJson(json, 'owners'),
+      profileArt: relationshipDataFromJson(json, 'profileArt'),
+      radio: relationshipDataFromJson(json, 'radio'),
+      roles: relationshipDataFromJson(json, 'roles'),
+      similarArtists: relationshipDataFromJson(json, 'similarArtists'),
+      trackProviders: relationshipDataFromJson(json, 'trackProviders'),
+      tracks: relationshipDataFromJson(json, 'tracks'),
+      videos: relationshipDataFromJson(json, 'videos'),
     );
   }
 
   @override
   List<Object?> get props => [
-    similarArtists,
     albums,
+    biography,
+    claimStatus,
+    followers,
+    following,
+    owners,
+    profileArt,
+    radio,
+    roles,
+    similarArtists,
+    trackProviders,
     tracks,
     videos,
-    trackProviders,
-    radio,
   ];
 }

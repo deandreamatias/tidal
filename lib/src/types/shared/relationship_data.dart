@@ -21,3 +21,29 @@ class RelationshipData extends Equatable {
   @override
   List<Object?> get props => [data];
 }
+
+/// Parses the to-many relationship stored under [key] in [json].
+///
+/// Returns `null` when [json] has no entry for [key].
+RelationshipData? relationshipDataFromJson(
+  Map<String, dynamic> json,
+  String key,
+) {
+  final relationship = json[key];
+  return relationship != null
+      ? RelationshipData.fromJson(relationship as Map<String, dynamic>)
+      : null;
+}
+
+/// Parses the to-one relationship stored under [key] in [json].
+///
+/// Returns `null` when the relationship or its `data` is missing or `null`.
+ResourceIdentifier? singleRelationshipIdentifierFromJson(
+  Map<String, dynamic> json,
+  String key,
+) {
+  final data = (json[key] as Map<String, dynamic>?)?['data'];
+  return data != null
+      ? ResourceIdentifier.fromJson(data as Map<String, dynamic>)
+      : null;
+}

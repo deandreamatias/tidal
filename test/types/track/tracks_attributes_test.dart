@@ -5,44 +5,68 @@ void main() {
   group('TracksAttributes', () {
     test('Should construct from JSON with all fields', () {
       final attrs = TracksAttributes.fromJson({
+        'accessType': 'PUBLIC',
+        'ai': false,
+        'availability': ['STREAM', 'DJ'],
+        'bpm': 122.5,
         'title': 'Test Track',
         'version': 'Radio Edit',
         'isrc': 'USRC17607839',
         'duration': 'PT3M45S',
+        'createdAt': '2024-01-15T00:00:00Z',
+        'key': 'C',
+        'keyScale': 'MAJOR',
+        'spotlighted': true,
+        'toneTags': ['Happy'],
         'copyright': {'text': '2024 Test Label'},
         'explicit': true,
         'popularity': 0.9,
-        'availability': ['US', 'GB'],
-        'mediaTags': ['hi-res-lossless', 'dolby_atmos'],
+        'mediaTags': ['HIRES_LOSSLESS'],
         'externalLinks': [
           {
             'href': 'https://example.com',
-            'meta': {'type': 'web'},
+            'meta': {'type': 'TWITTER'},
           },
         ],
       });
+      expect(attrs.accessType, AccessType.PUBLIC);
+      expect(attrs.ai, isFalse);
+      expect(attrs.availability, [Availability.STREAM, Availability.DJ]);
+      expect(attrs.bpm, 122.5);
       expect(attrs.title, 'Test Track');
       expect(attrs.version, 'Radio Edit');
       expect(attrs.isrc, 'USRC17607839');
       expect(attrs.duration, 'PT3M45S');
+      expect(attrs.createdAt, '2024-01-15T00:00:00Z');
+      expect(attrs.key, MusicalKey.C);
+      expect(attrs.keyScale, KeyScale.MAJOR);
+      expect(attrs.spotlighted, isTrue);
+      expect(attrs.toneTags, ['Happy']);
       expect(attrs.copyright?.text, '2024 Test Label');
-      expect(attrs.explicit, true);
+      expect(attrs.explicit, isTrue);
       expect(attrs.popularity, 0.9);
-      expect(attrs.availability, ['US', 'GB']);
-      expect(attrs.mediaTags, ['hi-res-lossless', 'dolby_atmos']);
+      expect(attrs.mediaTags, ['HIRES_LOSSLESS']);
       expect(attrs.externalLinks, hasLength(1));
     });
 
     test('Should default to empty/zero for missing fields', () {
       final attrs = TracksAttributes.fromJson(<String, dynamic>{});
+      expect(attrs.accessType, isNull);
+      expect(attrs.ai, isNull);
+      expect(attrs.availability, isNull);
+      expect(attrs.bpm, isNull);
       expect(attrs.title, '');
       expect(attrs.version, isNull);
       expect(attrs.isrc, '');
       expect(attrs.duration, '');
+      expect(attrs.createdAt, isNull);
+      expect(attrs.key, isNull);
+      expect(attrs.keyScale, isNull);
+      expect(attrs.spotlighted, isNull);
+      expect(attrs.toneTags, isNull);
       expect(attrs.copyright, isNull);
-      expect(attrs.explicit, false);
+      expect(attrs.explicit, isFalse);
       expect(attrs.popularity, 0.0);
-      expect(attrs.availability, isNull);
       expect(attrs.mediaTags, isNull);
       expect(attrs.externalLinks, isNull);
     });
@@ -56,14 +80,22 @@ void main() {
         popularity: 0.5,
       );
       expect(attrs.props, [
-        'Title',
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        'PT3M',
+        false,
         null,
         'isrc',
-        'PT3M',
         null,
-        false,
+        null,
+        null,
         0.5,
         null,
+        'Title',
         null,
         null,
       ]);

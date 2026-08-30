@@ -8,7 +8,7 @@ import 'package:tidal/src/types/tidal_error.dart';
 void main() {
   group('handleHttpResponse error API implementations', () {
     group('400 with source.parameter', () {
-      test('Should throw TidalError containing BadRequestTidalErrorItem', () {
+      test('Should throw TidalApiErrorDocument preserving source', () {
         final response = http.Response(
           jsonEncode({
             'errors': [
@@ -29,32 +29,37 @@ void main() {
             onSuccessfulResponse: (json) => json,
           ),
           throwsA(
-            isA<TidalError>().having(
+            isA<TidalApiErrorDocument>().having(
               (e) => e.errors.first,
               'first error',
-              isA<BadRequestTidalErrorItem>()
-                  .having((e) => e.field, 'field', 'countryCode')
+              isA<TidalApiError>()
+                  .having((e) => e.status, 'status', '400')
                   .having((e) => e.code, 'code', 'INVALID_PARAMETER')
-                  .having((e) => e.detail, 'detail', 'Invalid country code'),
+                  .having((e) => e.detail, 'detail', 'Invalid country code')
+                  .having(
+                    (e) => e.source?.parameter,
+                    'source.parameter',
+                    'countryCode',
+                  ),
             ),
           ),
         );
       });
     });
 
-    group('401 Unauthorized', () {
-      test('Should throw TidalError with TidalErrorItem', () {
+    for (final statusCode in [401, 404, 429, 500]) {
+      test('Should throw TidalApiErrorDocument for $statusCode', () {
         final response = http.Response(
           jsonEncode({
             'errors': [
               {
-                'status': '401',
-                'code': 'UNAUTHORIZED',
-                'detail': 'Access token is invalid',
+                'status': '$statusCode',
+                'code': 'ERROR_$statusCode',
+                'detail': 'Error for $statusCode',
               },
             ],
           }),
-          401,
+          statusCode,
         );
 
         expect(
@@ -63,33 +68,22 @@ void main() {
             onSuccessfulResponse: (json) => json,
           ),
           throwsA(
-            isA<TidalError>().having(
+            isA<TidalApiErrorDocument>().having(
               (e) => e.errors.first,
               'first error',
-              isA<TidalErrorItem>()
-                  .having((e) => e.category, 'category', '401')
-                  .having((e) => e.code, 'code', 'UNAUTHORIZED')
-                  .having((e) => e.detail, 'detail', 'Access token is invalid'),
+              isA<TidalApiError>()
+                  .having((e) => e.status, 'status', '$statusCode')
+                  .having((e) => e.code, 'code', 'ERROR_$statusCode'),
             ),
           ),
         );
       });
-    });
+    }
 
-    group('404 Not Found', () {
-      test('Should throw TidalError with TidalErrorItem', () {
-        final response = http.Response(
-          jsonEncode({
-            'errors': [
-              {
-                'status': '404',
-                'code': 'NOT_FOUND',
-                'detail': 'Resource not found',
-              },
-            ],
-          }),
-          404,
-        );
+    for (final statusCode in [400, 500]) {
+      test('Should throw TidalApiErrorDocument with empty errors for '
+          '$statusCode without errors key', () {
+        final response = http.Response('{"message": "error"}', statusCode);
 
         expect(
           () => handleHttpResponse(
@@ -97,100 +91,19 @@ void main() {
             onSuccessfulResponse: (json) => json,
           ),
           throwsA(
-            isA<TidalError>().having(
-              (e) => e.errors.first,
-              'first error',
-              isA<TidalErrorItem>()
-                  .having((e) => e.category, 'category', '404')
-                  .having((e) => e.code, 'code', 'NOT_FOUND'),
+            isA<TidalApiErrorDocument>().having(
+              (e) => e.errors,
+              'errors',
+              isEmpty,
             ),
           ),
         );
       });
-    });
+    }
 
-    group('429 Too Many Requests', () {
-      test('Should throw TidalError with TidalErrorItem', () {
-        final response = http.Response(
-          jsonEncode({
-            'errors': [
-              {
-                'status': '429',
-                'code': 'RATE_LIMIT_EXCEEDED',
-                'detail': 'Too many requests',
-              },
-            ],
-          }),
-          429,
-        );
-
-        expect(
-          () => handleHttpResponse(
-            response: response,
-            onSuccessfulResponse: (json) => json,
-          ),
-          throwsA(
-            isA<TidalError>().having(
-              (e) => e.errors.first,
-              'first error',
-              isA<TidalErrorItem>()
-                  .having((e) => e.category, 'category', '429')
-                  .having((e) => e.code, 'code', 'RATE_LIMIT_EXCEEDED'),
-            ),
-          ),
-        );
-      });
-    });
-
-    group('500 Server Error', () {
-      test('Should throw TidalError with TidalErrorItem', () {
-        final response = http.Response(
-          jsonEncode({
-            'errors': [
-              {
-                'status': '500',
-                'code': 'INTERNAL_ERROR',
-                'detail': 'Internal server error',
-              },
-            ],
-          }),
-          500,
-        );
-
-        expect(
-          () => handleHttpResponse(
-            response: response,
-            onSuccessfulResponse: (json) => json,
-          ),
-          throwsA(
-            isA<TidalError>().having(
-              (e) => e.errors.first,
-              'first error',
-              isA<TidalErrorItem>()
-                  .having((e) => e.category, 'category', '500')
-                  .having((e) => e.code, 'code', 'INTERNAL_ERROR'),
-            ),
-          ),
-        );
-      });
-    });
-
-    group('400 without errors key', () {
-      test('Should throw TidalError with empty errors list', () {
-        final response = http.Response('{"message": "bad request"}', 400);
-
-        expect(
-          () => handleHttpResponse(
-            response: response,
-            onSuccessfulResponse: (json) => json,
-          ),
-          throwsA(isA<TidalError>().having((e) => e.errors, 'errors', isEmpty)),
-        );
-      });
-    });
-
-    group('400 with empty errors list', () {
-      test('Should throw TidalError with empty errors list', () {
+    test(
+      'Should throw TidalApiErrorDocument with empty errors for empty list',
+      () {
         final response = http.Response(jsonEncode({'errors': []}), 400);
 
         expect(
@@ -198,36 +111,26 @@ void main() {
             response: response,
             onSuccessfulResponse: (json) => json,
           ),
-          throwsA(isA<TidalError>().having((e) => e.errors, 'errors', isEmpty)),
-        );
-      });
-    });
-
-    group('500 without errors key', () {
-      test('Should throw TidalError with empty errors list', () {
-        final response = http.Response('{"message": "server error"}', 500);
-
-        expect(
-          () => handleHttpResponse(
-            response: response,
-            onSuccessfulResponse: (json) => json,
+          throwsA(
+            isA<TidalApiErrorDocument>().having(
+              (e) => e.errors,
+              'errors',
+              isEmpty,
+            ),
           ),
-          throwsA(isA<TidalError>().having((e) => e.errors, 'errors', isEmpty)),
         );
-      });
-    });
+      },
+    );
 
-    group('200 successful response', () {
-      test('Should call onSuccessfulResponse with decoded JSON', () {
-        final response = http.Response(jsonEncode({'data': 'test-value'}), 200);
+    test('Should call onSuccessfulResponse for 200', () {
+      final response = http.Response(jsonEncode({'data': 'test-value'}), 200);
 
-        final result = handleHttpResponse(
-          response: response,
-          onSuccessfulResponse: (json) => json['data'],
-        );
+      final result = handleHttpResponse(
+        response: response,
+        onSuccessfulResponse: (json) => json['data'],
+      );
 
-        expect(result, 'test-value');
-      });
+      expect(result, 'test-value');
     });
   });
 }

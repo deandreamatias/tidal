@@ -4,13 +4,12 @@ import 'package:tidal/src/types/tidal_pagination.dart';
 void main() {
   group('TidalPagination', () {
     group('fromJson', () {
-      test('Should parse links with next and self', () {
+      test('Should parse links with self, next and meta.nextCursor', () {
         // Arrange
         final json = {
-          'links': {
-            'self': '/albums/123',
-            'next': '/albums/123?page[cursor]=abc',
-          },
+          'self': '/albums/123',
+          'next': '/albums/123?page[cursor]=abc',
+          'meta': {'nextCursor': 'abc'},
         };
 
         // Act
@@ -18,11 +17,12 @@ void main() {
 
         // Assert
         expect(result.selfUrl, '/albums/123');
-        expect(result.nextCursor, '/albums/123?page[cursor]=abc');
+        expect(result.nextUrl, '/albums/123?page[cursor]=abc');
+        expect(result.nextCursor, 'abc');
         expect(result.hasNextPage, isTrue);
       });
 
-      test('Should handle missing links key', () {
+      test('Should handle missing keys', () {
         // Arrange
         final json = <String, dynamic>{};
 
@@ -31,25 +31,16 @@ void main() {
 
         // Assert
         expect(result.nextCursor, isNull);
+        expect(result.nextUrl, isNull);
         expect(result.selfUrl, isNull);
       });
 
-      test('Should handle null links', () {
-        // Arrange
-        final json = {'links': null};
-
-        // Act
-        final result = TidalPagination.fromJson(json);
-
-        // Assert
-        expect(result.nextCursor, isNull);
-        expect(result.selfUrl, isNull);
-      });
-
-      test('Should handle links with null next', () {
+      test('Should handle null meta', () {
         // Arrange
         final json = {
-          'links': {'self': '/albums/123', 'next': null},
+          'self': '/albums/123',
+          'next': '/albums/123?page[cursor]=abc',
+          'meta': null,
         };
 
         // Act
@@ -57,6 +48,7 @@ void main() {
 
         // Assert
         expect(result.nextCursor, isNull);
+        expect(result.nextUrl, '/albums/123?page[cursor]=abc');
         expect(result.selfUrl, '/albums/123');
       });
     });

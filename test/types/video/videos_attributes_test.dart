@@ -13,17 +13,11 @@ void main() {
         'releaseDate': '2024-01-15',
         'explicit': true,
         'popularity': 0.6,
-        'availability': ['US'],
-        'imageLinks': [
-          {
-            'href': 'https://img.example.com/video.jpg',
-            'meta': {'width': 1920, 'height': 1080},
-          },
-        ],
+        'availability': ['STREAM'],
         'externalLinks': [
           {
             'href': 'https://example.com',
-            'meta': {'type': 'web'},
+            'meta': {'type': 'TWITTER'},
           },
         ],
       });
@@ -33,10 +27,9 @@ void main() {
       expect(attrs.duration, 'PT4M30S');
       expect(attrs.copyright?.text, '2024 Test Label');
       expect(attrs.releaseDate, '2024-01-15');
-      expect(attrs.explicit, true);
+      expect(attrs.explicit, isTrue);
       expect(attrs.popularity, 0.6);
-      expect(attrs.availability, ['US']);
-      expect(attrs.imageLinks, hasLength(1));
+      expect(attrs.availability, [Availability.STREAM]);
       expect(attrs.externalLinks, hasLength(1));
     });
 
@@ -48,10 +41,9 @@ void main() {
       expect(attrs.duration, '');
       expect(attrs.copyright, isNull);
       expect(attrs.releaseDate, isNull);
-      expect(attrs.explicit, false);
+      expect(attrs.explicit, isFalse);
       expect(attrs.popularity, 0.0);
       expect(attrs.availability, isNull);
-      expect(attrs.imageLinks, isNull);
       expect(attrs.externalLinks, isNull);
     });
 
@@ -64,16 +56,15 @@ void main() {
         popularity: 0.5,
       );
       expect(attrs.props, [
-        'Title',
+        null,
+        null,
+        'PT4M',
+        false,
         null,
         'isrc',
-        'PT4M',
-        null,
-        null,
-        false,
         0.5,
         null,
-        null,
+        'Title',
         null,
       ]);
     });

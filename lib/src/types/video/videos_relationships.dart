@@ -1,34 +1,73 @@
 import 'package:equatable/equatable.dart';
 
 import '../shared/relationship_data.dart';
+import '../shared/resource_identifier.dart';
 
 /// Relationships of a video resource.
 class VideosRelationships extends Equatable {
-  /// Albums that contain this video.
+  /// The album of the video.
   final RelationshipData? albums;
 
-  /// Artists who performed this video.
+  /// The artists who performed the video.
   final RelationshipData? artists;
 
-  /// Streaming providers offering this video.
+  /// The credits of the video.
+  final RelationshipData? credits;
+
+  /// The providers of the video.
   final RelationshipData? providers;
 
-  const VideosRelationships({this.albums, this.artists, this.providers});
+  /// The replacement of the video.
+  final ResourceIdentifier? replacement;
+
+  /// Videos similar to this one.
+  final RelationshipData? similarVideos;
+
+  /// Videos suggested for this one.
+  final RelationshipData? suggestedVideos;
+
+  /// The thumbnail art of the video.
+  final RelationshipData? thumbnailArt;
+
+  /// The usage rules of the video.
+  final ResourceIdentifier? usageRules;
+
+  const VideosRelationships({
+    this.albums,
+    this.artists,
+    this.credits,
+    this.providers,
+    this.replacement,
+    this.similarVideos,
+    this.suggestedVideos,
+    this.thumbnailArt,
+    this.usageRules,
+  });
 
   factory VideosRelationships.fromJson(Map<String, dynamic> json) {
     return VideosRelationships(
-      albums: json['albums'] != null
-          ? RelationshipData.fromJson(json['albums'] as Map<String, dynamic>)
-          : null,
-      artists: json['artists'] != null
-          ? RelationshipData.fromJson(json['artists'] as Map<String, dynamic>)
-          : null,
-      providers: json['providers'] != null
-          ? RelationshipData.fromJson(json['providers'] as Map<String, dynamic>)
-          : null,
+      albums: relationshipDataFromJson(json, 'albums'),
+      artists: relationshipDataFromJson(json, 'artists'),
+      credits: relationshipDataFromJson(json, 'credits'),
+      providers: relationshipDataFromJson(json, 'providers'),
+      replacement: singleRelationshipIdentifierFromJson(json, 'replacement'),
+      similarVideos: relationshipDataFromJson(json, 'similarVideos'),
+      suggestedVideos: relationshipDataFromJson(json, 'suggestedVideos'),
+      thumbnailArt: relationshipDataFromJson(json, 'thumbnailArt'),
+      usageRules: singleRelationshipIdentifierFromJson(json, 'usageRules'),
     );
   }
 
   @override
-  List<Object?> get props => [albums, artists, providers];
+  List<Object?> get props => [
+    albums,
+    artists,
+    credits,
+    providers,
+    replacement,
+    similarVideos,
+    suggestedVideos,
+    thumbnailArt,
+    usageRules,
+  ];
 }

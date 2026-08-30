@@ -58,7 +58,7 @@ void main(List<String> args) async {
     countryCode: "US",
   );
 
-  print("${searchResult.data.relationships}\n");
+  print("${searchResult.data.first.relationships}\n");
 
   // You can retrieve similar artists for a given artist.
   final similarArtistsResponse = await tidal.artist

@@ -23,88 +23,22 @@ void main() {
       });
     });
 
-    group('When response is 400 with JSON:API error document', () {
-      test(
-        'Should throw TidalError with BadRequestTidalErrorItem when source.parameter exists',
-        () {
-          // Arrange
-          final response = http.Response(
-            jsonEncode({
-              'errors': [
-                {
-                  'status': '400',
-                  'code': 'INVALID_PARAMETER',
-                  'detail': 'country code is required',
-                  'source': {'parameter': 'countryCode'},
-                },
-              ],
-            }),
-            400,
-          );
-
-          // Act & Assert
-          expect(
-            () => handleHttpResponse(
-              response: response,
-              onSuccessfulResponse: (json) => json,
-            ),
-            throwsA(
-              isA<TidalError>().having(
-                (e) => e.errors.first,
-                'first error',
-                isA<BadRequestTidalErrorItem>()
-                    .having((e) => e.field, 'field', 'countryCode')
-                    .having((e) => e.code, 'code', 'INVALID_PARAMETER')
-                    .having(
-                      (e) => e.detail,
-                      'detail',
-                      'country code is required',
-                    ),
-              ),
-            ),
-          );
-        },
-      );
-
-      test(
-        'Should throw TidalError with empty field when source is absent',
-        () {
-          // Arrange
-          final response = http.Response(
-            jsonEncode({
-              'errors': [
-                {
-                  'status': '400',
-                  'code': 'INVALID_FORMAT',
-                  'detail': 'Invalid ID format',
-                },
-              ],
-            }),
-            400,
-          );
-
-          // Act & Assert
-          expect(
-            () => handleHttpResponse(
-              response: response,
-              onSuccessfulResponse: (json) => json,
-            ),
-            throwsA(
-              isA<TidalError>().having(
-                (e) => (e.errors.first as BadRequestTidalErrorItem).field,
-                'field',
-                '',
-              ),
-            ),
-          );
-        },
-      );
-    });
-
-    group('When response is 400 without errors key', () {
-      test('Should throw TidalError with empty errors list', () {
+    group('When response is 4xx/5xx with JSON:API error document', () {
+      test('Should throw TidalApiErrorDocument preserving error fields', () {
         // Arrange
-        final response = http.Response('{"message": "bad request"}', 400);
+        final response = http.Response(
+          jsonEncode({
+            'errors': [
+              {
+                'status': '400',
+                'code': 'INVALID_PARAMETER',
+                'detail': 'country code is required',
+                'source': {'parameter': 'countryCode'},
+              },
+            ],
+          }),
+          400,
+        );
 
         // Act & Assert
         expect(
@@ -112,84 +46,80 @@ void main() {
             response: response,
             onSuccessfulResponse: (json) => json,
           ),
-          throwsA(isA<TidalError>().having((e) => e.errors, 'errors', isEmpty)),
+          throwsA(
+            isA<TidalApiErrorDocument>()
+                .having((e) => e.errors, 'errors', hasLength(1))
+                .having((e) => e.errors.first.code, 'code', 'INVALID_PARAMETER')
+                .having((e) => e.errors.first.status, 'status', '400')
+                .having(
+                  (e) => e.errors.first.source?.parameter,
+                  'source.parameter',
+                  'countryCode',
+                ),
+          ),
         );
       });
-    });
 
-    group('When response is 4xx/5xx with JSON:API error document', () {
       for (final statusCode in [401, 404, 429, 500, 503]) {
-        test(
-          'Should throw TidalError<TidalErrorItem> for status $statusCode',
-          () {
-            // Arrange
-            final response = http.Response(
-              jsonEncode({
-                'errors': [
-                  {
-                    'status': '$statusCode',
-                    'code': 'ERROR_$statusCode',
-                    'detail': 'Error for $statusCode',
-                  },
-                ],
-              }),
-              statusCode,
-            );
+        test('Should throw TidalApiErrorDocument for status $statusCode', () {
+          // Arrange
+          final response = http.Response(
+            jsonEncode({
+              'errors': [
+                {
+                  'status': '$statusCode',
+                  'code': 'ERROR_$statusCode',
+                  'detail': 'Error for $statusCode',
+                },
+              ],
+            }),
+            statusCode,
+          );
 
-            // Act & Assert
-            expect(
-              () => handleHttpResponse(
-                response: response,
-                onSuccessfulResponse: (json) => json,
+          // Act & Assert
+          expect(
+            () => handleHttpResponse(
+              response: response,
+              onSuccessfulResponse: (json) => json,
+            ),
+            throwsA(
+              isA<TidalApiErrorDocument>().having(
+                (e) => e.errors.first,
+                'first error',
+                isA<TidalApiError>()
+                    .having((e) => e.status, 'status', '$statusCode')
+                    .having((e) => e.code, 'code', 'ERROR_$statusCode')
+                    .having((e) => e.detail, 'detail', 'Error for $statusCode'),
               ),
-              throwsA(
-                isA<TidalError>().having(
-                  (e) => e.errors.first,
-                  'first error',
-                  isA<TidalErrorItem>()
-                      .having((e) => e.category, 'category', '$statusCode')
-                      .having((e) => e.code, 'code', 'ERROR_$statusCode')
-                      .having(
-                        (e) => e.detail,
-                        'detail',
-                        'Error for $statusCode',
-                      ),
-                ),
-              ),
-            );
-          },
-        );
+            ),
+          );
+        });
       }
     });
 
     group('When response is 4xx/5xx without errors key', () {
-      test('Should throw TidalError with empty errors list for 401', () {
-        // Arrange
-        final response = http.Response('{"message": "unauthorized"}', 401);
+      for (final statusCode in [400, 401, 500]) {
+        test('Should throw TidalApiErrorDocument with empty errors for '
+            '$statusCode', () {
+          // Arrange
+          final response = http.Response('{"message": "error"}', statusCode);
 
-        // Act & Assert
-        expect(
-          () => handleHttpResponse(
-            response: response,
-            onSuccessfulResponse: (json) => json,
-          ),
-          throwsA(isA<TidalError>().having((e) => e.errors, 'errors', isEmpty)),
-        );
-      });
-
-      test('Should throw TidalError with empty errors list for 500', () {
-        // Arrange
-        final response = http.Response('{"message": "server error"}', 500);
-
-        // Act & Assert
-        expect(
-          () => handleHttpResponse(
-            response: response,
-            onSuccessfulResponse: (json) => json,
-          ),
-          throwsA(isA<TidalError>().having((e) => e.errors, 'errors', isEmpty)),
-        );
-      });
+          // Act & Assert
+          expect(
+            () => handleHttpResponse(
+              response: response,
+              onSuccessfulResponse: (json) => json,
+            ),
+            throwsA(
+              isA<TidalApiErrorDocument>().having(
+                (e) => e.errors,
+                'errors',
+                isEmpty,
+              ),
+            ),
+          );
+        });
+      }
     });
 
     group('When response body is malformed', () {
@@ -218,46 +148,6 @@ void main() {
             onSuccessfulResponse: (json) => json,
           ),
           throwsA(isA<FormatException>()),
-        );
-      });
-    });
-
-    group('When response is 400 with JSON:API errors and multiple errors', () {
-      test('Should use first error for BadRequestTidalErrorItem', () {
-        // Arrange
-        final response = http.Response(
-          jsonEncode({
-            'errors': [
-              {
-                'status': '400',
-                'code': 'FIRST_ERROR',
-                'detail': 'First error detail',
-                'source': {'parameter': 'firstParam'},
-              },
-              {
-                'status': '400',
-                'code': 'SECOND_ERROR',
-                'detail': 'Second error detail',
-                'source': {'parameter': 'secondParam'},
-              },
-            ],
-          }),
-          400,
-        );
-
-        // Act & Assert
-        expect(
-          () => handleHttpResponse(
-            response: response,
-            onSuccessfulResponse: (json) => json,
-          ),
-          throwsA(
-            isA<TidalError>().having(
-              (e) => (e.errors.first as BadRequestTidalErrorItem).field,
-              'first error field',
-              'firstParam',
-            ),
-          ),
         );
       });
     });

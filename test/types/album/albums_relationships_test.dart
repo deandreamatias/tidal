@@ -43,7 +43,7 @@ void main() {
 
     test('Should have correct Equatable props', () {
       const rels = AlbumsRelationships();
-      expect(rels.props, [null, null, null, null]);
+      expect(rels.props, List.filled(13, null));
     });
   });
 }

@@ -35,7 +35,7 @@ void main() {
 
     test('Should have correct Equatable props', () {
       const rels = VideosRelationships();
-      expect(rels.props, [null, null, null]);
+      expect(rels.props, List.filled(9, null));
     });
   });
 }

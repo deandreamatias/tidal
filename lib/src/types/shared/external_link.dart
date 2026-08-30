@@ -1,14 +1,18 @@
 import 'package:equatable/equatable.dart';
 
+import 'catalog_enums.dart';
+
 /// Metadata for an external link.
 class ExternalLinkMeta extends Equatable {
-  /// The type of the external link (e.g. `"email"`, `"web"`).
-  final String type;
+  /// The type of the external link.
+  final ExternalLinkMetaType? type;
 
-  const ExternalLinkMeta({required this.type});
+  const ExternalLinkMeta({this.type});
 
   factory ExternalLinkMeta.fromJson(Map<String, dynamic> json) {
-    return ExternalLinkMeta(type: json['type'] as String? ?? '');
+    return ExternalLinkMeta(
+      type: enumFromName(ExternalLinkMetaType.values, json['type']),
+    );
   }
 
   @override
@@ -30,7 +34,7 @@ class ExternalLink extends Equatable {
       href: json['href'] as String? ?? '',
       meta: json['meta'] != null
           ? ExternalLinkMeta.fromJson(json['meta'] as Map<String, dynamic>)
-          : const ExternalLinkMeta(type: ''),
+          : const ExternalLinkMeta(),
     );
   }
 

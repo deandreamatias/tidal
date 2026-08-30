@@ -1,10 +1,10 @@
 import 'package:http/http.dart' as http;
 
 import '../authorization/tidal_auth_token.dart';
+import '../types/album/albums_items_multi_relationship_document.dart';
 import '../types/album/albums_multi_document.dart';
 import '../types/album/albums_multi_relationship_document.dart';
 import '../types/album/albums_single_document.dart';
-import '../types/track/tracks_multi_document.dart';
 import 'get_album_items_impl.dart';
 import 'get_albums_by_artist_impl.dart';
 import 'get_albums_by_barcode_id_impl.dart';
@@ -91,7 +91,7 @@ abstract class AlbumAPI {
   /// {@macro tidal.param.countryCode}
   ///
   /// {@macro tidal.param.cursor}
-  Future<TracksMultiResourceDataDocument> getAlbumItems({
+  Future<AlbumsItemsMultiRelationshipDataDocument> getAlbumItems({
     required String albumId,
     required String countryCode,
     String? cursor,
@@ -181,7 +181,7 @@ class AlbumAPIImpl implements AlbumAPI {
   );
 
   @override
-  Future<TracksMultiResourceDataDocument> getAlbumItems({
+  Future<AlbumsItemsMultiRelationshipDataDocument> getAlbumItems({
     required String albumId,
     required String countryCode,
     String? cursor,

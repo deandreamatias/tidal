@@ -1,80 +1,69 @@
 import 'package:equatable/equatable.dart';
 
+import '../shared/catalog_enums.dart';
 import '../shared/external_link.dart';
-import '../shared/image_link.dart';
 
-/// A role assigned to an artist (e.g. performer, composer).
-class ArtistRole extends Equatable {
-  /// The unique identifier for this role.
-  final String id;
-
-  /// The human-readable name of the role.
-  final String name;
-
-  const ArtistRole({required this.id, required this.name});
-
-  factory ArtistRole.fromJson(Map<String, dynamic> json) {
-    return ArtistRole(
-      id: json['id'] as String? ?? '',
-      name: json['name'] as String? ?? '',
-    );
-  }
-
-  @override
-  List<Object?> get props => [id, name];
-}
-
-/// Attributes of an artist resource in the TIDAL catalog.
-///
-/// See also:
-/// - [ArtistsResourceObject]
-/// - [ArtistRole]
+/// Attributes of an artist resource.
 class ArtistsAttributes extends Equatable {
-  /// The artist's name.
-  final String name;
+  /// Whether contributions are enabled for the artist.
+  final bool? contributionsEnabled;
 
-  /// Popularity score from 0.00 to 1.00.
-  final double popularity;
+  /// The contribution sales pitch of the artist.
+  final String? contributionsSalesPitch;
 
-  /// Links to the artist's image.
-  final List<ImageLink>? imageLinks;
-
-  /// External URLs related to the artist.
+  /// External links related to the artist.
   final List<ExternalLink>? externalLinks;
 
-  /// Roles assigned to this artist.
-  final List<ArtistRole>? roles;
+  /// The handle of the artist.
+  final String? handle;
+
+  /// The name of the artist.
+  final String name;
+
+  /// The type of owner of the artist resource.
+  final OwnerType? ownerType;
+
+  /// The popularity of the artist.
+  final double popularity;
+
+  /// Whether the artist is spotlighted.
+  final bool? spotlighted;
 
   const ArtistsAttributes({
-    required this.name,
-    required this.popularity,
-    this.imageLinks,
+    this.contributionsEnabled,
+    this.contributionsSalesPitch,
     this.externalLinks,
-    this.roles,
+    this.handle,
+    this.name = '',
+    this.ownerType,
+    this.popularity = 0.0,
+    this.spotlighted,
   });
 
   factory ArtistsAttributes.fromJson(Map<String, dynamic> json) {
     return ArtistsAttributes(
-      name: json['name'] as String? ?? '',
-      popularity: (json['popularity'] as num?)?.toDouble() ?? 0.0,
-      imageLinks: (json['imageLinks'] as List<dynamic>?)
-          ?.map((e) => ImageLink.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      contributionsEnabled: json['contributionsEnabled'] as bool?,
+      contributionsSalesPitch: json['contributionsSalesPitch'] as String?,
       externalLinks: (json['externalLinks'] as List<dynamic>?)
           ?.map((e) => ExternalLink.fromJson(e as Map<String, dynamic>))
           .toList(),
-      roles: (json['roles'] as List<dynamic>?)
-          ?.map((e) => ArtistRole.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      handle: json['handle'] as String?,
+      name: json['name'] as String? ?? '',
+      ownerType: enumFromName(OwnerType.values, json['ownerType']),
+      popularity: (json['popularity'] as num?)?.toDouble() ?? 0.0,
+      spotlighted: json['spotlighted'] as bool?,
     );
   }
 
   @override
   List<Object?> get props => [
-    name,
-    popularity,
-    imageLinks,
+    contributionsEnabled,
+    contributionsSalesPitch,
     externalLinks,
-    roles,
+    handle,
+    name,
+    ownerType,
+    popularity,
+    spotlighted,
   ];
 }

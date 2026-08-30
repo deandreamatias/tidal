@@ -1,0 +1,48 @@
+import 'package:equatable/equatable.dart';
+
+import '../shared/included_resource.dart';
+import '../tidal_pagination.dart';
+import 'search_results_resource_object.dart';
+
+/// A JSON:API document containing multiple search result resources.
+class SearchResultsMultiResourceDataDocument extends Equatable {
+  /// The search result resources.
+  final List<SearchResultsResourceObject> data;
+
+  /// Side-loaded resources requested via the `include` parameter.
+  final List<IncludedResource>? included;
+
+  /// Pagination links for navigating the response.
+  final TidalPagination? links;
+
+  const SearchResultsMultiResourceDataDocument({
+    required this.data,
+    this.included,
+    this.links,
+  });
+
+  factory SearchResultsMultiResourceDataDocument.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    return SearchResultsMultiResourceDataDocument(
+      data:
+          (json['data'] as List<dynamic>?)
+              ?.map(
+                (e) => SearchResultsResourceObject.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+              )
+              .toList() ??
+          [],
+      included: (json['included'] as List<dynamic>?)
+          ?.map((e) => IncludedResource.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      links: json['links'] != null
+          ? TidalPagination.fromJson(json['links'] as Map<String, dynamic>)
+          : null,
+    );
+  }
+
+  @override
+  List<Object?> get props => [data, included, links];
+}

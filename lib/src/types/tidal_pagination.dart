@@ -6,16 +6,21 @@ class TidalPagination {
   /// The URL of the current page.
   final String? selfUrl;
 
-  const TidalPagination({this.nextCursor, this.selfUrl});
+  /// The URL of the next page, or `null` if no more pages.
+  final String? nextUrl;
+
+  const TidalPagination({this.nextCursor, this.selfUrl, this.nextUrl});
 
   /// Whether there are more pages available.
   bool get hasNextPage => nextCursor != null;
 
+  /// Parses a JSON:API `links` object in the shape `{self, next, meta}`.
   factory TidalPagination.fromJson(Map<String, dynamic> json) {
-    final links = json['links'] as Map<String, dynamic>?;
+    final meta = json['meta'] as Map<String, dynamic>?;
     return TidalPagination(
-      nextCursor: links?['next'] as String?,
-      selfUrl: links?['self'] as String?,
+      nextCursor: meta?['nextCursor'] as String?,
+      selfUrl: json['self'] as String?,
+      nextUrl: json['next'] as String?,
     );
   }
 }

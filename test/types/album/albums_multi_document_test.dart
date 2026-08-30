@@ -24,10 +24,9 @@ void main() {
           },
         ],
         'links': {
-          'links': {
-            'self': '/artists/artist-1/albums',
-            'next': '/artists/artist-1/albums?page[cursor]=abc',
-          },
+          'self': '/artists/artist-1/albums',
+          'next': '/artists/artist-1/albums?page[cursor]=abc',
+          'meta': {'nextCursor': 'abc'},
         },
       });
       expect(doc.data, hasLength(2));

@@ -4,7 +4,7 @@ import '../authorization/tidal_auth_token.dart';
 import '../commons/handle_http_response.dart';
 import '../commons/query_params.dart';
 import '../commons/tidal_api_config.dart';
-import '../types/search/search_results_single_document.dart';
+import '../types/search/search_results_multi_document.dart';
 
 /// Searches the TIDAL catalog for matching albums, artists, tracks, and videos.
 ///
@@ -15,7 +15,7 @@ import '../types/search/search_results_single_document.dart';
 /// [query] is the search query string.
 /// {@macro tidal.param.countryCode}
 /// {@macro tidal.param.include}
-Future<SearchResultsSingleResourceDataDocument> searchForCatalogItemsImpl(
+Future<SearchResultsMultiResourceDataDocument> searchForCatalogItemsImpl(
   http.Client client, {
   required TidalAuthToken tidalAuthToken,
   required String query,
@@ -23,13 +23,12 @@ Future<SearchResultsSingleResourceDataDocument> searchForCatalogItemsImpl(
   List<String> include = const ['albums', 'artists', 'tracks', 'videos'],
 }) async {
   final queryParams = QueryParams()
+    ..addFilter('query', query)
     ..add('countryCode', countryCode)
     ..addInclude(include);
 
   final response = await client.get(
-    Uri.parse(
-      '$tidalBaseUrl/searchResults/${Uri.encodeComponent(query)}?${queryParams.toQueryString()}',
-    ),
+    Uri.parse('$tidalBaseUrl/searchResults?${queryParams.toQueryString()}'),
     headers: {
       ...tidalAcceptHeader,
       ...tidalContentTypeHeader,
@@ -39,6 +38,6 @@ Future<SearchResultsSingleResourceDataDocument> searchForCatalogItemsImpl(
 
   return handleHttpResponse(
     response: response,
-    onSuccessfulResponse: SearchResultsSingleResourceDataDocument.fromJson,
+    onSuccessfulResponse: SearchResultsMultiResourceDataDocument.fromJson,
   );
 }

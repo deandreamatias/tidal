@@ -49,7 +49,7 @@ void main() {
 
     test('Should have correct Equatable props', () {
       const rels = TracksRelationships();
-      expect(rels.props, [null, null, null, null, null]);
+      expect(rels.props, List.filled(18, null));
     });
   });
 }

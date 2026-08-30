@@ -5,6 +5,10 @@ void main() {
   group('AlbumsAttributes', () {
     test('Should construct from JSON with all fields', () {
       final attrs = AlbumsAttributes.fromJson({
+        'accessType': 'PRIVATE',
+        'ai': false,
+        'albumType': 'ALBUM',
+        'availability': ['STREAM'],
         'title': 'Test Album',
         'barcodeId': '00854242007552',
         'numberOfVolumes': 1,
@@ -12,57 +16,57 @@ void main() {
         'duration': 'PT41M5S',
         'explicit': true,
         'releaseDate': '2024-01-15',
+        'createdAt': '2024-01-15T00:00:00Z',
+        'version': 'Deluxe',
         'copyright': {'text': '2024 Test Label'},
         'popularity': 0.75,
-        'availability': ['US', 'GB'],
-        'mediaTags': ['HI_RES', 'LOSSLESS'],
-        'imageLinks': [
-          {
-            'href': 'https://img.example.com/album.jpg',
-            'meta': {'width': 1200, 'height': 1200},
-          },
-        ],
+        'mediaTags': ['HIRES_LOSSLESS'],
         'externalLinks': [
           {
             'href': 'https://example.com',
-            'meta': {'type': 'web'},
+            'meta': {'type': 'TWITTER'},
           },
         ],
-        'type': 'ALBUM',
       });
+      expect(attrs.accessType, AccessType.PRIVATE);
+      expect(attrs.ai, isFalse);
+      expect(attrs.albumType, AlbumType.ALBUM);
+      expect(attrs.availability, [Availability.STREAM]);
       expect(attrs.title, 'Test Album');
       expect(attrs.barcodeId, '00854242007552');
       expect(attrs.numberOfVolumes, 1);
       expect(attrs.numberOfItems, 2);
       expect(attrs.duration, 'PT41M5S');
-      expect(attrs.explicit, true);
+      expect(attrs.explicit, isTrue);
       expect(attrs.releaseDate, '2024-01-15');
+      expect(attrs.createdAt, '2024-01-15T00:00:00Z');
+      expect(attrs.version, 'Deluxe');
       expect(attrs.copyright?.text, '2024 Test Label');
       expect(attrs.popularity, 0.75);
-      expect(attrs.availability, ['US', 'GB']);
-      expect(attrs.mediaTags, ['HI_RES', 'LOSSLESS']);
-      expect(attrs.imageLinks, hasLength(1));
-      expect(attrs.imageLinks!.first.href, 'https://img.example.com/album.jpg');
+      expect(attrs.mediaTags, ['HIRES_LOSSLESS']);
       expect(attrs.externalLinks, hasLength(1));
-      expect(attrs.type, 'ALBUM');
+      expect(attrs.externalLinks!.first.href, 'https://example.com');
     });
 
     test('Should default to empty/zero for missing fields', () {
       final attrs = AlbumsAttributes.fromJson(<String, dynamic>{});
+      expect(attrs.accessType, isNull);
+      expect(attrs.ai, isNull);
+      expect(attrs.albumType, isNull);
+      expect(attrs.availability, isNull);
       expect(attrs.title, '');
       expect(attrs.barcodeId, '');
       expect(attrs.numberOfVolumes, 0);
       expect(attrs.numberOfItems, 0);
       expect(attrs.duration, '');
-      expect(attrs.explicit, false);
+      expect(attrs.explicit, isFalse);
       expect(attrs.releaseDate, isNull);
+      expect(attrs.createdAt, isNull);
+      expect(attrs.version, isNull);
       expect(attrs.copyright, isNull);
       expect(attrs.popularity, 0.0);
-      expect(attrs.availability, isNull);
       expect(attrs.mediaTags, isNull);
-      expect(attrs.imageLinks, isNull);
       expect(attrs.externalLinks, isNull);
-      expect(attrs.type, '');
     });
 
     test('Should have correct Equatable props', () {
@@ -74,23 +78,25 @@ void main() {
         duration: 'PT41M5S',
         explicit: false,
         popularity: 0.5,
-        type: 'ALBUM',
       );
       expect(attrs.props, [
-        'Title',
+        null,
+        null,
+        null,
+        null,
         'barcode',
-        1,
-        2,
+        null,
+        null,
         'PT41M5S',
         false,
         null,
         null,
+        2,
+        1,
         0.5,
         null,
+        'Title',
         null,
-        null,
-        null,
-        'ALBUM',
       ]);
     });
   });

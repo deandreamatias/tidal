@@ -1,7 +1,7 @@
 import 'package:http/http.dart' as http;
 
 import '../authorization/tidal_auth_token.dart';
-import '../types/search/search_results_single_document.dart';
+import '../types/search/search_results_multi_document.dart';
 import 'search_for_catalog_items_impl.dart';
 
 /// An interface for searching Tidal catalog items.
@@ -11,7 +11,7 @@ abstract class SearchAPI {
   /// {@macro tidal.param.countryCode}
   ///
   /// {@macro tidal.param.include}
-  Future<SearchResultsSingleResourceDataDocument> searchForCatalogItems({
+  Future<SearchResultsMultiResourceDataDocument> searchForCatalogItems({
     required String query,
     required String countryCode,
     List<String> include = const ['albums', 'artists', 'tracks', 'videos'],
@@ -34,7 +34,7 @@ class SearchAPIImpl implements SearchAPI {
   const SearchAPIImpl({required this.client, required this.tidalAuthToken});
 
   @override
-  Future<SearchResultsSingleResourceDataDocument> searchForCatalogItems({
+  Future<SearchResultsMultiResourceDataDocument> searchForCatalogItems({
     required String query,
     required String countryCode,
     List<String> include = const ['albums', 'artists', 'tracks', 'videos'],

@@ -59,6 +59,7 @@ export 'src/tidal_base.dart';
 export 'src/authorization/tidal_auth_token.dart';
 
 // Shared types
+export 'src/types/shared/catalog_enums.dart';
 export 'src/types/shared/image_link.dart';
 export 'src/types/shared/external_link.dart';
 export 'src/types/shared/resource_identifier.dart';
@@ -70,6 +71,8 @@ export 'src/types/shared/copyright.dart';
 export 'src/types/album/albums_single_document.dart';
 export 'src/types/album/albums_multi_document.dart';
 export 'src/types/album/albums_multi_relationship_document.dart';
+export 'src/types/album/albums_items_resource_identifier.dart';
+export 'src/types/album/albums_items_multi_relationship_document.dart';
 export 'src/types/album/albums_resource_object.dart';
 export 'src/types/album/albums_attributes.dart';
 export 'src/types/album/albums_relationships.dart';
@@ -99,6 +102,7 @@ export 'src/types/video/videos_relationships.dart';
 
 // Search types
 export 'src/types/search/search_results_single_document.dart';
+export 'src/types/search/search_results_multi_document.dart';
 export 'src/types/search/search_results_resource_object.dart';
 export 'src/types/search/search_results_attributes.dart';
 export 'src/types/search/search_results_relationships.dart';

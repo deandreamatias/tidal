@@ -6,7 +6,7 @@ import 'package:tidal/src/authorization/tidal_auth_token.dart';
 
 void main() {
   group('Given an album id and a country code', () {
-    test('Should return a TracksMultiResourceDataDocument', () async {
+    test('Should return an AlbumsItemsMultiRelationshipDataDocument', () async {
       // Arrange
       String actualUrl = '';
       final client = MockClient((request) async {
@@ -16,33 +16,18 @@ void main() {
     {
       "id": "75413012",
       "type": "tracks",
-      "attributes": {
-        "title": "Kill Jay Z",
-        "duration": "PT2M58S",
+      "meta": {
         "trackNumber": 1,
         "volumeNumber": 1,
-        "isrc": "QMJMT1701229",
-        "copyright": {"text": "(p)(c) 2017 S. CARTER ENTERPRISES, LLC."},
-        "explicit": true,
-        "popularity": 0.6,
-        "availability": ["STREAM"]
-      },
-      "relationships": {
-        "artists": {
-          "data": [{"id": "7804", "type": "artists"}]
-        }
-      },
-      "links": {"self": "/tracks/75413012"}
+        "itemCursor": "abc"
+      }
     }
   ],
-  "links": {"self": "/albums/75413011/relationships/items"},
-  "included": [
-    {
-      "id": "7804",
-      "type": "artists",
-      "attributes": {"name": "JAY Z", "popularity": 0.8}
-    }
-  ]
+  "links": {
+    "self": "/albums/75413011/relationships/items",
+    "next": "/albums/75413011/relationships/items?page[cursor]=abc",
+    "meta": {"nextCursor": "abc"}
+  }
 }''', 200);
       });
       final tidalAuthToken = TidalAuthToken(
@@ -69,9 +54,10 @@ void main() {
       expect(result.data.length, 1);
       expect(result.data.first.id, '75413012');
       expect(result.data.first.type, 'tracks');
-      expect(result.data.first.attributes?.title, 'Kill Jay Z');
-      expect(result.included, isNotNull);
-      expect(result.included!.length, 1);
+      expect(result.data.first.meta?.trackNumber, 1);
+      expect(result.data.first.meta?.volumeNumber, 1);
+      expect(result.data.first.meta?.itemCursor, 'abc');
+      expect(result.links?.nextCursor, 'abc');
     });
   });
 }

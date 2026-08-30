@@ -3,16 +3,17 @@ import 'package:test/test.dart';
 import 'package:tidal/src/artist/get_similar_artists_for_given_artist.dart';
 import 'package:tidal/src/authorization/tidal_auth_token.dart';
 import 'package:http/testing.dart' as http_testing;
+import 'package:tidal/src/types/artist/artists_multi_relationship_document.dart';
 
 void main() {
-  group('Given an artist id and a contry code', () {
-    test('Should return an list of similar artist ids', () async {
+  group('Given an artist id and a country code', () {
+    test('Should return an ArtistsMultiRelationshipDataDocument', () async {
       // Arrange
       String actualUrl = '';
       final client = http_testing.MockClient((request) async {
         actualUrl = request.url.toString();
         return Response(
-          '''{  "data": [    {      "resource": {        "id": "251380836"      }    }  ],  "metadata": {    "total": 10  }}''',
+          '{"data": [{"id": "251380836", "type": "artists", "attributes": {}, "relationships": {}, "links": {"self": "/artists/251380836"}}], "links": {"self": "/artists/234815507/relationships/similarArtists"}}',
           200,
         );
       });
@@ -25,8 +26,7 @@ void main() {
       const id = '234815507';
       const countryCode = 'US';
       const expectedUrl =
-          'https://openapi.tidal.com/artists/234815507/similar?countryCode=US&offset=0&limit=10';
-      final expectedResult = ['251380836'];
+          'https://openapi.tidal.com/v2/artists/234815507/relationships/similarArtists?countryCode=US';
 
       // Act
       final result = await getSimilarArtistsForGivenArtistImpl(
@@ -38,7 +38,10 @@ void main() {
 
       // Assert
       expect(actualUrl, expectedUrl);
-      expect(result, expectedResult);
+      expect(result, isA<ArtistsMultiRelationshipDataDocument>());
+      expect(result.data, hasLength(1));
+      expect(result.data.first.id, '251380836');
+      expect(result.data.first.type, 'artists');
     });
   });
 }

@@ -3,93 +3,60 @@ import 'package:http/testing.dart';
 import 'package:test/test.dart';
 import 'package:tidal/src/album/get_albums_by_barcode_id_impl.dart';
 import 'package:tidal/src/authorization/tidal_auth_token.dart';
-import 'package:tidal/src/types/multiple_response.dart';
-import 'package:tidal/src/types/multiple_response_item.dart';
-import 'package:tidal/src/types/tidal_album.dart';
-import 'package:tidal/src/types/tidal_artist.dart';
-import 'package:tidal/src/types/tidal_image.dart';
 
 void main() {
   group('Given a barcode id', () {
-    test('Should return multiple tidal albums', () async {
+    test('Should return an AlbumsMultiResourceDataDocument', () async {
       // Arrange
-      String actualUrl = "";
+      String actualUrl = '';
       final client = MockClient((request) async {
         actualUrl = request.url.toString();
-        return Response(
-          '''{  "data": [    {      "resource": {        "id": "75413011",        "barcodeId": "00854242007552",        "title": "4:44",        "artists": [          {            "id": "7804",            "name": "JAY Z",            "picture": [              {                "url": "https://resources.tidal.com/images/717dfdae/beb0/4aea/a553/a70064c30386/80x80.jpg",                "width": 80,                "height": 80              }            ],            "main": true          }        ],        "duration": 2777,        "releaseDate": "2017-06-30",        "imageCover": [          {            "url": "https://resources.tidal.com/images/717dfdae/beb0/4aea/a553/a70064c30386/80x80.jpg",            "width": 80,            "height": 80          }        ],        "videoCover": [          {            "url": "https://resources.tidal.com/images/717dfdae/beb0/4aea/a553/a70064c30386/80x80.jpg",            "width": 80,            "height": 80          }        ],        "numberOfVolumes": 1,        "numberOfTracks": 13,        "numberOfVideos": 0,        "type": "ALBUM",        "copyright": "(p)(c) 2017 S. CARTER ENTERPRISES, LLC. MARKETED BY ROC NATION & DISTRIBUTED BY ROC NATION/UMG RECORDINGS INC.",        "mediaMetadata": {          "tags": "HIRES_LOSSLESS"        },        "properties": {          "content": "explicit"        }      },      "id": "4328473",      "status": 200,      "message": "success"    }  ],  "metadata": {    "requested": 10,    "success": 8,    "failure": 2  }}''',
-          207,
-        );
+        return Response('''{
+  "data": [
+    {
+      "id": "75413011",
+      "type": "albums",
+      "attributes": {
+        "title": "4:44",
+        "barcodeId": "00854242007552",
+        "duration": "PT46M17S",
+        "releaseDate": "2017-06-30",
+        "explicit": true,
+        "copyright": "(p)(c) 2017 S. CARTER ENTERPRISES, LLC.",
+        "popularity": 0.8,
+        "availability": ["STREAM"],
+        "mediaTags": ["HIRES_LOSSLESS"],
+        "type": "ALBUM",
+        "numberOfVolumes": 1,
+        "numberOfItems": 13
+      },
+      "relationships": {
+        "artists": {
+          "data": [{"id": "7804", "type": "artists"}]
+        }
+      },
+      "links": {"self": "/albums/75413011"}
+    }
+  ],
+  "links": {"self": "/albums"},
+  "included": [
+    {
+      "id": "7804",
+      "type": "artists",
+      "attributes": {"name": "JAY Z", "popularity": 0.8}
+    }
+  ]
+}''', 200);
       });
       final tidalAuthToken = TidalAuthToken(
-        accessToken: "accessToken",
-        tokenType: "tokenType",
+        accessToken: 'accessToken',
+        tokenType: 'tokenType',
         expiresIn: 86400,
         createdAt: DateTime(2023),
       );
       final barcodeId = '00854242007552';
-      final expectedUrl =
-          "https://openapi.tidal.com/albums/byBarcodeId?barcodeId=00854242007552&countryCode=US";
-      final expectedResult = MultipleResponse(
-        items: [
-          MultipleResponseItem(
-            data: TidalAlbum(
-              id: '75413011',
-              barcodeId: "00854242007552",
-              title: "4:44",
-              duration: 2777,
-              releaseDate: DateTime(2017, 6, 30),
-              numberOfVolumes: 1,
-              numberOfTracks: 13,
-              numberOfVideos: 0,
-              type: "ALBUM",
-              copyright:
-                  "(p)(c) 2017 S. CARTER ENTERPRISES, LLC. MARKETED BY ROC NATION & DISTRIBUTED BY ROC NATION/UMG RECORDINGS INC.",
-              artists: [
-                TidalMediaArtist(
-                  main: true,
-                  id: "7804",
-                  name: "JAY Z",
-                  picture: [
-                    TidalImage(
-                      url:
-                          "https://resources.tidal.com/images/717dfdae/beb0/4aea/a553/a70064c30386/80x80.jpg",
-                      width: 80,
-                      height: 80,
-                    ),
-                  ],
-                ),
-              ],
-              imageCover: [
-                TidalImage(
-                  url:
-                      "https://resources.tidal.com/images/717dfdae/beb0/4aea/a553/a70064c30386/80x80.jpg",
-                  width: 80,
-                  height: 80,
-                ),
-              ],
-              videoCover: [
-                TidalImage(
-                  url:
-                      "https://resources.tidal.com/images/717dfdae/beb0/4aea/a553/a70064c30386/80x80.jpg",
-                  width: 80,
-                  height: 80,
-                ),
-              ],
-              mediaMetadata: {
-                'tags': ["HIRES_LOSSLESS"],
-              },
-              properties: {
-                'content': ["explicit"],
-              },
-            ),
-            id: "4328473",
-            status: 200,
-            message: "success",
-          ),
-        ],
-        metadata: {"requested": 10, "success": 8, "failure": 2},
-      );
+      const expectedUrl =
+          'https://openapi.tidal.com/v2/albums?filter%5BbarcodeId%5D=00854242007552&countryCode=US&include=artists';
 
       // Act
       final result = await getAlbumsByBarcodeIdImpl(
@@ -101,7 +68,12 @@ void main() {
 
       // Assert
       expect(actualUrl, expectedUrl);
-      expect(result, expectedResult);
+      expect(result.data.length, 1);
+      expect(result.data.first.id, '75413011');
+      expect(result.data.first.type, 'albums');
+      expect(result.data.first.attributes?.title, '4:44');
+      expect(result.included, isNotNull);
+      expect(result.included!.length, 1);
     });
   });
 }

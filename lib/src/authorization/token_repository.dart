@@ -37,8 +37,8 @@ class TokenRepository implements CredentialsProvider {
     required this._clientSecret,
     String? previousClientSecret,
     this._currentToken,
-  }) : _previousClientSecret =
-           previousClientSecret; // ignore: prefer_initializing_formals
+    // ignore: prefer_initializing_formals
+  }) : _previousClientSecret = previousClientSecret;
 
   /// Returns a valid [TidalAuthToken], refreshing or acquiring one as needed.
   ///

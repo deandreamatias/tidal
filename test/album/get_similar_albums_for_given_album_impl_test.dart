@@ -5,16 +5,18 @@ import 'package:tidal/src/authorization/tidal_auth_token.dart';
 import 'package:http/testing.dart' as http_testing;
 
 void main() {
-  group('Given an album id and a contry code', () {
-    test('Should return an list of similar album ids', () async {
+  group('Given an album id and a country code', () {
+    test('Should return an AlbumsMultiRelationshipDataDocument', () async {
       // Arrange
       String actualUrl = '';
       final client = http_testing.MockClient((request) async {
         actualUrl = request.url.toString();
-        return Response(
-          '''{  "data": [    {      "resource": {        "id": "251380836"      }    }  ],  "metadata": {    "total": 10  }}''',
-          200,
-        );
+        return Response('''{
+  "data": [
+    {"id": "251380836", "type": "albums"}
+  ],
+  "links": {"self": "/albums/234815507/relationships/similarAlbums"}
+}''', 200);
       });
       final tidalAuthToken = TidalAuthToken(
         accessToken: 'accessToken',
@@ -25,8 +27,7 @@ void main() {
       const id = '234815507';
       const countryCode = 'US';
       const expectedUrl =
-          'https://openapi.tidal.com/albums/234815507/similar?countryCode=US&offset=0&limit=10';
-      final expectedResult = ['251380836'];
+          'https://openapi.tidal.com/v2/albums/234815507/relationships/similarAlbums?countryCode=US';
 
       // Act
       final result = await getSimilarAlbumsForGivenAlbumImpl(
@@ -38,7 +39,9 @@ void main() {
 
       // Assert
       expect(actualUrl, expectedUrl);
-      expect(result, expectedResult);
+      expect(result.data.length, 1);
+      expect(result.data.first.id, '251380836');
+      expect(result.data.first.type, 'albums');
     });
   });
 }
